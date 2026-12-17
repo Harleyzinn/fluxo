@@ -2,9 +2,9 @@
 
 Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Android compartilham a identidade do projeto, com aplicativos independentes para cada plataforma.
 
-**Versao 3.9.39** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
+**Versao 3.9.40** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 3.9.39](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.39), com 132 temas, teclas de midia e atalhos globais seguros.
+Windows: [release 3.9.40](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.40), com karaoke, biblioteca offline, editor de temas e controle pelo celular.
 
 ## Fluxo Mobile para Android
 
@@ -62,6 +62,15 @@ O aplicativo e destinado a **Windows 10/11 de 64 bits**. Se o Windows mostrar um
 O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiver pronta, o aplicativo avisa e reinicia para concluir a instalacao.
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
+
+## Novidades da 3.9.40
+
+- **Karaoke:** letra sincronizada com a linha atual destacada e modo tela cheia.
+- **Biblioteca offline** com as musicas baixadas, **importacao do Deezer** e **Retrospectiva** de escuta.
+- **Volume normalizado**, crossfade por playlist e fila que continua com musicas parecidas.
+- **Editor de temas** com codigo para compartilhar, miniaturas de layout e cores tiradas da capa. Cinco temas antigos refeitos.
+- **Controle pelo celular** por QR code, **painel para OBS**, link de convite, bandeja do sistema e botoes na barra de tarefas.
+- Ingles e espanhol nas telas principais.
 
 ## Novidades da 3.9.39
 

@@ -11,7 +11,7 @@ const files = asar.listPackage(archive).map(file => file.replace(/\\/g, '/'));
 for (const forbidden of ['/MAPA_MENTAL_FLUXO.canvas', '/MAPA_MENTAL_OBSIDIAN_FLUXO.md', '/.obsidian', '/.env', '/backups', '/tests', '/tools', '/vendor', '/.git']) {
     assert.equal(files.some(file => file === forbidden || file.startsWith(`${forbidden}/`)), false, `Private/development file in package: ${forbidden}`);
 }
-for (const file of ['/main.js', '/preload.js', '/script.js', '/themes-registry.js', '/themes-meta.js', '/desktop/remote-pages.js', '/features/custom-themes.js', '/fonts/fonts.css', '/index.html', '/style.css', '/themes-collection.css', '/themes-volume-two.css', '/themes-volume-three.css', '/themes-volume-four.css', '/themes-volume-five.css', '/themes-volume-six.css', '/themes-volume-seven.css']) {
+for (const file of ['/main.js', '/preload.js', '/script.js', '/themes-registry.js', '/themes-meta.js', '/desktop/remote-pages.js', '/features/custom-themes.js', '/fonts/fonts.css', '/index.html', '/style.css', '/themes-collection.css', '/themes-volume-two.css', '/themes-volume-three.css', '/themes-volume-four.css', '/themes-volume-five.css', '/themes-volume-six.css', '/themes-volume-seven.css', '/themes-rework.css']) {
     assert.ok(files.includes(file), `Missing ${file}`);
     assert.deepEqual(asar.extractFile(archive, file.slice(1)), fs.readFileSync(path.join(root, file.slice(1))), `Stale packaged file: ${file}`);
 }

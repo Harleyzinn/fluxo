@@ -1120,6 +1120,7 @@ function applyThemeClass(rawThemeId) {
     document.body.classList.toggle('volume-five-theme', VOLUME_FIVE_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-six-theme', VOLUME_SIX_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('rework-theme', REWORKED_THEMES.some(theme => theme.id === layoutId));
     return themeId;
 }
 
@@ -1189,7 +1190,24 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.39', date: '17/12/2026', title: 'Atalhos globais seguros, teclas de midia e politica de scripts', badge: 'Atual',
+        version: '3.9.40', date: '17/12/2026', title: 'Karaoke, biblioteca offline, editor de temas, controle pelo celular e 5 temas refeitos', badge: 'Atual',
+        items: [
+            'Letra sincronizada: quando existe letra com tempo, a linha cantada fica destacada e da para clicar numa linha para pular ate ela. O botao Karaoke abre a letra em tela cheia.',
+            'Volume normalizado entre musicas, crossfade com duracao por playlist e fila que continua com musicas parecidas sem repetir o mesmo artista em seguida (Central Fluxo > Preferencias).',
+            'Retrospectiva: tempo ouvindo, musicas e artistas mais ouvidos, horario e dia da semana preferidos, em 7 dias, 30 dias, 12 meses ou tudo.',
+            'Biblioteca offline: toca, filtra e embaralha as musicas ja baixadas na pasta Fluxo Music, sem internet.',
+            'Importar do Deezer: cole o link de uma playlist, album ou faixa publica na busca.',
+            'Editor de temas: escolha o layout de qualquer tema, mude as seis cores, veja a previa e compartilhe por codigo. Cada tema ganhou uma miniatura do layout, e da para tirar as cores da capa da musica.',
+            'Dark Excalibur, Fatal Error, Soul Eater, Adolla e Minecraft foram refeitos com layout proprio.',
+            'Controle pelo celular com QR code (mesmo Wi-Fi), painel para OBS com a musica, a fila e os pedidos, e link de convite para a sessao compartilhada.',
+            'Fechar para a bandeja, botoes de tocar/pular na miniatura da barra de tarefas e relatorio de erros para copiar.',
+            'Idioma: ingles e espanhol nas telas principais (Preferencias > Idioma).',
+            'Sessao compartilhada mais segura: o host e identificado por login anonimo do Firebase, e convidados so mexem no que o host liberar.',
+            'Fontes agora vem junto com o app, sem depender do Google Fonts.'
+        ]
+    },
+    {
+        version: '3.9.39', date: '17/12/2026', title: 'Atalhos globais seguros, teclas de midia e politica de scripts', badge: 'Anterior',
         items: [
             'Atalhos globais: com a opcao ligada, Espaco e as setas eram capturados no Windows inteiro e paravam de funcionar em outros programas. Agora teclas sem Ctrl, Alt ou F ficam so dentro do Fluxo, e a tela de atalhos explica o que ficou de fora ou ja esta em uso por outro programa.',
             'As teclas de midia do teclado (play/pause, proxima, anterior) passam a controlar o Fluxo quando os atalhos globais estao ligados.',
@@ -1956,7 +1974,7 @@ function renderThemes() {
                 <option value="all">Todos os temas</option>
                 <option value="favorites">Favoritos</option>
                 <option value="custom">Meus temas</option>
-                <option value="new">Novos na ${FLUXO_THEMES_NEW_IN}</option>
+                <option value="new">Refeitos na ${FLUXO_THEMES_NEW_IN}</option>
                 <option value="games">Jogos</option>
                 <option value="anime">Animes e mangas</option>
                 <option value="cinema">Cinema</option>

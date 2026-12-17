@@ -397,5 +397,73 @@ def main():
     print(f'{len(THEMES)} themes written')
 
 
+# Older themes rebuilt with the same composition system (3.9.40). They keep their ids,
+# so anyone using them gets the new look, and live in themes-rework.css.
+REWORKED = [
+    dict(id='minecraft', name='Minecraft / Mesa de Trabalho', desc='Inventario em blocos: hotbar no rodape, fila em slots e player no topo.', icon='ph-cube',
+         category='games', pal=('#221e19', '#332d26', '#f6f1e4', '#c9bea6', '#7fd14f', '#f2c84b', '#5fd6d0', '#5a5145'), font="'VT323','Space Mono',monospace",
+         label='MESA DE TRABALHO / INVENTARIO', radius=0, nav='bottom', deck='top', queue='grid', menu='tiles', header='rivet', cover='card', texture='grid', party='column',
+         extra="""{T} {{ font-size:17px; }}
+@media (min-width:1100px) {{ {T}:not(.party-mode):not(.mini-mode) .now-playing {{ width:270px; }} }}
+{T} .sidebar-btn, {T} .btn-action, {T} .btn-confirm, {T} .deck-media-center .btn, {T} .result-item:not(.theme-result-item) {{ box-shadow:inset 3px 3px 0 #ffffff22, inset -3px -3px 0 #00000055 !important; }}
+{T} .sidebar-btn.active {{ box-shadow:inset 3px 3px 0 #ffffff55, inset -3px -3px 0 #2e6b14 !important; }}
+{T} .np-title, {T} #panelTitle {{ letter-spacing:.04em; text-shadow:2px 2px 0 #00000080; }}
+{T} .progress-bar, {T} input[type=range] {{ image-rendering:pixelated; }}"""),
+    dict(id='souleater', name='Soul Eater / Academia Gotica', desc='Manga gotico torto: lua amarela, cartas inclinadas e player lateral esquerdo.', icon='ph-moon-stars',
+         category='anime', pal=('#141016', '#1f1822', '#f6efe3', '#bcaebc', '#ffd23f', '#ff5a5f', '#a98be6', '#3d3040'), font="'Outfit',Arial,sans-serif",
+         label='ACADEMIA GOTICA / CACA DE ALMAS', radius=6, nav='right', deck='side-left', queue='offset', menu='boxed', header='stamp', cover='burst', texture='diagonal', party='row-reverse',
+         extra="""{T} {{ background-image:repeating-linear-gradient(-45deg,#ffffff05 0 2px,transparent 2px 22px); }}
+{T} .player-deck {{ background:radial-gradient(circle at 50% 80%,#ffd23f 0 34px,#ffd23f2e 35px 46px,transparent 47px),#1f1822; }}
+{T} .result-item:not(.theme-result-item):nth-child(odd) {{ transform:rotate(-.6deg); }}
+{T} .result-item:not(.theme-result-item):nth-child(even) {{ transform:rotate(.5deg); }}
+{T} .panel-header {{ transform:skewX(-4deg); }} {T} .panel-header > * {{ transform:skewX(4deg); }}
+{T} .brand {{ font-weight:900; transform:rotate(-2deg); }}"""),
+    dict(id='adolla', name='Adolla (Fire Force) / Chama Negra', desc='Chamas pretas e brancas com brasa fria, trilho de icones a direita e fila em fichas.', icon='ph-fire',
+         category='anime', pal=('#0b0b0e', '#16161b', '#f3f2f7', '#a8a7b4', '#d9d2ff', '#ff6b3d', '#8f80ff', '#2e2d38'), font="'Chakra Petch',Arial,sans-serif",
+         label='CHAMA NEGRA / BRIGADA', radius=3, nav='rail-right', deck='bottom', queue='ticket', menu='rail', header='glow', cover='shield', texture='glow', party='column',
+         extra="""{T} {{ background-image:radial-gradient(ellipse 60% 38% at 50% 108%,#ffffff1f,transparent 70%),radial-gradient(ellipse 34% 26% at 22% 104%,#ff6b3d1c,transparent 70%),radial-gradient(ellipse 30% 22% at 80% 104%,#8f80ff22,transparent 70%); }}
+{T} .player-deck {{ box-shadow:0 -18px 40px -24px #d9d2ff66; }}
+{T} .deck-media-center {{ box-shadow:0 0 22px #d9d2ff55; }}
+{T} .np-cover:not(.video-active) {{ box-shadow:0 0 0 3px #2e2d38, 0 0 24px #ff6b3d44; }}"""),
+    dict(id='excalibur', name='Dark Excalibur / Energia Void', desc='Armadura escura com filetes dourados, energia ciano, menu no topo e player lateral.', icon='ph-sword',
+         category='games', pal=('#0d1017', '#161b25', '#eef3fa', '#a3afc1', '#e0bd62', '#4fe3e0', '#a77bff', '#2f3747'), font="'Chakra Petch',Arial,sans-serif",
+         label='ARMADURA / ENERGIA VOID', radius=2, nav='top', deck='side-left', queue='grid', menu='underline', header='chamfer', cover='chamfer', texture='rivets', party='row',
+         extra="""{T} {{ background-image:linear-gradient(135deg,transparent 0 46%,#4fe3e00d 46% 54%,transparent 54%),radial-gradient(ellipse at 100% 0,#a77bff1c,transparent 55%); }}
+{T} .results-area, {T} .player-deck {{ clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); }}
+{T} .result-item:not(.theme-result-item) {{ border-top-color:#e0bd62 !important; box-shadow:inset 0 0 0 1px #4fe3e022; }}
+{T} .brand, {T} #panelTitle {{ font-family:'Orbitron','Chakra Petch',sans-serif; letter-spacing:.12em; }}"""),
+    dict(id='error', name='Fatal Error / Tela de Falha', desc='Tela de travamento azul em monoespacado: trilho de icones, player flutuante e linhas de varredura.', icon='ph-warning-octagon',
+         category='design', pal=('#0a2f8f', '#0c3aa8', '#ffffff', '#c6d6ff', '#ffe066', '#7fe0ff', '#ffb0c8', '#3d66cf'), font="'Fira Code','Space Mono',monospace",
+         label='STOP CODE / FLUXO_EXCEPTION', radius=0, nav='rail-left', deck='float', queue='rows', menu='rail', header='system', cover='card', texture='scan', party='column',
+         extra="""{T} .results-area::after {{ content:'Se a musica parar, o Fluxo tenta de novo sozinho.'; display:block; padding:8px 14px; font-size:.72rem; color:var(--text-muted); border-top:1px solid #3d66cf; }}
+{T} .result-item:not(.theme-result-item):hover {{ background:#ffffff14; }}"""),
+]
+
+
+def main_rework():
+    check(THEMES + REWORKED)
+    blocks = []
+    for t in REWORKED:
+        T = f"body.theme-{t['id']}"
+        blocks.append(css_for(t) + '\n' + t['extra'].format(T=T))
+    header = HEADER.split('*/', 1)[1].replace('body.volume-seven-theme', 'body.rework-theme')
+    css = ('/* Reworked themes (3.9.40), generated by tools/anime-themes.py from the REWORKED table.\n'
+           '   Same composition system as Volume Seven. Only palettes, shapes and composition. */' + header + '\n' + '\n\n'.join(blocks) + '\n')
+    (ROOT / 'themes-rework.css').write_text(css, encoding='utf-8')
+    entries = ',\n'.join(
+        f"    {{ id: '{t['id']}', name: '{t['name']}', desc: '{t['desc']}', icon: '{t['icon']}', category: '{t['category']}', colors: ['{t['pal'][1]}', '{t['pal'][4]}', '{t['pal'][5]}'], tags: [{', '.join(repr(tag) for tag in layout_tags(t))}] }}"
+        for t in REWORKED)
+    block = f"const REWORKED_THEMES = [\n{entries}\n];\n"
+    script = (ROOT / 'themes-registry.js').read_text(encoding='utf-8')
+    pattern = re.compile(r"const REWORKED_THEMES = \[\n.*?\n\];\n", re.S)
+    if pattern.search(script):
+        script = pattern.sub(lambda _: block, script)
+    else:
+        script = script.replace('const VOLUME_SEVEN_THEMES = [', block + 'const VOLUME_SEVEN_THEMES = [', 1)
+    (ROOT / 'themes-registry.js').write_text(script, encoding='utf-8')
+    print(f'{len(REWORKED)} reworked themes written')
+
+
 if __name__ == '__main__':
     main()
+    main_rework()

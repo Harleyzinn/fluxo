@@ -39,6 +39,10 @@ jobs:
         env:
           ELECTRON_DISABLE_SANDBOX: '1'
         run: xvfb-run -a npm run test:ui
+      - name: Player de ponta a ponta (audio real, sem internet)
+        env:
+          ELECTRON_DISABLE_SANDBOX: '1'
+        run: xvfb-run -a npm run test:player
       - name: Smoke dos temas
         env:
           ELECTRON_DISABLE_SANDBOX: '1'

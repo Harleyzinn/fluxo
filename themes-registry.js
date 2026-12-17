@@ -1,6 +1,13 @@
 // Fluxo theme registry: every theme the picker lists, in display order.
 // Loaded before script.js. Volume seven is written by tools/anime-themes.py.
-const FLUXO_THEMES_NEW_IN = '3.9.37';
+const FLUXO_THEMES_NEW_IN = '3.9.40';
+const REWORKED_THEMES = [
+    { id: 'minecraft', name: 'Minecraft / Mesa de Trabalho', desc: 'Inventario em blocos: hotbar no rodape, fila em slots e player no topo.', icon: 'ph-cube', category: 'games', colors: ['#332d26', '#7fd14f', '#f2c84b'], tags: ['menu no rodape', 'player no topo', 'fila em grade'] },
+    { id: 'souleater', name: 'Soul Eater / Academia Gotica', desc: 'Manga gotico torto: lua amarela, cartas inclinadas e player lateral esquerdo.', icon: 'ph-moon-stars', category: 'anime', colors: ['#1f1822', '#ffd23f', '#ff5a5f'], tags: ['menu a direita', 'player lateral', 'fila deslocada'] },
+    { id: 'adolla', name: 'Adolla (Fire Force) / Chama Negra', desc: 'Chamas pretas e brancas com brasa fria, trilho de icones a direita e fila em fichas.', icon: 'ph-fire', category: 'anime', colors: ['#16161b', '#d9d2ff', '#ff6b3d'], tags: ['menu de icones a direita', 'player embaixo', 'fila em ingressos'] },
+    { id: 'excalibur', name: 'Dark Excalibur / Energia Void', desc: 'Armadura escura com filetes dourados, energia ciano, menu no topo e player lateral.', icon: 'ph-sword', category: 'games', colors: ['#161b25', '#e0bd62', '#4fe3e0'], tags: ['menu no topo', 'player lateral', 'fila em grade'] },
+    { id: 'error', name: 'Fatal Error / Tela de Falha', desc: 'Tela de travamento azul em monoespacado: trilho de icones, player flutuante e linhas de varredura.', icon: 'ph-warning-octagon', category: 'design', colors: ['#0c3aa8', '#ffe066', '#7fe0ff'], tags: ['menu de icones', 'player flutuante', 'fila em lista'] }
+];
 const VOLUME_SEVEN_THEMES = [
     { id: 'demonslayer', name: 'Demon Slayer / Corpo de Cacadores', desc: 'Haori xadrez, glicinias e um player lateral de vigilia.', icon: 'ph-sword', category: 'anime', colors: ['#1a2620', '#4fc99a', '#ef6a5a'], tags: ['menu a esquerda', 'player lateral', 'fila em lista'] },
     { id: 'heroacademia', name: 'My Hero Academia / Agencia', desc: 'Quadrinho de herois: retícula, balões e menu no topo.', icon: 'ph-lightning', category: 'anime', colors: ['#fffdf6', '#1f4fbf', '#c8362a'], tags: ['menu no topo', 'player embaixo', 'fila em grade'] },
@@ -87,7 +94,8 @@ const VOLUME_TWO_THEMES = [
     { id: 'interstellar', name: 'Interstellar / Endurance', desc: 'Registro de bordo. Frequencia da Endurance.', icon: 'ph-planet', category: 'cinema', colors: ['#15191b', '#e9edf0', '#d3b775'] },
     { id: 'cassette', name: 'Cassette Deck / Side A', desc: 'Lado A. Gravado para ouvir de novo.', icon: 'ph-cassette-tape', category: 'design', colors: ['#dedfd8', '#202a2b', '#9d4930'] }
 ];
-const FLUXO_NEW_THEMES = [...VOLUME_SIX_THEMES, ...VOLUME_SEVEN_THEMES];
+// 3.9.40 rebuilt five older themes instead of adding new ones.
+const FLUXO_NEW_THEMES = [...REWORKED_THEMES];
 const COLLECTION_THEMES = [
     { id: 'portal', name: 'Portal / Aperture', desc: 'Centro de enriquecimento. Camara de testes 07.', icon: 'ph-aperture' },
     { id: 'residentevil', name: 'Resident Evil / Save Room', desc: 'Raccoon City. Arquivo de sobrevivencia.', icon: 'ph-first-aid-kit' },
@@ -102,7 +110,8 @@ const COLLECTION_THEMES = [
     ...VOLUME_FOUR_THEMES,
     ...VOLUME_FIVE_THEMES,
     ...VOLUME_SIX_THEMES,
-    ...VOLUME_SEVEN_THEMES
+    ...VOLUME_SEVEN_THEMES,
+    ...REWORKED_THEMES
 ];
 
 const LEGACY_THEMES = [
@@ -139,11 +148,6 @@ const LEGACY_THEMES = [
     { id: 'darkbrotherhood', name: 'Dark Brotherhood', desc: 'Santuário de contrato: mão negra, veludo, prata e sangue ritual.' },
     { id: 'orokin', name: 'Orokin Cell', desc: 'Luxo marfim e decorações em ouro direto do Void.' },
     { id: 'morioh', name: 'Morioh-Cho Radio', desc: 'Céu amarelo bizarro, painéis rosa choque e clima de verão.' },
-    { id: 'error', name: 'Fatal Error', desc: 'Crash lab premium: diagnóstico, tela azul profunda e painéis de kernel.' },
-    { id: 'excalibur', name: 'Dark Excalibur', desc: 'Metal escuro, cortes de armadura e energia Void ciano e roxo.' },
-    { id: 'souleater', name: 'Soul Eater', desc: 'Manga gotico torto: lua amarela, vermelho sangue, paineis assimetricos e energia cartoon sombria.' },
-    { id: 'adolla', name: 'Adolla (Fire Force)', desc: 'Interface Adolla: chamas pretas e brancas, fuligem, brilho frio e sinais de brigada.' },
-    { id: 'minecraft', name: 'Minecraft', desc: 'Crafting Table OS: inventário, blocos cúbicos, hotbar e pixel art limpa.' },
     { id: 'terraria', name: 'Terraria RPG', desc: 'Madeira rica, pedra esculpida e poções mágicas com visual de aventura.' },
     { id: 'eldenring', name: 'Elden Ring', desc: 'Runas douradas, pedra antiga, boss fog e altar de status.' },
     { id: 'persona5', name: 'Persona 5', desc: 'Phantom UI: recortes agressivos, vermelho, preto e branco editorial.' },

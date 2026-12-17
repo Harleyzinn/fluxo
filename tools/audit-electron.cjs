@@ -612,7 +612,7 @@ async function main() {
             const picked = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
             assert.notEqual(picked, previous);
             assert.ok(fresh.includes(picked));
-            assert.ok(await page.evaluate(id => document.body.classList.contains(`theme-${id}`) && (document.body.classList.contains('volume-six-theme') || document.body.classList.contains('volume-seven-theme')), picked));
+            assert.ok(await page.evaluate(id => document.body.classList.contains(`theme-${id}`) && FLUXO_NEW_THEMES.some(theme => theme.id === id), picked));
             await page.locator('#themeCategory').selectOption('all');
             await page.evaluate(() => { applyThemeClass('default'); localStorage.setItem('fluxo_theme', 'default'); });
         });
