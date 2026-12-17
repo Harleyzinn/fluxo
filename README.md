@@ -2,9 +2,9 @@
 
 Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Android compartilham a identidade do projeto, com aplicativos independentes para cada plataforma.
 
-**Versao 3.9.36** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
+**Versao 3.9.37** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 3.9.36](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.36), com 92 temas, tema aleatorio e correcoes de seguranca.
+Windows: [release 3.9.37](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.37), com 132 temas, 30 layouts de anime e tema automatico dia/noite.
 
 ## Fluxo Mobile para Android
 
@@ -62,6 +62,14 @@ O aplicativo e destinado a **Windows 10/11 de 64 bits**. Se o Windows mostrar um
 O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiver pronta, o aplicativo avisa e reinicia para concluir a instalacao.
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
+
+## Novidades da 3.9.37
+
+- **30 temas inspirados em animes**, cada um com um layout proprio: o menu pode ficar no topo, no rodape, em trilho de icones ou do lado direito; o player em cima, embaixo, flutuante ou em coluna lateral; a fila em lista, grade, cartoes deslocados, ingressos ou partitura. Usam so cores, formas e composicao.
+- **Volume 6** com dez temas originais: **Sakura, Deserto, LAN House, Sala de Concerto, Boombox, Album de Fotos, Mainframe, Floresta, VHS e Lofi**, totalizando **132 temas desktop**.
+- **Tema automatico dia/noite**: um tema para o dia, outro para a noite e o horario de cada troca. Escolher um tema manualmente desliga a automacao.
+- Revisao de contraste: Lua, Orokin, Kawaii, Manga, Gold, Night City, Fluxobug, Dark Brotherhood e Minimal foram corrigidos.
+- Trocar de tema nao anima mais o layout antigo encolhendo; botoes do menu mostram o nome ao passar o mouse.
 
 ## Novidades da 3.9.36
 

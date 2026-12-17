@@ -23,7 +23,7 @@ async function main() {
             titleEl.innerText = 'Carnaval'; artistEl.innerText = 'Kamaitachi';
             coverEl.style.backgroundImage = `url('${queue[0].thumbnail}')`; coverIcon.style.display = 'none';
         });
-        const themes = await page.evaluate(volume => (volume === '5' ? VOLUME_FIVE_THEMES : volume === '4' ? VOLUME_FOUR_THEMES : volume === '3' ? VOLUME_THREE_THEMES : volume === '2' ? VOLUME_TWO_THEMES : COLLECTION_THEMES).map(theme => theme.id), process.env.FLUXO_THEME_VOLUME || 'all');
+        const themes = await page.evaluate(volume => (volume === '7' ? VOLUME_SEVEN_THEMES : volume === '6' ? VOLUME_SIX_THEMES : volume === '5' ? VOLUME_FIVE_THEMES : volume === '4' ? VOLUME_FOUR_THEMES : volume === '3' ? VOLUME_THREE_THEMES : volume === '2' ? VOLUME_TWO_THEMES : COLLECTION_THEMES).map(theme => theme.id), process.env.FLUXO_THEME_VOLUME || 'all');
         async function checkButton(id, context) {
             const state = await page.locator(`#${id}`).evaluate(el => {
                 const r = el.getBoundingClientRect();

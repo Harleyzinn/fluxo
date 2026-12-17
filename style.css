@@ -288,7 +288,7 @@ body.theme-glasslight .np-cover { box-shadow: var(--btn-shadow); border: none;}
 
 /* 12. MINIMAL DARK */
 body.theme-minimal {
-    --bg-base: #000000; --bg-panel: #000000; --neon-cyan: #ffffff; --neon-pink: #ffffff; --neon-purple: #ffffff; --text-main: #ffffff; --text-muted: #555555; --border-tech: 1px solid #111111; --shadow-glow: none; --item-radius: 0px; --deck-margin: 0px; --deck-radius: 0px; --global-font: 'Outfit', sans-serif;
+    --bg-base: #000000; --bg-panel: #000000; --neon-cyan: #ffffff; --neon-pink: #ffffff; --neon-purple: #ffffff; --text-main: #ffffff; --text-muted: #8a8a8a; --border-tech: 1px solid #1c1c1c; --shadow-glow: none; --item-radius: 0px; --deck-margin: 0px; --deck-radius: 0px; --global-font: 'Outfit', sans-serif;
     background-color: var(--bg-base);
 }
 body.theme-minimal .sidebar, body.theme-minimal .results-area, body.theme-minimal .player-deck { background: var(--bg-panel); border-right: var(--border-tech); border-left: none; border-bottom: none; border-top: var(--border-tech); margin: 0; }
@@ -350,7 +350,7 @@ body.theme-nord ::-webkit-scrollbar-thumb { background: #4c566a; border-radius: 
 
 /* 15. KAWAII POP */
 body.theme-kawaii {
-    --bg-base: #ffe4e1; --bg-panel: #fff0f5; --neon-cyan: #ff69b4; --neon-pink: #da70d6; --neon-purple: #ba55d3; --text-main: #4a4a4a; --text-muted: #888888; --border-tech: 3px dotted #ffb6c1; --shadow-glow: 0 4px 15px rgba(255, 105, 180, 0.2); --item-radius: 30px; --deck-margin: 15px; --deck-radius: 30px; --global-font: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    --bg-base: #ffe4e1; --bg-panel: #fff0f5; --neon-cyan: #c8166f; --neon-pink: #a12f9d; --neon-purple: #8e3bb0; --text-main: #3f3540; --text-muted: #765d6d; --border-tech: 3px dotted #ffb6c1; --shadow-glow: 0 4px 15px rgba(255, 105, 180, 0.2); --item-radius: 30px; --deck-margin: 15px; --deck-radius: 30px; --global-font: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
     background-image: radial-gradient(#ffb6c1 2px, transparent 2px); background-size: 20px 20px; font-weight: bold;
 }
 body.theme-kawaii .sidebar, body.theme-kawaii .results-area, body.theme-kawaii .player-deck { background: var(--bg-panel); border: var(--border-tech); border-radius: var(--item-radius); box-shadow: var(--shadow-glow); margin: 10px; }
@@ -755,8 +755,8 @@ body.theme-synthwave .progress-fill { background: linear-gradient(90deg, var(--n
 -------------------------------------------------------- */
 body.theme-lua {
     --bg-base: #fdfbf7; --bg-panel: #ffffff;
-    --neon-cyan: #d4a373; /* Caramelo escuro */ --neon-pink: #faedcd; /* Creme claro */
-    --text-main: #5e503f; --text-muted: #a68a64;
+    --neon-cyan: #8f5a2b; /* Caramelo escuro: legivel sobre creme */ --neon-pink: #a4513a; /* Terracota: botoes secundarios legiveis */ --neon-purple: #6d7a45;
+    --text-main: #4a3f31; --text-muted: #7d6648;
     --border-tech: none; --item-radius: 40px;
     background: radial-gradient(circle, #fffaf3 0%, #e9e3d9 100%);
     font-weight: bold; letter-spacing: -0.5px;
@@ -772,7 +772,7 @@ body.theme-lua .sidebar, body.theme-lua .main-container {
     border-radius: 30px; margin: 15px; height: calc(100% - 30px);
 }
 body.theme-lua .btn, body.theme-lua input { border-radius: 50px; background: #fdfbf7; box-shadow: inset 3px 3px 6px rgba(0,0,0,0.05); }
-body.theme-lua .btn-play { background: #d4a373; color: #fff; box-shadow: 0 10px 20px rgba(212, 163, 115, 0.4); border: none; }
+body.theme-lua .btn-play { background: #8f5a2b; color: #fff; box-shadow: 0 10px 20px rgba(212, 163, 115, 0.4); border: none; }
 body.theme-lua .progress-fill, body.theme-lua .vis-bar { background: #d4a373; border-radius: 20px; }
 body.theme-lua .result-thumb { border-radius: 50%; border: 3px solid #faedcd; }
 
@@ -846,7 +846,7 @@ body.theme-darkbrotherhood .result-thumb { border-radius: 5px; border: 2px solid
 -------------------------------------------------------- */
 body.theme-orokin {
     --bg-base: #fdfaf5; --bg-panel: rgba(255,255,255,0.95);
-    --neon-cyan: #d4af37; /* Ouro */ --neon-pink: #ffdf00; /* Ouro brilhante */
+    --neon-cyan: #7f6110; /* Ouro envelhecido: legivel sobre marfim */ --neon-pink: #a8820f; /* Ouro brilhante */
     --text-main: #1c1c1c; --text-muted: #666;
     --border-tech: none; --item-radius: 10px;
     background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
@@ -864,8 +864,8 @@ body.theme-orokin .sidebar, body.theme-orokin .main-container {
     background: linear-gradient(180deg, #ffffff 0%, #fdfaf5 100%);
 }
 body.theme-orokin .btn { background: #fff; color: #1c1c1c; border: 2px solid #d4af37; border-radius: 5px 15px 5px 15px; font-weight: bold; }
-body.theme-orokin .btn:hover { background: #d4af37; color: #fff; box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5); }
-body.theme-orokin .btn-play { background: linear-gradient(135deg, #d4af37 0%, #ffdf00 100%); color: #fff; border: none; border-radius: 5px 25px 5px 25px; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6); }
+body.theme-orokin .btn:hover { background: #7f6110; color: #fff; box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5); }
+body.theme-orokin .btn-play { background: linear-gradient(135deg, #7f6110 0%, #b48d1c 100%); color: #fff; border: none; border-radius: 5px 25px 5px 25px; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6); }
 body.theme-orokin .progress-fill, body.theme-orokin .vis-bar { background: linear-gradient(to right, #d4af37, #ffdf00); box-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
 body.theme-orokin .result-thumb { border-radius: 50%; border: 3px solid #d4af37; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); }
 
@@ -3194,7 +3194,7 @@ body.theme-ocean.party-mode .np-title { color: #e0f7ff; text-shadow: 0 0 20px #0
 body.theme-kawaii.party-mode .player-deck { background: radial-gradient(circle, #fff0f5 0%, #ffe4e1 100%); background-image: radial-gradient(#ffb6c1 4px, transparent 4px); background-size: 40px 40px; box-shadow: inset 0 0 100px rgba(255, 105, 180, 0.3); }
 body.theme-kawaii.party-mode .np-cover { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; border: 8px dotted #ff69b4; box-shadow: 0 0 50px rgba(218, 112, 214, 0.5); animation: kawaiiSpin 10s infinite linear; }
 @keyframes kawaiiSpin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.1); } to { transform: rotate(360deg) scale(1); } }
-body.theme-kawaii.party-mode .np-title { color: #ff69b4; text-shadow: 3px 3px 0 #fff; font-family: 'Comic Sans MS', sans-serif; }
+body.theme-kawaii.party-mode .np-title { color: #c8166f; text-shadow: 3px 3px 0 #fff; font-family: 'Comic Sans MS', sans-serif; }
 
 /* 21. Frutiger Aero (Festa - Bolha de Vidro) */
 body.theme-aero.party-mode .player-deck { background: linear-gradient(135deg, #87ceeb 0%, #e0f7fa 100%); box-shadow: inset 0 0 100px rgba(255,255,255,0.8); }
@@ -7893,12 +7893,12 @@ body.theme-darkbrotherhood {
 
 body.theme-darkbrotherhood .brand span,
 body.theme-darkbrotherhood .panel-header span {
-    color: #9d0018 !important;
+    color: #e0475b !important;
 }
 
 body.theme-darkbrotherhood .result-item::before {
     content: "contract" !important;
-    color: #9d0018 !important;
+    color: #d8475a !important;
     margin-right: 10px !important;
     text-transform: uppercase !important;
     font-size: 0.7rem !important;
@@ -10439,13 +10439,13 @@ body.theme-fluxobug #customTitleBar::after {
 }
 
 body.theme-fluxobug .panel-header {
-    color: #07050b !important;
+    color: #ffd23f !important;
     text-shadow: none !important;
 }
 
 body.theme-fluxobug .panel-header::before {
     content: "TODO: ";
-    color: #07050b;
+    color: #ff4f7b;
     font-weight: 900;
 }
 
@@ -10542,3 +10542,12 @@ body.theme-fluxobug .eq-card:nth-child(even) {
 .service-health .diag-line strong { overflow-wrap: anywhere; min-width: 0; text-align: right; }
 .service-health .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 800px) { .service-health-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Contrast repairs (3.9.37): controls that matched their own background. */
+body.theme-manga .panel-header #btnClearQueue { color: #fff !important; background: #e60000 !important; border-color: #e60000 !important; }
+body.theme-gold .panel-header #btnClearQueue { color: #000 !important; border-color: #000 !important; background: transparent !important; }
+body.theme-nightcity select { color: #0d0d0d !important; }
+body.theme-nightcity select option { color: #0d0d0d; background: #f3e600; }
+
+/* Theme switch: jump straight to the new layout instead of animating widths (3.9.37) */
+body.fx-theme-switching *, body.fx-theme-switching *::before, body.fx-theme-switching *::after { transition: none !important; }

@@ -1,6 +1,6 @@
 {
   "name": "fluxo-music",
-  "version": "3.9.36",
+  "version": "3.9.37",
   "description": "Fluxo Music - Player",
   "main": "main.js",
   "author": "Adrian",
@@ -54,6 +54,8 @@
       "themes-volume-three.css",
       "themes-volume-four.css",
       "themes-volume-five.css",
+      "themes-volume-six.css",
+      "themes-volume-seven.css",
       "icon.ico",
       "README.md",
       "node_modules/**/*",

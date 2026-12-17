@@ -378,7 +378,7 @@ async function main() {
             assert.equal(await page.locator('.theme-result-item').count(), 0);
             await page.locator('#themeCategory').selectOption('new');
             await page.locator('#btnClearThemeSearch').click();
-            assert.equal(await page.locator('.theme-result-item').count(), await page.evaluate(() => VOLUME_FIVE_THEMES.length));
+            assert.equal(await page.locator('.theme-result-item').count(), await page.evaluate(() => FLUXO_NEW_THEMES.length));
             await page.locator('#themeCategory').selectOption('games');
             assert.equal(await page.locator('[data-theme-id="default"]').count(), 0);
             await page.locator('#themeCategory').selectOption('all');
@@ -477,6 +477,9 @@ async function main() {
             const layoutIssues = [];
             for (const width of [800, 1200]) {
                 await app.evaluate(({ BrowserWindow }, width) => BrowserWindow.getAllWindows()[0].setSize(width, 750), width);
+                // setSize is async in the renderer: measure only once the new width has been laid out.
+                await page.waitForFunction(width => Math.abs(window.outerWidth - width) < 4, width);
+                await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
                 for (const theme of themes) {
                     await page.evaluate(theme => { applyThemeClass(theme); document.getElementById('btnEQ').click(); }, theme);
                     const overflow = await page.locator('#resultsList').evaluate(el => ({ extra: el.scrollWidth - el.clientWidth, scroll: getComputedStyle(el).overflowY }));
@@ -600,15 +603,70 @@ async function main() {
             assert.ok(Math.abs(before.y - after.y) < 4, `list jumped from ${before.y} to ${after.y}`);
             await page.locator('#themeCategory').selectOption('new');
             const fresh = await page.locator('.theme-result-item').evaluateAll(items => items.map(item => item.dataset.themeId));
-            assert.deepEqual(fresh, await page.evaluate(() => VOLUME_FIVE_THEMES.map(theme => theme.id)));
+            assert.deepEqual(fresh, await page.evaluate(() => FLUXO_NEW_THEMES.map(theme => theme.id)));
             const previous = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
             await page.locator('#btnRandomTheme').click();
             const picked = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
             assert.notEqual(picked, previous);
             assert.ok(fresh.includes(picked));
-            assert.ok(await page.evaluate(id => document.body.classList.contains(`theme-${id}`) && document.body.classList.contains('volume-five-theme'), picked));
+            assert.ok(await page.evaluate(id => document.body.classList.contains(`theme-${id}`) && (document.body.classList.contains('volume-six-theme') || document.body.classList.contains('volume-seven-theme')), picked));
             await page.locator('#themeCategory').selectOption('all');
             await page.evaluate(() => { applyThemeClass('default'); localStorage.setItem('fluxo_theme', 'default'); });
+        });
+        await test('day/night automation follows the clock and yields to manual picks', async () => {
+            const schedule = await page.evaluate(() => {
+                const at = (h, m) => { const d = new Date(); d.setHours(h, m, 0, 0); return d; };
+                const cfg = { enabled: true, day: 'zen', night: 'noir', dayStart: '07:00', nightStart: '19:00' };
+                const wrap = { ...cfg, dayStart: '20:00', nightStart: '06:00' };
+                return [getAutoThemeFor(cfg, at(12, 0)), getAutoThemeFor(cfg, at(6, 59)), getAutoThemeFor(cfg, at(19, 0)), getAutoThemeFor(wrap, at(23, 0)), getAutoThemeFor(wrap, at(10, 0))];
+            });
+            assert.deepEqual(schedule, ['zen', 'noir', 'noir', 'zen', 'noir']);
+            await page.locator('#btnThemes').click();
+            const now = await page.evaluate(() => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); });
+            const pad = n => String(n).padStart(2, '0'), hhmm = m => `${pad(Math.floor(((m + 1440) % 1440) / 60))}:${pad((m + 1440) % 60)}`;
+            await page.locator('#themeAutoDay').selectOption('sakura');
+            await page.locator('#themeAutoNight').selectOption('vhs');
+            await page.locator('#themeAutoDayStart').fill(hhmm(now - 60));
+            await page.locator('#themeAutoNightStart').fill(hhmm(now + 60));
+            await page.locator('#themeAutoEnabled').check();
+            assert.equal(await page.evaluate(() => localStorage.getItem('fluxo_theme')), 'sakura');
+            assert.ok(await page.evaluate(() => document.body.classList.contains('theme-sakura')));
+            assert.ok(JSON.parse(await page.evaluate(() => getFluxoLibraryBackupSnapshot().fluxo_theme_auto)).enabled);
+            await page.locator('#themeCategory').selectOption('all');
+            await page.locator('#themeSearchInput').fill('forest');
+            await page.locator('[data-theme-id="forest"] .theme-select-button').click();
+            assert.equal(await page.evaluate(() => readThemeAuto().enabled), false);
+            assert.match(await page.locator('#themeAutoStatus').innerText(), /manualmente/);
+            assert.equal(await page.evaluate(() => applyAutoThemeIfDue()), false);
+            assert.equal(await page.evaluate(() => localStorage.getItem('fluxo_theme')), 'forest');
+            await page.locator('#btnClearThemeSearch').click();
+            await page.evaluate(() => { localStorage.removeItem('fluxo_theme_auto'); applyThemeClass('default'); localStorage.setItem('fluxo_theme', 'default'); });
+        });
+        await test('every theme keeps queue text and panel title legible', async () => {
+            await page.evaluate(() => { queue = ['Um', 'Dois', 'Tres'].map((title, i) => ({ id: `c${i}`, title, artist: 'Audit' })); originalQueue = [...queue]; currentIndex = 0; });
+            await page.locator('#btnThemes').click();
+            const themes = await page.locator('.theme-result-item').evaluateAll(items => items.map(item => item.dataset.themeId));
+            const issues = [];
+            for (const theme of themes) {
+                await page.evaluate(theme => applyThemeClass(theme), theme);
+                await page.locator('#btnQueueView').click();
+                await page.waitForTimeout(700);
+                issues.push(...await page.evaluate(theme => {
+                    const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
+                    const lum = ({ r, g, b }) => [r, g, b].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+                    const blend = (top, bottom) => ({ r: top.r * top.a + bottom.r * (1 - top.a), g: top.g * top.a + bottom.g * (1 - top.a), b: top.b * top.a + bottom.b * (1 - top.a), a: 1 });
+                    const background = el => { const layers = []; for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.backgroundImage !== 'none' && !layers.length) return null; const c = parse(cs.backgroundColor); if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break; } } let acc = layers.pop() || { r: 255, g: 255, b: 255, a: 1 }; while (layers.length) acc = blend(layers.pop(), acc); return acc; };
+                    return [['.result-item .result-info span', 'queue'], ['#panelTitle', 'title']].flatMap(([selector, label]) => {
+                        const el = document.querySelector(selector); if (!el) return [];
+                        const bg = background(el); if (!bg) return []; // gradients/images: covered by screenshots
+                        let fg = parse(getComputedStyle(el).color); if (fg.a < 1) fg = blend(fg, bg);
+                        const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a), ratio = (hi + .05) / (lo + .05);
+                        return ratio < 3 ? [{ theme, label, ratio: +ratio.toFixed(2) }] : [];
+                    });
+                }, theme));
+            }
+            await page.evaluate(() => applyThemeClass(localStorage.getItem('fluxo_theme') || 'default'));
+            assert.deepEqual(issues, []);
         });
         await test('no uncaught renderer exceptions', () => assert.deepEqual(errors, []));
         await page.screenshot({ path: path.join(profile, 'audit.png') });

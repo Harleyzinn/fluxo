@@ -1027,6 +1027,10 @@ function canControl(action = 'all') {
 // GERENCIAMENTO GENÉRICO DO MENU LATERAL (SIDEBAR)
 // ========================================================
 const menuButtons = document.querySelectorAll('.sidebar-btn');
+// Some layouts show the menu as an icon rail, so every control carries its name as a tooltip.
+document.querySelectorAll('.sidebar-btn, .sidebar-bottom button').forEach(button => {
+    if (!button.title) button.title = button.textContent.replace(/\s+/g, ' ').trim();
+});
 
 function handleTabSwitch(clickedBtn) {
     cancelActiveSearch(false);
@@ -1058,7 +1062,51 @@ menuButtons.forEach(btn => {
 // ========================================================
 // SISTEMA DE TEMAS
 // ========================================================
-const FLUXO_THEMES_NEW_IN = '3.9.36';
+const FLUXO_THEMES_NEW_IN = '3.9.37';
+const VOLUME_SEVEN_THEMES = [
+    { id: 'demonslayer', name: 'Demon Slayer / Corpo de Cacadores', desc: 'Haori xadrez, glicinias e um player lateral de vigilia.', icon: 'ph-sword', category: 'anime', colors: ['#1a2620', '#4fc99a', '#ef6a5a'] },
+    { id: 'heroacademia', name: 'My Hero Academia / Agencia', desc: 'Quadrinho de herois: retícula, balões e menu no topo.', icon: 'ph-lightning', category: 'anime', colors: ['#fffdf6', '#1f4fbf', '#c8362a'] },
+    { id: 'hunterxhunter', name: 'Hunter x Hunter / Licenca', desc: 'Carteira de licenca, trilho de icones e player no topo.', icon: 'ph-identification-card', category: 'anime', colors: ['#f8fbf6', '#23724a', '#b3392c'] },
+    { id: 'alchemist', name: 'Fullmetal Alchemist / Circulo', desc: 'Circulos de transmutacao, latao e menu a direita.', icon: 'ph-circle-notch', category: 'anime', colors: ['#2a211a', '#e0ac4a', '#e2685c'] },
+    { id: 'bleach', name: 'Bleach / Sociedade das Almas', desc: 'Preto e branco absoluto, placar de indices e player no topo.', icon: 'ph-moon', category: 'anime', colors: ['#151517', '#ff8a2a', '#7ab4ff'] },
+    { id: 'spyfamily', name: 'Spy x Family / Operacao Strix', desc: 'Dossie anos 60, menu no rodape e player flutuante.', icon: 'ph-detective', category: 'anime', colors: ['#fbf5e8', '#a2342c', '#2f6266'] },
+    { id: 'frieren', name: 'Frieren / Diario de Viagem', desc: 'Grimorio pastel, trilho a direita e player flutuante.', icon: 'ph-sparkle', category: 'anime', colors: ['#fafbfc', '#3f6f9a', '#7d5aa6'] },
+    { id: 'mobpsycho', name: 'Mob Psycho 100 / Medidor', desc: 'Medidor de emocao no deck, menu no topo e player lateral.', icon: 'ph-gauge', category: 'anime', colors: ['#ffffff', '#6236c9', '#d23c70'] },
+    { id: 'onepunch', name: 'One Punch Man / Um Soco', desc: 'Minimalismo plano, marca gigante e fila em grade.', icon: 'ph-hand-fist', category: 'anime', colors: ['#ffffff', '#c8102e', '#1a5fa8'] },
+    { id: 'tokyoghoul', name: 'Tokyo Ghoul / Anteiku', desc: 'Kagune vermelho, menu a direita e player lateral esquerdo.', icon: 'ph-mask-sad', category: 'anime', colors: ['#1a1214', '#ff4d5a', '#a9b0b8'] },
+    { id: 'haikyuu', name: 'Haikyuu / Quadra', desc: 'Placar de jogo, linhas de quadra e menu no topo.', icon: 'ph-volleyball', category: 'anime', colors: ['#1a2440', '#ff8f33', '#f5cf55'] },
+    { id: 'gurrenlagann', name: 'Gurren Lagann / Espiral', desc: 'Espiral de broca, cantos chanfrados e player no topo.', icon: 'ph-spiral', category: 'anime', colors: ['#27140c', '#ff6a2e', '#58bdff'] },
+    { id: 'killlakill', name: 'Kill la Kill / Uniforme', desc: 'Tipografia gigante, trilho de icones e player lateral.', icon: 'ph-scissors', category: 'anime', colors: ['#141414', '#ff2a3d', '#f5f5f5'] },
+    { id: 'steinsgate', name: 'Steins;Gate / Divergencia', desc: 'Tubos nixie, laboratorio e indice numerado.', icon: 'ph-clock-countdown', category: 'anime', colors: ['#17120c', '#ffa244', '#6fd3c7'] },
+    { id: 'codegeass', name: 'Code Geass / Xeque', desc: 'Tabuleiro de xadrez, menu a direita e player no topo.', icon: 'ph-crown', category: 'anime', colors: ['#1c1429', '#e05ad8', '#e8c15a'] },
+    { id: 'berserk', name: 'Berserk / Marca', desc: 'Ferro rebitado, player flutuante e fila de ingressos.', icon: 'ph-shield', category: 'anime', colors: ['#1a1816', '#d0503f', '#a9a99f'] },
+    { id: 'vinland', name: 'Vinland Saga / Mar do Norte', desc: 'Ondas, menu no topo e player flutuante sobre o mar.', icon: 'ph-anchor', category: 'anime', colors: ['#f5f8f9', '#255a7a', '#a0532a'] },
+    { id: 'edgerunners', name: 'Cyberpunk Edgerunners / Netrunner', desc: 'Neon amarelo, menu no rodape e player lateral.', icon: 'ph-cpu', category: 'anime', colors: ['#151a22', '#f6e94b', '#3ee6d6'] },
+    { id: 'ghostshell', name: 'Ghost in the Shell / Secao 9', desc: 'Rede de dados, trilho a direita e player no topo.', icon: 'ph-globe-hemisphere-west', category: 'anime', colors: ['#0d1d18', '#3de6a2', '#86b8ff'] },
+    { id: 'violet', name: 'Violet Evergarden / Cartas', desc: 'Papel pautado, maquina de escrever e fila de cartas.', icon: 'ph-envelope-open', category: 'anime', colors: ['#fbf7ef', '#2e4a7d', '#a1445a'] },
+    { id: 'bocchi', name: 'Bocchi the Rock / Pedaleira', desc: 'Pedais de guitarra no menu, menu a direita e fila em grade.', icon: 'ph-guitar', category: 'anime', colors: ['#fff4f7', '#c1306b', '#2a69ab'] },
+    { id: 'oshinoko', name: 'Oshi no Ko / Palco', desc: 'Estrelas nos olhos, menu no topo e player lateral esquerdo.', icon: 'ph-star-four', category: 'anime', colors: ['#22142f', '#ff6cbc', '#86dcff'] },
+    { id: 'bluelock', name: 'Blue Lock / Ego', desc: 'Prancheta tatica, trilho de icones e fila em grade.', icon: 'ph-soccer-ball', category: 'anime', colors: ['#10203f', '#4f93ff', '#c8f04b'] },
+    { id: 'sololeveling', name: 'Solo Leveling / Sistema', desc: 'Janela de sistema, menu no rodape e player no topo.', icon: 'ph-sword', category: 'anime', colors: ['#0f1830', '#55a8ff', '#b585ff'] },
+    { id: 'madeinabyss', name: 'Made in Abyss / Camadas', desc: 'Camadas de profundidade, menu no topo e placar de indice.', icon: 'ph-stack', category: 'anime', colors: ['#f6efe1', '#8a3b1d', '#2c6a6a'] },
+    { id: 'champloo', name: 'Samurai Champloo / Edo Beats', desc: 'Hip-hop de Edo, disco e player lateral direito.', icon: 'ph-vinyl-record', category: 'anime', colors: ['#faf3e3', '#ae3a1a', '#265f6c'] },
+    { id: 'trigun', name: 'Trigun / Planeta Areia', desc: 'Deserto de dois sois, menu a direita e placar de indice.', icon: 'ph-sun-dim', category: 'anime', colors: ['#fbf1dc', '#b0241c', '#1d6a86'] },
+    { id: 'yuyuhakusho', name: 'Yu Yu Hakusho / Detetive', desc: 'Energia espiritual, trilho de icones e player no topo.', icon: 'ph-hand-pointing', category: 'anime', colors: ['#16261b', '#62d66f', '#ffcf43'] },
+    { id: 'lain', name: 'Serial Experiments Lain / Wired', desc: 'Fios eletricos, protocolo e player flutuante.', icon: 'ph-plugs-connected', category: 'anime', colors: ['#12121a', '#c9a0ff', '#ff7373'] },
+    { id: 'kaguya', name: 'Kaguya-sama / Conselho', desc: 'Sala do conselho estudantil, menu no rodape e fila em grade.', icon: 'ph-heart-half', category: 'anime', colors: ['#fff7f8', '#b01f4b', '#2c5c9e'] }
+];
+const VOLUME_SIX_THEMES = [
+    { id: 'sakura', name: 'Sakura / Hanami', desc: 'Indice a pincel, petalas discretas e deck cor de flor.', icon: 'ph-flower', category: 'mood', colors: ['#fdf7f8', '#b23a62', '#3a2a30'] },
+    { id: 'desert', name: 'Deserto / Miragem', desc: 'Gabinete queimado de sol a direita, faixas terracota e linhas de calor.', icon: 'ph-sun', category: 'mood', colors: ['#f8eedc', '#a8431c', '#2f6f73'] },
+    { id: 'lanhouse', name: 'LAN House / 2003', desc: 'Barra de tarefas em degrade no rodape e abas chanfradas.', icon: 'ph-desktop-tower', category: 'design', colors: ['#f2f6fb', '#1d5fb8', '#2f7d32'] },
+    { id: 'concert', name: 'Sala de Concerto / Temporada', desc: 'Cortina de veludo no topo e deck dourado de proscenio.', icon: 'ph-piano-keys', category: 'music', colors: ['#2a1118', '#e2b45a', '#d8798a'] },
+    { id: 'boombox', name: 'Boombox / Rua 88', desc: 'Alto-falantes, adesivos tortos e transporte preto pesado.', icon: 'ph-speaker-hifi', category: 'music', colors: ['#1c1c1c', '#f5d90a', '#ff5aa5'] },
+    { id: 'polaroid', name: 'Album de Fotos / Rolo 36', desc: 'Menu em fotos e fila em cartoes instantaneos levemente tortos.', icon: 'ph-camera', category: 'design', colors: ['#f7f4ee', '#2c2a26', '#b2452e'] },
+    { id: 'mainframe', name: 'Mainframe / Cartao 80 Colunas', desc: 'Livro de cartoes perfurados, numeros de job e lampadas de console.', icon: 'ph-cpu', category: 'design', colors: ['#f4eedd', '#26231c', '#9a3412'] },
+    { id: 'forest', name: 'Floresta / Musgo', desc: 'Mata fechada, pedras arredondadas e destaques cor de liquen.', icon: 'ph-tree-evergreen', category: 'mood', colors: ['#17241c', '#9ccc65', '#e0a96d'] },
+    { id: 'vhs', name: 'VHS / Fita Rebobinada', desc: 'Faixas de tracking, titulos cromaticos e deck de menu na tela.', icon: 'ph-film-strip', category: 'cinema', colors: ['#141426', '#6ee7ff', '#ff6bb5'] },
+    { id: 'lofiroom', name: 'Lofi / Quarto Chuvoso', desc: 'Quarto roxo ao entardecer, luz de abajur e cartoes macios.', icon: 'ph-coffee', category: 'music', colors: ['#272338', '#ffb38a', '#a5b4fc'] }
+];
 const VOLUME_FIVE_THEMES = [
     { id: 'vinyl', name: 'Lado B / Listening Lounge', desc: 'Gabinete de nogueira, capa em forma de disco e luz quente de bar.', icon: 'ph-vinyl-record', category: 'music', colors: ['#30241d', '#f1e6d2', '#e3a857'] },
     { id: 'aurora', name: 'Aurora Boreal / Polar Night', desc: 'Faixa de horizonte no topo e costura de aurora sobre o player.', icon: 'ph-mountains', category: 'mood', colors: ['#121d2e', '#5fe0b0', '#b590f0'] },
@@ -1101,6 +1149,7 @@ const VOLUME_TWO_THEMES = [
     { id: 'interstellar', name: 'Interstellar / Endurance', desc: 'Registro de bordo. Frequencia da Endurance.', icon: 'ph-planet', category: 'cinema', colors: ['#15191b', '#e9edf0', '#d3b775'] },
     { id: 'cassette', name: 'Cassette Deck / Side A', desc: 'Lado A. Gravado para ouvir de novo.', icon: 'ph-cassette-tape', category: 'design', colors: ['#dedfd8', '#202a2b', '#9d4930'] }
 ];
+const FLUXO_NEW_THEMES = [...VOLUME_SIX_THEMES, ...VOLUME_SEVEN_THEMES];
 const COLLECTION_THEMES = [
     { id: 'portal', name: 'Portal / Aperture', desc: 'Centro de enriquecimento. Camara de testes 07.', icon: 'ph-aperture' },
     { id: 'residentevil', name: 'Resident Evil / Save Room', desc: 'Raccoon City. Arquivo de sobrevivencia.', icon: 'ph-first-aid-kit' },
@@ -1113,10 +1162,19 @@ const COLLECTION_THEMES = [
     ...VOLUME_TWO_THEMES,
     ...VOLUME_THREE_THEMES,
     ...VOLUME_FOUR_THEMES,
-    ...VOLUME_FIVE_THEMES
+    ...VOLUME_FIVE_THEMES,
+    ...VOLUME_SIX_THEMES,
+    ...VOLUME_SEVEN_THEMES
 ];
 
+let themeSwitchFrame = 0;
 function applyThemeClass(themeId) {
+    // Layout themes move the nav and player; without this the old layout animates into the new one.
+    document.body.classList.add('fx-theme-switching');
+    cancelAnimationFrame(themeSwitchFrame);
+    themeSwitchFrame = requestAnimationFrame(() => {
+        themeSwitchFrame = requestAnimationFrame(() => document.body.classList.remove('fx-theme-switching'));
+    });
     [...document.body.classList]
         .filter(className => className.startsWith('theme-'))
         .forEach(className => document.body.classList.remove(className));
@@ -1129,10 +1187,63 @@ function applyThemeClass(themeId) {
     document.body.classList.toggle('volume-three-theme', VOLUME_THREE_THEMES.some(theme => theme.id === themeId));
     document.body.classList.toggle('volume-four-theme', VOLUME_FOUR_THEMES.some(theme => theme.id === themeId));
     document.body.classList.toggle('volume-five-theme', VOLUME_FIVE_THEMES.some(theme => theme.id === themeId));
+    document.body.classList.toggle('volume-six-theme', VOLUME_SIX_THEMES.some(theme => theme.id === themeId));
+    document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === themeId));
 }
 
 const savedTheme = localStorage.getItem('fluxo_theme') || 'default';
 applyThemeClass(savedTheme);
+
+// Day/night automation: one theme for daytime, another for the night.
+const THEME_AUTO_KEY = 'fluxo_theme_auto';
+const THEME_AUTO_DEFAULTS = { enabled: false, day: 'glasslight', night: 'default', dayStart: '07:00', nightStart: '19:00' };
+
+function readThemeAuto() {
+    const isTime = value => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+    const isId = value => typeof value === 'string' && /^[a-z0-9]+$/.test(value);
+    try {
+        const stored = JSON.parse(localStorage.getItem(THEME_AUTO_KEY) || 'null');
+        if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return { ...THEME_AUTO_DEFAULTS };
+        return {
+            enabled: stored.enabled === true,
+            day: isId(stored.day) ? stored.day : THEME_AUTO_DEFAULTS.day,
+            night: isId(stored.night) ? stored.night : THEME_AUTO_DEFAULTS.night,
+            dayStart: isTime(stored.dayStart) ? stored.dayStart : THEME_AUTO_DEFAULTS.dayStart,
+            nightStart: isTime(stored.nightStart) ? stored.nightStart : THEME_AUTO_DEFAULTS.nightStart
+        };
+    } catch {
+        return { ...THEME_AUTO_DEFAULTS };
+    }
+}
+
+function writeThemeAuto(config) {
+    localStorage.setItem(THEME_AUTO_KEY, JSON.stringify(config));
+}
+
+function getAutoThemeFor(config, date = new Date()) {
+    const toMinutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
+    const now = date.getHours() * 60 + date.getMinutes();
+    const dayStart = toMinutes(config.dayStart), nightStart = toMinutes(config.nightStart);
+    if (dayStart === nightStart) return config.day;
+    // Supports windows that cross midnight (e.g. day 20:00, night 06:00).
+    const isDay = dayStart < nightStart ? now >= dayStart && now < nightStart : now >= dayStart || now < nightStart;
+    return isDay ? config.day : config.night;
+}
+
+function applyAutoThemeIfDue({ silent = false } = {}) {
+    const config = readThemeAuto();
+    if (!config.enabled) return false;
+    const target = getAutoThemeFor(config);
+    if (target === (localStorage.getItem('fluxo_theme') || 'default')) return false;
+    applyThemeClass(target);
+    localStorage.setItem('fluxo_theme', target);
+    if (!silent) updateNowPlayingWidget();
+    return true;
+}
+
+// Silent at startup: the widget bridge is set up further down the file.
+applyAutoThemeIfDue({ silent: true });
+setInterval(() => applyAutoThemeIfDue(), 60000);
 
 const LIVEPIX_DONATION_URL = 'https://livepix.gg/devpotato';
 const LIVEPIX_PUBLIC_ID = '041b09cb-97d1-4ca3-b918-b1e5a08918b4';
@@ -1146,7 +1257,17 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.36', date: '17/12/2026', title: 'Dez temas originais, tema aleatorio e correcoes de seguranca', badge: 'Atual',
+        version: '3.9.37', date: '17/12/2026', title: '30 layouts de anime, Volume 6 e tema automatico dia/noite', badge: 'Atual',
+        items: [
+            'Trinta temas inspirados em animes, cada um com um layout diferente: menu no topo, no rodape, em trilho de icones ou dos dois lados; player em cima, embaixo, flutuante ou em coluna lateral; fila em lista, grade, deslocada, ingresso ou partitura. Usam so cores, formas e composicao, sem personagens ou logos.',
+            'Volume 6 com dez temas originais: Sakura, Deserto, LAN House, Sala de Concerto, Boombox, Album de Fotos, Mainframe, Floresta, VHS e Lofi. Sao 132 temas desktop.',
+            'Tema automatico: escolha um tema para o dia e outro para a noite, com horario de troca. Escolher um tema na mao desliga a troca automatica.',
+            'Revisao de todos os temas: Lua, Orokin e Kawaii ganharam contraste legivel; Manga, Gold e Night City deixaram de esconder o botao Limpar fila e o seletor de abas; cabecalhos de Fluxobug, Dark Brotherhood e Minimal ficaram mais legiveis.',
+            'Trocar de tema vai direto para o novo layout, sem a interface antiga encolhendo durante a transicao. Os botoes do menu mostram o nome ao passar o mouse, o que ajuda nos temas com menu so de icones.'
+        ]
+    },
+    {
+        version: '3.9.36', date: '17/12/2026', title: 'Dez temas originais, tema aleatorio e correcoes de seguranca', badge: 'Anterior',
         items: [
             'Dez novos temas: Lado B, Aurora Boreal, Plaza 1995, Jardim Zen, Planta Tecnica, Noir, Zine Press, Phosphor 84, Oceano Abissal e Tropicalia. Sao 92 temas desktop.',
             'Novas composicoes: gabinete lateral direito, horizonte no topo, diretorio no rodape, folhas numeradas e indice em blocos, com festa, equalizador, mini-player, widget e OBS.',
@@ -1958,6 +2079,62 @@ function renderThemes() {
     const themeCategory = document.getElementById('themeCategory');
     if ([...themeCategory.options].some(option => option.value === previousCategory)) themeCategory.value = previousCategory;
 
+    // Day/night automation controls live under the search row.
+    const themeAutoRow = document.createElement('li');
+    themeAutoRow.className = 'theme-auto-row';
+    const themeOptions = themes.map(theme => `<option value="${escapeHtml(theme.id)}">${escapeHtml(theme.name)}</option>`).join('');
+    themeAutoRow.innerHTML = `
+        <label class="theme-auto-toggle"><input type="checkbox" id="themeAutoEnabled"> <i class="ph ph-sun-horizon"></i> Dia/noite automatico</label>
+        <label class="theme-auto-field"><span>Dia a partir de</span><input type="time" id="themeAutoDayStart" class="inline-input"></label>
+        <select id="themeAutoDay" class="inline-input" aria-label="Tema do dia">${themeOptions}</select>
+        <label class="theme-auto-field"><span>Noite a partir de</span><input type="time" id="themeAutoNightStart" class="inline-input"></label>
+        <select id="themeAutoNight" class="inline-input" aria-label="Tema da noite">${themeOptions}</select>
+        <span class="theme-auto-status" id="themeAutoStatus" role="status"></span>
+    `;
+    resultsList.appendChild(themeAutoRow);
+    const autoEls = {
+        enabled: themeAutoRow.querySelector('#themeAutoEnabled'),
+        day: themeAutoRow.querySelector('#themeAutoDay'),
+        night: themeAutoRow.querySelector('#themeAutoNight'),
+        dayStart: themeAutoRow.querySelector('#themeAutoDayStart'),
+        nightStart: themeAutoRow.querySelector('#themeAutoNightStart'),
+        status: themeAutoRow.querySelector('#themeAutoStatus')
+    };
+    const knownThemeIds = new Set(themes.map(theme => theme.id));
+    const syncThemeAutoControls = (message = '') => {
+        const config = readThemeAuto();
+        autoEls.enabled.checked = config.enabled;
+        autoEls.day.value = knownThemeIds.has(config.day) ? config.day : THEME_AUTO_DEFAULTS.day;
+        autoEls.night.value = knownThemeIds.has(config.night) ? config.night : THEME_AUTO_DEFAULTS.night;
+        autoEls.dayStart.value = config.dayStart;
+        autoEls.nightStart.value = config.nightStart;
+        themeAutoRow.classList.toggle('active', config.enabled);
+        autoEls.status.innerText = message || (config.enabled ? `Agora: ${themes.find(theme => theme.id === getAutoThemeFor(config))?.name || getAutoThemeFor(config)}` : '');
+    };
+    const saveThemeAutoControls = () => {
+        const current = readThemeAuto();
+        writeThemeAuto({
+            enabled: autoEls.enabled.checked,
+            day: autoEls.day.value,
+            night: autoEls.night.value,
+            dayStart: autoEls.dayStart.value || current.dayStart,
+            nightStart: autoEls.nightStart.value || current.nightStart
+        });
+        const changed = applyAutoThemeIfDue();
+        syncThemeAutoControls();
+        if (changed) renderThemeResults();
+    };
+    Object.entries(autoEls).forEach(([key, el]) => { if (key !== 'status') el.addEventListener('change', saveThemeAutoControls); });
+    themeAutoRow.addEventListener('keydown', event => event.stopPropagation());
+    // A manual pick wins over the schedule; say so instead of silently reverting later.
+    const pauseThemeAutoForManualPick = () => {
+        const config = readThemeAuto();
+        if (!config.enabled) return;
+        writeThemeAuto({ ...config, enabled: false });
+        syncThemeAutoControls('Automatico desligado: voce escolheu um tema manualmente.');
+    };
+    syncThemeAutoControls();
+
     // Theme switches change row heights and the list is rebuilt, so the
     // clicked row is pinned to the same spot on screen instead of a scrollTop.
     const findThemeScroller = () => {
@@ -1989,7 +2166,7 @@ function renderThemes() {
         const filteredThemes = themes.filter(theme => {
             const haystack = normalizeThemeFilter(`${theme.id} ${theme.name} ${theme.desc}`);
             const group = theme.category || (gameThemes.has(theme.id) ? 'games' : animeThemes.has(theme.id) ? 'anime' : theme.id === 'tron' ? 'cinema' : 'design');
-            const inCategory = category === 'all' || (category === 'favorites' ? favorites.has(theme.id) : category === 'new' ? VOLUME_FIVE_THEMES.some(item => item.id === theme.id) : group === category);
+            const inCategory = category === 'all' || (category === 'favorites' ? favorites.has(theme.id) : category === 'new' ? FLUXO_NEW_THEMES.some(item => item.id === theme.id) : group === category);
             return inCategory && (!query || haystack.includes(query));
         });
 
@@ -2022,6 +2199,7 @@ function renderThemes() {
             `;
             li.querySelector('.theme-select-button').addEventListener('click', () => {
                 const anchor = captureThemeAnchor(theme.id);
+                pauseThemeAutoForManualPick();
                 applyThemeClass(theme.id);
                 localStorage.setItem('fluxo_theme', theme.id);
                 updateNowPlayingWidget();
@@ -2055,6 +2233,7 @@ function renderThemes() {
         const pool = lastFilteredThemes.filter(theme => theme.id !== activeTheme);
         if (!pool.length) return;
         const picked = pool[Math.floor(Math.random() * pool.length)];
+        pauseThemeAutoForManualPick();
         applyThemeClass(picked.id);
         localStorage.setItem('fluxo_theme', picked.id);
         updateNowPlayingWidget();
@@ -7772,7 +7951,7 @@ const FLUXO_LIBRARY_BACKUP_KEYS = [
     'fluxo_playback_rate', 'fluxo_reverb_mix', 'fluxo_preserve_pitch',
     'fluxo_master_gain', 'fluxo_stereo_pan', 'fluxo_compressor_enabled',
     'fluxo_compressor_threshold', 'fluxo_compressor_ratio', 'fluxo_compressor_attack',
-    'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter',
+    'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter', 'fluxo_theme_auto',
     'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant'
 ];
 
@@ -7840,7 +8019,7 @@ async function restoreLibraryBackupJson(file) {
     const keys = Object.keys(snapshot).filter(key => FLUXO_LIBRARY_BACKUP_KEYS.includes(key));
     if (!keys.length) throw new Error('Backup sem dados restauraveis.');
     const arrayKeys = new Set(['fluxo_playlists', 'fluxo_playlist_trash', 'fluxo_favorites', 'fluxo_history', 'fluxo_music_inbox', 'fluxo_media_issues', 'fluxo_queue_tabs', 'fluxo_eq_gains', 'fluxo_theme_favorites']);
-    const objectKeys = new Set(['fluxo_track_comments', 'fluxo_track_analysis', 'fluxo_achievements', 'fluxo_stats', 'fluxo_hotkeys']);
+    const objectKeys = new Set(['fluxo_track_comments', 'fluxo_track_analysis', 'fluxo_achievements', 'fluxo_stats', 'fluxo_hotkeys', 'fluxo_theme_auto']);
     for (const key of keys) {
         if (typeof snapshot[key] !== 'string') throw new Error(`Dado invalido no backup: ${key}`);
         if (arrayKeys.has(key) || objectKeys.has(key)) {
