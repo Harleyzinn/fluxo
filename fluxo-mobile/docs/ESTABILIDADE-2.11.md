@@ -29,9 +29,15 @@ Problema 6: uma perda **temporaria** de foco (`AUDIOFOCUS_LOSS_TRANSIENT`) era t
 
 Risco: o teste `test:android:focus` (player externo com foco transitorio) precisa ser repetido. O criterio da 2.8 (player externo continua tocando, `losses=0`) deve continuar valendo, pois o Fluxo nao disputa foco; a expectativa antiga de que o Fluxo fique `playWhenReady=false` ate toque manual muda para "retoma quando o outro app termina".
 
+## Ajustes adicionais
+
+- A posicao de reproducao e salva a cada 10 s (por tempo). Antes era a cada 10 ciclos: ~40 s em segundo plano, que era o que se perdia se o Android encerrasse o processo.
+- Deslizar o app da lista de recentes durante uma pausa por ligacao nao encerra mais o servico, para a retomada ainda poder ocorrer.
+- `PlaybackStressTest`: 200 mil passos aleatorios sobre o watchdog e a politica de foco, com invariantes (saltos nunca acima de 3 seguidos, retomada so apos pausa valida, sem falso travamento). **Estresse da logica na JVM; nao substitui horas de reproducao em aparelho.**
+
 ## Testes
 
-- Executados aqui: 54 testes de dados (`npm test`), 8 verificacoes de autorizacao 186 do `PlaybackWatchdogTest` e 17 do `FocusPolicyTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
+- Executados aqui: 54 testes de dados (`npm test`), 8 verificacoes de autorizacao 186 do `PlaybackWatchdogTest` 17 do `FocusPolicyTest` e 974.998 do `PlaybackStressTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
 - `AudioDiagnostics.java` e `AudioFocusController.java` compilam contra o Android 14; `PlaybackService.java` passou sem erro de sintaxe, mas **nao foi compilado por completo** (Media3 inacessivel neste ambiente).
 - **Nao executados:** suites `test:android:*` e UI (exigem emulador/Edge). O JavaScript nao foi alterado.
 

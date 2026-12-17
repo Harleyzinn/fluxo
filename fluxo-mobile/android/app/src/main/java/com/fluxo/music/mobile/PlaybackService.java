@@ -61,6 +61,7 @@ public class PlaybackService extends MediaSessionService {
     private AudioFocusController audioFocus;
     private boolean ticking;
     private boolean pausedByFocus;
+    private long persistedAt;
     private final PlaybackWatchdog watchdog = new PlaybackWatchdog();
     private float userVolume = 1;
     private boolean ducking;
@@ -220,7 +221,9 @@ public class PlaybackService extends MediaSessionService {
             }
             if (radio && ticks % 20 == 0) refillRadio();
             publish(false);
-            if (++ticks % 10 == 0) persist(false);
+            ticks++;
+            // Time based: background ticks are 4 s apart, so a count would risk losing ~40 s of position.
+            if (now - persistedAt >= 10000) { persistedAt = now; persist(false); }
             handler.postDelayed(this, FluxoAudioPlugin.visible ? 750 : 4000);
         }
     };
@@ -559,7 +562,7 @@ public class PlaybackService extends MediaSessionService {
     void publish() { publish(true); }
     void publish(boolean includeQueue) { if (FluxoAudioPlugin.visible) FluxoAudioPlugin.emit("state", state(includeQueue)); }
     @Nullable @Override public MediaSession onGetSession(MediaSession.ControllerInfo controller) { return session; }
-    @Override public void onTaskRemoved(Intent rootIntent) { if (player.getMediaItemCount() == 0 || (!isPlaybackOngoing() && !player.getPlayWhenReady())) stopSelf(); }
+    @Override public void onTaskRemoved(Intent rootIntent) { if (player.getMediaItemCount() == 0 || (!isPlaybackOngoing() && !player.getPlayWhenReady() && !pausedByFocus)) stopSelf(); }
     @Override public void onDestroy() {
         AudioDiagnostics.record("service", "destroyed"); audioFocus.release("service_destroyed");
         persist(); handler.removeCallbacksAndMessages(null); instance = null;
