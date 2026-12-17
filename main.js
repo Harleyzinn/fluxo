@@ -272,13 +272,23 @@ function isDirectSoundCloudTarget(input) {
 }
 
 function sanitizeFileName(name, fallback = 'Fluxo Track') {
-    const safe = String(name || fallback)
+    let safe = String(name || fallback)
+        .replace(/[\u0000-\u001f\u007f]/g, '')
         .replace(/[\\/:*?"<>|]/g, '')
         .replace(/\s+/g, ' ')
         .trim()
-        .slice(0, 140);
+        .slice(0, 140)
+        // Windows drops trailing dots and spaces, and "." or ".." would climb out of the folder.
+        .replace(/^[.\s]+|[.\s]+$/g, '');
 
+    // Names Windows reserves for devices cannot be used as files, with or without an extension.
+    if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i.test(safe)) safe = `_${safe}`;
     return safe || fallback;
+}
+
+// yt-dlp reads the output path as a template: a literal % must be doubled.
+function escapeYtDlpTemplate(value) {
+    return String(value).replace(/%/g, '%%');
 }
 
 function getTrackTargetFromPayload(track) {
@@ -1693,11 +1703,45 @@ function sendRemoteControlAction(action, payload = {}) {
     return true;
 }
 
+function isLocalControlHost(hostHeader) {
+    const host = String(hostHeader || '').trim().toLowerCase();
+    return /^(127\.0\.0\.1|localhost|\[::1\])(:\d{1,5})?$/.test(host);
+}
+
+function isCrossSiteBrowserRequest(req) {
+    const site = String(req.headers['sec-fetch-site'] || '').toLowerCase();
+    if (site === 'cross-site' || site === 'same-site') return true;
+    const origin = String(req.headers.origin || '').trim();
+    if (!origin || origin === 'null' || origin.startsWith('file://')) return false;
+    try {
+        return !isLocalControlHost(new URL(origin).host);
+    } catch {
+        return true;
+    }
+}
+
 function startControlServer(port = 38995, attempts = 8) {
     if (controlServer) return Promise.resolve(controlServerInfo);
     if (controlServerStartup) return controlServerStartup;
 
     const remoteApp = express();
+    remoteApp.disable('x-powered-by');
+    // The server only listens on 127.0.0.1, but any web page open in a browser can still
+    // send requests to it. Refuse other Host names (DNS rebinding) and requests a site
+    // issues from its own page; Stream Deck, curl and typed URLs send neither header.
+    remoteApp.use((req, res, next) => {
+        if (!isLocalControlHost(req.headers.host)) {
+            res.status(403).json({ ok: false, error: 'host not allowed' });
+            return;
+        }
+        // /stream/<token> feeds the app's own <audio>/<video> (a file:// page, so the
+        // browser marks it cross-site); the random token already guards it.
+        if (!req.path.startsWith('/stream/') && isCrossSiteBrowserRequest(req)) {
+            res.status(403).json({ ok: false, error: 'cross-site request blocked' });
+            return;
+        }
+        next();
+    });
     remoteApp.use(express.json({ limit: '256kb' }));
 
     remoteApp.get('/', (req, res) => {
@@ -2312,6 +2356,34 @@ function createWindow() {
     mainWindow.loadFile(path.join(__dirname, 'index.html'));
 }
 
+// Pages must never load inside a Fluxo window: they would get the preload API.
+// window.open and stray link clicks go to the system browser instead.
+function openInSystemBrowser(rawUrl) {
+    try {
+        const url = new URL(String(rawUrl || ''));
+        if (url.protocol === 'https:' || url.protocol === 'http:') shell.openExternal(url.toString());
+    } catch {}
+}
+
+app.on('web-contents-created', (event, contents) => {
+    contents.setWindowOpenHandler(({ url }) => {
+        openInSystemBrowser(url);
+        return { action: 'deny' };
+    });
+    contents.on('will-navigate', (navigationEvent, url) => {
+        const current = contents.getURL();
+        let sameDocument = false;
+        try {
+            const next = new URL(url);
+            const now = new URL(current);
+            sameDocument = next.protocol === now.protocol && next.host === now.host && next.pathname === now.pathname;
+        } catch {}
+        if (sameDocument) return;
+        navigationEvent.preventDefault();
+        openInSystemBrowser(url);
+    });
+});
+
 app.whenReady().then(async () => {
     await startControlServer();
     warmupYtDlp();
@@ -2631,7 +2703,7 @@ ipcMain.handle('download-audio', async (event, url, title, collectionTitle = '')
         await fs.promises.mkdir(targetDir, { recursive: true });
 
         const safeTitle = sanitizeFileName(title);
-        const outputPath = path.join(targetDir, `${safeTitle}.%(ext)s`);
+        const outputPath = path.join(escapeYtDlpTemplate(targetDir), `${escapeYtDlpTemplate(safeTitle)}.%(ext)s`);
 
         await ytDlpWithExtractorFallback(normalizeYouTubeTarget(url || title), {
             extractAudio: true,
@@ -2658,7 +2730,7 @@ ipcMain.handle('convert-current-track', async (event, track, format = 'mp3') => 
         await fs.promises.mkdir(targetDir, { recursive: true });
 
         const title = sanitizeFileName(track?.title, 'Fluxo Convertido');
-        const outputPath = path.join(targetDir, `${title}.%(ext)s`);
+        const outputPath = path.join(escapeYtDlpTemplate(targetDir), `${escapeYtDlpTemplate(title)}.%(ext)s`);
 
         await ytDlpWithExtractorFallback(getTrackTargetFromPayload(track), {
             extractAudio: true,
@@ -2685,7 +2757,7 @@ ipcMain.handle('export-track-sample', async (event, track, startSeconds = 0, end
         await fs.promises.mkdir(targetDir, { recursive: true });
 
         const title = sanitizeFileName(`${track?.title || 'Fluxo Sample'} ${formatSecondsLabel(start)}-${formatSecondsLabel(end)}`, 'Fluxo Sample');
-        const outputPath = path.join(targetDir, `${title}.%(ext)s`);
+        const outputPath = path.join(escapeYtDlpTemplate(targetDir), `${escapeYtDlpTemplate(title)}.%(ext)s`);
 
         await ytDlpWithExtractorFallback(getTrackTargetFromPayload(track), {
             extractAudio: true,

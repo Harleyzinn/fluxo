@@ -6,7 +6,7 @@
 .theme-auto-toggle { display:flex; align-items:center; gap:6px; font-weight:700; color:var(--text-main); cursor:pointer; margin-right:6px; }
 .theme-auto-toggle input { accent-color:var(--neon-cyan); width:16px; height:16px; }
 .theme-auto-field { display:flex; align-items:center; gap:6px; }
-.theme-auto-field input { width:96px; min-width:0; }
+.theme-auto-field input { width:122px; min-width:0; padding:6px 10px; font-variant-numeric:tabular-nums; }
 .theme-auto-row select { flex:1 1 150px; min-width:0; max-width:240px; }
 .theme-auto-row:not(.active) :is(select, input[type="time"]) { opacity:.6; }
 .theme-auto-status { flex-basis:100%; font-size:.74rem; min-height:1em; }

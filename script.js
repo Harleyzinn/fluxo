@@ -1064,36 +1064,36 @@ menuButtons.forEach(btn => {
 // ========================================================
 const FLUXO_THEMES_NEW_IN = '3.9.37';
 const VOLUME_SEVEN_THEMES = [
-    { id: 'demonslayer', name: 'Demon Slayer / Corpo de Cacadores', desc: 'Haori xadrez, glicinias e um player lateral de vigilia.', icon: 'ph-sword', category: 'anime', colors: ['#1a2620', '#4fc99a', '#ef6a5a'] },
-    { id: 'heroacademia', name: 'My Hero Academia / Agencia', desc: 'Quadrinho de herois: retícula, balões e menu no topo.', icon: 'ph-lightning', category: 'anime', colors: ['#fffdf6', '#1f4fbf', '#c8362a'] },
-    { id: 'hunterxhunter', name: 'Hunter x Hunter / Licenca', desc: 'Carteira de licenca, trilho de icones e player no topo.', icon: 'ph-identification-card', category: 'anime', colors: ['#f8fbf6', '#23724a', '#b3392c'] },
-    { id: 'alchemist', name: 'Fullmetal Alchemist / Circulo', desc: 'Circulos de transmutacao, latao e menu a direita.', icon: 'ph-circle-notch', category: 'anime', colors: ['#2a211a', '#e0ac4a', '#e2685c'] },
-    { id: 'bleach', name: 'Bleach / Sociedade das Almas', desc: 'Preto e branco absoluto, placar de indices e player no topo.', icon: 'ph-moon', category: 'anime', colors: ['#151517', '#ff8a2a', '#7ab4ff'] },
-    { id: 'spyfamily', name: 'Spy x Family / Operacao Strix', desc: 'Dossie anos 60, menu no rodape e player flutuante.', icon: 'ph-detective', category: 'anime', colors: ['#fbf5e8', '#a2342c', '#2f6266'] },
-    { id: 'frieren', name: 'Frieren / Diario de Viagem', desc: 'Grimorio pastel, trilho a direita e player flutuante.', icon: 'ph-sparkle', category: 'anime', colors: ['#fafbfc', '#3f6f9a', '#7d5aa6'] },
-    { id: 'mobpsycho', name: 'Mob Psycho 100 / Medidor', desc: 'Medidor de emocao no deck, menu no topo e player lateral.', icon: 'ph-gauge', category: 'anime', colors: ['#ffffff', '#6236c9', '#d23c70'] },
-    { id: 'onepunch', name: 'One Punch Man / Um Soco', desc: 'Minimalismo plano, marca gigante e fila em grade.', icon: 'ph-hand-fist', category: 'anime', colors: ['#ffffff', '#c8102e', '#1a5fa8'] },
-    { id: 'tokyoghoul', name: 'Tokyo Ghoul / Anteiku', desc: 'Kagune vermelho, menu a direita e player lateral esquerdo.', icon: 'ph-mask-sad', category: 'anime', colors: ['#1a1214', '#ff4d5a', '#a9b0b8'] },
-    { id: 'haikyuu', name: 'Haikyuu / Quadra', desc: 'Placar de jogo, linhas de quadra e menu no topo.', icon: 'ph-volleyball', category: 'anime', colors: ['#1a2440', '#ff8f33', '#f5cf55'] },
-    { id: 'gurrenlagann', name: 'Gurren Lagann / Espiral', desc: 'Espiral de broca, cantos chanfrados e player no topo.', icon: 'ph-spiral', category: 'anime', colors: ['#27140c', '#ff6a2e', '#58bdff'] },
-    { id: 'killlakill', name: 'Kill la Kill / Uniforme', desc: 'Tipografia gigante, trilho de icones e player lateral.', icon: 'ph-scissors', category: 'anime', colors: ['#141414', '#ff2a3d', '#f5f5f5'] },
-    { id: 'steinsgate', name: 'Steins;Gate / Divergencia', desc: 'Tubos nixie, laboratorio e indice numerado.', icon: 'ph-clock-countdown', category: 'anime', colors: ['#17120c', '#ffa244', '#6fd3c7'] },
-    { id: 'codegeass', name: 'Code Geass / Xeque', desc: 'Tabuleiro de xadrez, menu a direita e player no topo.', icon: 'ph-crown', category: 'anime', colors: ['#1c1429', '#e05ad8', '#e8c15a'] },
-    { id: 'berserk', name: 'Berserk / Marca', desc: 'Ferro rebitado, player flutuante e fila de ingressos.', icon: 'ph-shield', category: 'anime', colors: ['#1a1816', '#d0503f', '#a9a99f'] },
-    { id: 'vinland', name: 'Vinland Saga / Mar do Norte', desc: 'Ondas, menu no topo e player flutuante sobre o mar.', icon: 'ph-anchor', category: 'anime', colors: ['#f5f8f9', '#255a7a', '#a0532a'] },
-    { id: 'edgerunners', name: 'Cyberpunk Edgerunners / Netrunner', desc: 'Neon amarelo, menu no rodape e player lateral.', icon: 'ph-cpu', category: 'anime', colors: ['#151a22', '#f6e94b', '#3ee6d6'] },
-    { id: 'ghostshell', name: 'Ghost in the Shell / Secao 9', desc: 'Rede de dados, trilho a direita e player no topo.', icon: 'ph-globe-hemisphere-west', category: 'anime', colors: ['#0d1d18', '#3de6a2', '#86b8ff'] },
-    { id: 'violet', name: 'Violet Evergarden / Cartas', desc: 'Papel pautado, maquina de escrever e fila de cartas.', icon: 'ph-envelope-open', category: 'anime', colors: ['#fbf7ef', '#2e4a7d', '#a1445a'] },
-    { id: 'bocchi', name: 'Bocchi the Rock / Pedaleira', desc: 'Pedais de guitarra no menu, menu a direita e fila em grade.', icon: 'ph-guitar', category: 'anime', colors: ['#fff4f7', '#c1306b', '#2a69ab'] },
-    { id: 'oshinoko', name: 'Oshi no Ko / Palco', desc: 'Estrelas nos olhos, menu no topo e player lateral esquerdo.', icon: 'ph-star-four', category: 'anime', colors: ['#22142f', '#ff6cbc', '#86dcff'] },
-    { id: 'bluelock', name: 'Blue Lock / Ego', desc: 'Prancheta tatica, trilho de icones e fila em grade.', icon: 'ph-soccer-ball', category: 'anime', colors: ['#10203f', '#4f93ff', '#c8f04b'] },
-    { id: 'sololeveling', name: 'Solo Leveling / Sistema', desc: 'Janela de sistema, menu no rodape e player no topo.', icon: 'ph-sword', category: 'anime', colors: ['#0f1830', '#55a8ff', '#b585ff'] },
-    { id: 'madeinabyss', name: 'Made in Abyss / Camadas', desc: 'Camadas de profundidade, menu no topo e placar de indice.', icon: 'ph-stack', category: 'anime', colors: ['#f6efe1', '#8a3b1d', '#2c6a6a'] },
-    { id: 'champloo', name: 'Samurai Champloo / Edo Beats', desc: 'Hip-hop de Edo, disco e player lateral direito.', icon: 'ph-vinyl-record', category: 'anime', colors: ['#faf3e3', '#ae3a1a', '#265f6c'] },
-    { id: 'trigun', name: 'Trigun / Planeta Areia', desc: 'Deserto de dois sois, menu a direita e placar de indice.', icon: 'ph-sun-dim', category: 'anime', colors: ['#fbf1dc', '#b0241c', '#1d6a86'] },
-    { id: 'yuyuhakusho', name: 'Yu Yu Hakusho / Detetive', desc: 'Energia espiritual, trilho de icones e player no topo.', icon: 'ph-hand-pointing', category: 'anime', colors: ['#16261b', '#62d66f', '#ffcf43'] },
-    { id: 'lain', name: 'Serial Experiments Lain / Wired', desc: 'Fios eletricos, protocolo e player flutuante.', icon: 'ph-plugs-connected', category: 'anime', colors: ['#12121a', '#c9a0ff', '#ff7373'] },
-    { id: 'kaguya', name: 'Kaguya-sama / Conselho', desc: 'Sala do conselho estudantil, menu no rodape e fila em grade.', icon: 'ph-heart-half', category: 'anime', colors: ['#fff7f8', '#b01f4b', '#2c5c9e'] }
+    { id: 'demonslayer', name: 'Demon Slayer / Corpo de Cacadores', desc: 'Haori xadrez, glicinias e um player lateral de vigilia.', icon: 'ph-sword', category: 'anime', colors: ['#1a2620', '#4fc99a', '#ef6a5a'], tags: ['menu a esquerda', 'player lateral', 'fila em lista'] },
+    { id: 'heroacademia', name: 'My Hero Academia / Agencia', desc: 'Quadrinho de herois: retícula, balões e menu no topo.', icon: 'ph-lightning', category: 'anime', colors: ['#fffdf6', '#1f4fbf', '#c8362a'], tags: ['menu no topo', 'player embaixo', 'fila em grade'] },
+    { id: 'hunterxhunter', name: 'Hunter x Hunter / Licenca', desc: 'Carteira de licenca, trilho de icones e player no topo.', icon: 'ph-identification-card', category: 'anime', colors: ['#f8fbf6', '#23724a', '#b3392c'], tags: ['menu de icones', 'player no topo', 'fila em ingressos'] },
+    { id: 'alchemist', name: 'Fullmetal Alchemist / Circulo', desc: 'Circulos de transmutacao, latao e menu a direita.', icon: 'ph-circle-notch', category: 'anime', colors: ['#2a211a', '#e0ac4a', '#e2685c'], tags: ['menu a direita', 'player embaixo', 'fila em lista'] },
+    { id: 'bleach', name: 'Bleach / Sociedade das Almas', desc: 'Preto e branco absoluto, placar de indices e player no topo.', icon: 'ph-moon', category: 'anime', colors: ['#151517', '#ff8a2a', '#7ab4ff'], tags: ['menu a esquerda', 'player no topo', 'fila em partitura'] },
+    { id: 'spyfamily', name: 'Spy x Family / Operacao Strix', desc: 'Dossie anos 60, menu no rodape e player flutuante.', icon: 'ph-detective', category: 'anime', colors: ['#fbf5e8', '#a2342c', '#2f6266'], tags: ['menu no rodape', 'player flutuante', 'fila deslocada'] },
+    { id: 'frieren', name: 'Frieren / Diario de Viagem', desc: 'Grimorio pastel, trilho a direita e player flutuante.', icon: 'ph-sparkle', category: 'anime', colors: ['#fafbfc', '#3f6f9a', '#7d5aa6'], tags: ['menu de icones a direita', 'player flutuante', 'fila em lista'] },
+    { id: 'mobpsycho', name: 'Mob Psycho 100 / Medidor', desc: 'Medidor de emocao no deck, menu no topo e player lateral.', icon: 'ph-gauge', category: 'anime', colors: ['#ffffff', '#6236c9', '#d23c70'], tags: ['menu no topo', 'player lateral', 'fila em lista'] },
+    { id: 'onepunch', name: 'One Punch Man / Um Soco', desc: 'Minimalismo plano, marca gigante e fila em grade.', icon: 'ph-hand-fist', category: 'anime', colors: ['#ffffff', '#c8102e', '#1a5fa8'], tags: ['menu a esquerda', 'player embaixo', 'fila em grade'] },
+    { id: 'tokyoghoul', name: 'Tokyo Ghoul / Anteiku', desc: 'Kagune vermelho, menu a direita e player lateral esquerdo.', icon: 'ph-mask-sad', category: 'anime', colors: ['#1a1214', '#ff4d5a', '#a9b0b8'], tags: ['menu a direita', 'player lateral', 'fila em ingressos'] },
+    { id: 'haikyuu', name: 'Haikyuu / Quadra', desc: 'Placar de jogo, linhas de quadra e menu no topo.', icon: 'ph-volleyball', category: 'anime', colors: ['#1a2440', '#ff8f33', '#f5cf55'], tags: ['menu no topo', 'player embaixo', 'fila em partitura'] },
+    { id: 'gurrenlagann', name: 'Gurren Lagann / Espiral', desc: 'Espiral de broca, cantos chanfrados e player no topo.', icon: 'ph-spiral', category: 'anime', colors: ['#27140c', '#ff6a2e', '#58bdff'], tags: ['menu a esquerda', 'player no topo', 'fila deslocada'] },
+    { id: 'killlakill', name: 'Kill la Kill / Uniforme', desc: 'Tipografia gigante, trilho de icones e player lateral.', icon: 'ph-scissors', category: 'anime', colors: ['#141414', '#ff2a3d', '#f5f5f5'], tags: ['menu de icones', 'player lateral', 'fila em partitura'] },
+    { id: 'steinsgate', name: 'Steins;Gate / Divergencia', desc: 'Tubos nixie, laboratorio e indice numerado.', icon: 'ph-clock-countdown', category: 'anime', colors: ['#17120c', '#ffa244', '#6fd3c7'], tags: ['menu a esquerda', 'player embaixo', 'fila em lista'] },
+    { id: 'codegeass', name: 'Code Geass / Xeque', desc: 'Tabuleiro de xadrez, menu a direita e player no topo.', icon: 'ph-crown', category: 'anime', colors: ['#1c1429', '#e05ad8', '#e8c15a'], tags: ['menu a direita', 'player no topo', 'fila em grade'] },
+    { id: 'berserk', name: 'Berserk / Marca', desc: 'Ferro rebitado, player flutuante e fila de ingressos.', icon: 'ph-shield', category: 'anime', colors: ['#1a1816', '#d0503f', '#a9a99f'], tags: ['menu a esquerda', 'player flutuante', 'fila em ingressos'] },
+    { id: 'vinland', name: 'Vinland Saga / Mar do Norte', desc: 'Ondas, menu no topo e player flutuante sobre o mar.', icon: 'ph-anchor', category: 'anime', colors: ['#f5f8f9', '#255a7a', '#a0532a'], tags: ['menu no topo', 'player flutuante', 'fila em lista'] },
+    { id: 'edgerunners', name: 'Cyberpunk Edgerunners / Netrunner', desc: 'Neon amarelo, menu no rodape e player lateral.', icon: 'ph-cpu', category: 'anime', colors: ['#151a22', '#f6e94b', '#3ee6d6'], tags: ['menu no rodape', 'player lateral', 'fila deslocada'] },
+    { id: 'ghostshell', name: 'Ghost in the Shell / Secao 9', desc: 'Rede de dados, trilho a direita e player no topo.', icon: 'ph-globe-hemisphere-west', category: 'anime', colors: ['#0d1d18', '#3de6a2', '#86b8ff'], tags: ['menu de icones a direita', 'player no topo', 'fila em lista'] },
+    { id: 'violet', name: 'Violet Evergarden / Cartas', desc: 'Papel pautado, maquina de escrever e fila de cartas.', icon: 'ph-envelope-open', category: 'anime', colors: ['#fbf7ef', '#2e4a7d', '#a1445a'], tags: ['menu a esquerda', 'player embaixo', 'fila deslocada'] },
+    { id: 'bocchi', name: 'Bocchi the Rock / Pedaleira', desc: 'Pedais de guitarra no menu, menu a direita e fila em grade.', icon: 'ph-guitar', category: 'anime', colors: ['#fff4f7', '#c1306b', '#2a69ab'], tags: ['menu a direita', 'player flutuante', 'fila em grade'] },
+    { id: 'oshinoko', name: 'Oshi no Ko / Palco', desc: 'Estrelas nos olhos, menu no topo e player lateral esquerdo.', icon: 'ph-star-four', category: 'anime', colors: ['#22142f', '#ff6cbc', '#86dcff'], tags: ['menu no topo', 'player lateral', 'fila em lista'] },
+    { id: 'bluelock', name: 'Blue Lock / Ego', desc: 'Prancheta tatica, trilho de icones e fila em grade.', icon: 'ph-soccer-ball', category: 'anime', colors: ['#10203f', '#4f93ff', '#c8f04b'], tags: ['menu de icones', 'player embaixo', 'fila em grade'] },
+    { id: 'sololeveling', name: 'Solo Leveling / Sistema', desc: 'Janela de sistema, menu no rodape e player no topo.', icon: 'ph-sword', category: 'anime', colors: ['#0f1830', '#55a8ff', '#b585ff'], tags: ['menu no rodape', 'player no topo', 'fila em lista'] },
+    { id: 'madeinabyss', name: 'Made in Abyss / Camadas', desc: 'Camadas de profundidade, menu no topo e placar de indice.', icon: 'ph-stack', category: 'anime', colors: ['#f6efe1', '#8a3b1d', '#2c6a6a'], tags: ['menu no topo', 'player flutuante', 'fila em partitura'] },
+    { id: 'champloo', name: 'Samurai Champloo / Edo Beats', desc: 'Hip-hop de Edo, disco e player lateral direito.', icon: 'ph-vinyl-record', category: 'anime', colors: ['#faf3e3', '#ae3a1a', '#265f6c'], tags: ['menu a esquerda', 'player lateral', 'fila deslocada'] },
+    { id: 'trigun', name: 'Trigun / Planeta Areia', desc: 'Deserto de dois sois, menu a direita e placar de indice.', icon: 'ph-sun-dim', category: 'anime', colors: ['#fbf1dc', '#b0241c', '#1d6a86'], tags: ['menu a direita', 'player embaixo', 'fila em partitura'] },
+    { id: 'yuyuhakusho', name: 'Yu Yu Hakusho / Detetive', desc: 'Energia espiritual, trilho de icones e player no topo.', icon: 'ph-hand-pointing', category: 'anime', colors: ['#16261b', '#62d66f', '#ffcf43'], tags: ['menu de icones', 'player no topo', 'fila deslocada'] },
+    { id: 'lain', name: 'Serial Experiments Lain / Wired', desc: 'Fios eletricos, protocolo e player flutuante.', icon: 'ph-plugs-connected', category: 'anime', colors: ['#12121a', '#c9a0ff', '#ff7373'], tags: ['menu a esquerda', 'player flutuante', 'fila em ingressos'] },
+    { id: 'kaguya', name: 'Kaguya-sama / Conselho', desc: 'Sala do conselho estudantil, menu no rodape e fila em grade.', icon: 'ph-heart-half', category: 'anime', colors: ['#fff7f8', '#b01f4b', '#2c5c9e'], tags: ['menu no rodape', 'player embaixo', 'fila em grade'] }
 ];
 const VOLUME_SIX_THEMES = [
     { id: 'sakura', name: 'Sakura / Hanami', desc: 'Indice a pincel, petalas discretas e deck cor de flor.', icon: 'ph-flower', category: 'mood', colors: ['#fdf7f8', '#b23a62', '#3a2a30'] },
@@ -1168,7 +1168,15 @@ const COLLECTION_THEMES = [
 ];
 
 let themeSwitchFrame = 0;
-function applyThemeClass(themeId) {
+// Theme ids arrive from localStorage, backups, plugins and the local control server.
+// A value with a space makes classList.add throw, which used to abort startup for good.
+function sanitizeThemeId(themeId) {
+    const id = String(themeId || '').trim().toLowerCase();
+    return /^[a-z0-9]{1,40}$/.test(id) ? id : 'default';
+}
+
+function applyThemeClass(rawThemeId) {
+    const themeId = sanitizeThemeId(rawThemeId);
     // Layout themes move the nav and player; without this the old layout animates into the new one.
     document.body.classList.add('fx-theme-switching');
     cancelAnimationFrame(themeSwitchFrame);
@@ -1189,6 +1197,7 @@ function applyThemeClass(themeId) {
     document.body.classList.toggle('volume-five-theme', VOLUME_FIVE_THEMES.some(theme => theme.id === themeId));
     document.body.classList.toggle('volume-six-theme', VOLUME_SIX_THEMES.some(theme => theme.id === themeId));
     document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === themeId));
+    return themeId;
 }
 
 const savedTheme = localStorage.getItem('fluxo_theme') || 'default';
@@ -1257,7 +1266,19 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.37', date: '17/12/2026', title: '30 layouts de anime, Volume 6 e tema automatico dia/noite', badge: 'Atual',
+        version: '3.9.38', date: '17/12/2026', title: 'Seguranca do controle local, acessibilidade e busca por layout', badge: 'Atual',
+        items: [
+            'Seguranca: sites abertos no navegador nao conseguem mais acionar o controle local do Fluxo (porta do Stream Deck). Stream Deck, atalhos e links digitados continuam funcionando.',
+            'Um nome de tema invalido enviado por plugin, automacao ou controle remoto podia impedir o Fluxo de abrir ate limpar os dados. Agora ele volta ao tema padrao.',
+            'Links e janelas externas abrem no navegador do sistema, nunca dentro do Fluxo.',
+            'Downloads: titulos com %, nomes reservados do Windows (CON, NUL...) ou pontos no final nao quebram mais o arquivo.',
+            'Temas de anime mostram etiquetas do layout (menu no topo, player flutuante, fila em grade...) e a busca encontra por elas. Cada filtro mostra quantos temas tem.',
+            'Acessibilidade: foco visivel ao navegar pelo teclado em todos os temas e respeito a opcao do sistema de reduzir animacoes.',
+            'Campos de horario do tema automatico nao cortam mais o texto.'
+        ]
+    },
+    {
+        version: '3.9.37', date: '17/12/2026', title: '30 layouts de anime, Volume 6 e tema automatico dia/noite', badge: 'Anterior',
         items: [
             'Trinta temas inspirados em animes, cada um com um layout diferente: menu no topo, no rodape, em trilho de icones ou dos dois lados; player em cima, embaixo, flutuante ou em coluna lateral; fila em lista, grade, deslocada, ingresso ou partitura. Usam so cores, formas e composicao, sem personagens ou logos.',
             'Volume 6 com dez temas originais: Sakura, Deserto, LAN House, Sala de Concerto, Boombox, Album de Fotos, Mainframe, Floresta, VHS e Lofi. Sao 132 temas desktop.',
@@ -2163,11 +2184,15 @@ function renderThemes() {
         const scroller = findThemeScroller();
         const previousScrollTop = scroller?.scrollTop || 0;
         resultsList.querySelectorAll('.theme-result-item, .theme-empty-result').forEach(item => item.remove());
-        const filteredThemes = themes.filter(theme => {
-            const haystack = normalizeThemeFilter(`${theme.id} ${theme.name} ${theme.desc}`);
-            const group = theme.category || (gameThemes.has(theme.id) ? 'games' : animeThemes.has(theme.id) ? 'anime' : theme.id === 'tron' ? 'cinema' : 'design');
-            const inCategory = category === 'all' || (category === 'favorites' ? favorites.has(theme.id) : category === 'new' ? FLUXO_NEW_THEMES.some(item => item.id === theme.id) : group === category);
-            return inCategory && (!query || haystack.includes(query));
+        const groupOf = theme => theme.category || (gameThemes.has(theme.id) ? 'games' : animeThemes.has(theme.id) ? 'anime' : theme.id === 'tron' ? 'cinema' : 'design');
+        const inCategory = (theme, value) => value === 'all' || (value === 'favorites' ? favorites.has(theme.id) : value === 'new' ? FLUXO_NEW_THEMES.some(item => item.id === theme.id) : groupOf(theme) === value);
+        const matchesQuery = theme => !query || normalizeThemeFilter(`${theme.id} ${theme.name} ${theme.desc} ${(theme.tags || []).join(' ')}`).includes(query);
+        const filteredThemes = themes.filter(theme => inCategory(theme, category) && matchesQuery(theme));
+
+        // Each filter shows how many themes it would list for the current search.
+        [...themeCategory.options].forEach(option => {
+            option.dataset.base ||= option.textContent;
+            option.textContent = `${option.dataset.base} (${themes.filter(theme => inCategory(theme, option.value) && matchesQuery(theme)).length})`;
         });
 
         const counter = document.getElementById('themeSearchCount');
@@ -2192,6 +2217,7 @@ function renderThemes() {
                     <span class="result-info">
                         <span class="result-title">${escapeHtml(theme.name)}</span>
                         <span class="result-artist">${escapeHtml(theme.desc)}</span>
+                        ${theme.tags?.length ? `<span class="theme-tags">${theme.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</span>` : ''}
                         ${theme.colors ? `<span class="theme-palette" aria-hidden="true">${theme.colors.map(color => `<span style="background:${color}"></span>`).join('')}</span>` : ''}
                     </span>
                 </button>
@@ -6725,8 +6751,7 @@ function executePluginAction(action = {}) {
         searchInput.value = String(action.query || value);
         executeSearch();
     } else if (type === 'theme') {
-        applyThemeClass(String(value || 'default'));
-        localStorage.setItem('fluxo_theme', String(value || 'default'));
+        localStorage.setItem('fluxo_theme', applyThemeClass(value));
         updateNowPlayingWidget();
     } else if (type === 'eq') {
         initEQ();
@@ -6819,8 +6844,7 @@ function runAutomationAction(rule, track) {
     const action = String(rule.action || '').toLowerCase();
     const value = String(rule.value || '').trim();
     if (action === 'theme') {
-        applyThemeClass(value || 'default');
-        localStorage.setItem('fluxo_theme', value || 'default');
+        localStorage.setItem('fluxo_theme', applyThemeClass(value));
         updateNowPlayingWidget();
     } else if (action === 'eq') {
         initEQ();
@@ -8661,8 +8685,7 @@ function handleRemoteControlAction(message = {}) {
         searchInput.value = payload.q;
         executeSearch();
     } else if (action === 'theme' && payload.id) {
-        applyThemeClass(payload.id);
-        localStorage.setItem('fluxo_theme', payload.id);
+        localStorage.setItem('fluxo_theme', applyThemeClass(payload.id));
         updateNowPlayingWidget();
     }
 

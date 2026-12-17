@@ -13,6 +13,8 @@
 .theme-emblem { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--neon-cyan); flex-shrink: 0; font-size: 1.6rem; color: var(--neon-cyan); }
 .theme-palette { display: flex; gap: 5px; margin-top: 8px; }
 .theme-palette > span { width: 22px; height: 8px; border: 1px solid color-mix(in srgb,var(--text-main) 25%,transparent); }
+.theme-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.theme-tags > span { padding: 2px 7px; font-size: .68rem; line-height: 1.4; letter-spacing: .02em; color: var(--text-main); border: 1px solid color-mix(in srgb,var(--text-main) 28%,transparent); border-radius: 999px; background: color-mix(in srgb,var(--text-main) 6%,transparent); text-transform: none; white-space: nowrap; }
 .theme-favorite-button { width: 40px; height: 40px; align-self: center; border: 1px solid var(--theme-line, var(--text-muted)); border-radius: 4px; font-size: 1.2rem; }
 .theme-favorite-button.active { color: var(--neon-pink); border-color: currentColor; background: color-mix(in srgb,var(--neon-pink) 10%,transparent); }
 .theme-select-button:focus-visible, .theme-favorite-button:focus-visible, .theme-clear-search:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }

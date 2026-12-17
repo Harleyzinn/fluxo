@@ -123,6 +123,19 @@ def contrast(a, b):
     return (hi + .05) / (lo + .05)
 
 
+# Plain-language layout tags shown in the theme picker and matched by its search.
+NAV_TAGS = {'left': 'menu a esquerda', 'right': 'menu a direita', 'top': 'menu no topo', 'bottom': 'menu no rodape',
+            'rail-left': 'menu de icones', 'rail-right': 'menu de icones a direita'}
+DECK_TAGS = {'bottom': 'player embaixo', 'top': 'player no topo', 'side-right': 'player lateral',
+             'side-left': 'player lateral', 'float': 'player flutuante'}
+QUEUE_TAGS = {'rows': 'fila em lista', 'grid': 'fila em grade', 'offset': 'fila deslocada',
+              'ticket': 'fila em ingressos', 'score': 'fila em partitura'}
+
+
+def layout_tags(t):
+    return [NAV_TAGS[t['nav']], DECK_TAGS[t['deck']], QUEUE_TAGS[t['queue']]]
+
+
 def check(themes):
     seen = {}
     for t in themes:
@@ -371,7 +384,7 @@ def main():
     css = HEADER + '\n' + '\n\n'.join(css_for(t) for t in THEMES) + '\n'
     (ROOT / 'themes-volume-seven.css').write_text(css, encoding='utf-8')
     entries = ',\n'.join(
-        f"    {{ id: '{t['id']}', name: '{t['name']}', desc: '{t['desc']}', icon: '{t['icon']}', category: 'anime', colors: ['{t['pal'][1]}', '{t['pal'][4]}', '{t['pal'][5]}'] }}"
+        f"    {{ id: '{t['id']}', name: '{t['name']}', desc: '{t['desc']}', icon: '{t['icon']}', category: 'anime', colors: ['{t['pal'][1]}', '{t['pal'][4]}', '{t['pal'][5]}'], tags: [{', '.join(repr(tag) for tag in layout_tags(t))}] }}"
         for t in THEMES)
     block = f"const VOLUME_SEVEN_THEMES = [\n{entries}\n];\n"
     script = (ROOT / 'script.js').read_text(encoding='utf-8')

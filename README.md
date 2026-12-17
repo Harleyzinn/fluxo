@@ -2,9 +2,9 @@
 
 Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Android compartilham a identidade do projeto, com aplicativos independentes para cada plataforma.
 
-**Versao 3.9.37** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
+**Versao 3.9.38** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 3.9.37](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.37), com 132 temas, 30 layouts de anime e tema automatico dia/noite.
+Windows: [release 3.9.38](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.38), com 132 temas, busca por layout e correcoes de seguranca.
 
 ## Fluxo Mobile para Android
 
@@ -62,6 +62,14 @@ O aplicativo e destinado a **Windows 10/11 de 64 bits**. Se o Windows mostrar um
 O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiver pronta, o aplicativo avisa e reinicia para concluir a instalacao.
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
+
+## Novidades da 3.9.38
+
+- **Seguranca:** sites abertos no navegador nao conseguem mais mandar comandos para o controle local do Fluxo; Stream Deck e atalhos continuam funcionando. Links externos abrem sempre no navegador do sistema.
+- Um nome de tema invalido vindo de plugin, automacao ou controle remoto nao impede mais o Fluxo de abrir.
+- Downloads com `%` no titulo, nomes reservados do Windows ou pontos no final passam a funcionar.
+- **Busca por layout:** os temas de anime mostram etiquetas como *menu no topo*, *player flutuante* e *fila em grade*, e cada filtro mostra quantos temas tem.
+- **Acessibilidade:** foco visivel no teclado em todos os temas e respeito a opcao de reduzir animacoes do sistema.
 
 ## Novidades da 3.9.37
 

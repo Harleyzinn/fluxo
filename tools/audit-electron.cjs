@@ -604,6 +604,7 @@ async function main() {
             await page.locator('#themeCategory').selectOption('new');
             const fresh = await page.locator('.theme-result-item').evaluateAll(items => items.map(item => item.dataset.themeId));
             assert.deepEqual(fresh, await page.evaluate(() => FLUXO_NEW_THEMES.map(theme => theme.id)));
+            assert.match(await page.locator('#themeCategory option[value="new"]').textContent(), new RegExp(`\\(${fresh.length}\\)$`));
             const previous = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
             await page.locator('#btnRandomTheme').click();
             const picked = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
@@ -667,6 +668,28 @@ async function main() {
             }
             await page.evaluate(() => applyThemeClass(localStorage.getItem('fluxo_theme') || 'default'));
             assert.deepEqual(issues, []);
+        });
+        await test('untrusted theme ids and web pages cannot break or take over the app', async () => {
+            const stored = await page.evaluate(() => {
+                const before = localStorage.getItem('fluxo_theme');
+                handleRemoteControlAction({ action: 'theme', payload: { id: 'bad id' } });
+                executePluginAction({ type: 'theme', value: 'x"y' });
+                const result = [localStorage.getItem('fluxo_theme'), [...document.body.classList].some(name => /bad|x"y/.test(name))];
+                applyThemeClass(before || 'default'); localStorage.setItem('fluxo_theme', before || 'default');
+                return result;
+            });
+            assert.deepEqual(stored, ['default', false]);
+            // Sent from Node, like Stream Deck; a browser tab adds the headers below.
+            const base = await page.evaluate(async () => (await window.electronAPI.getAppInfo())?.controlServer?.url || 'http://127.0.0.1:38995');
+            const status = async headers => (await fetch(`${base}/action/noop`, { method: 'POST', headers })).status;
+            assert.equal(await status({}), 200);
+            assert.equal(await status({ 'sec-fetch-site': 'cross-site' }), 403);
+            assert.equal(await status({ origin: 'https://site.invalid' }), 403);
+            const windows = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length);
+            await page.evaluate(() => window.open('https://site.invalid/', '_blank'));
+            await page.waitForTimeout(300);
+            assert.equal(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length), windows);
+            assert.match(page.url(), /^file:/);
         });
         await test('no uncaught renderer exceptions', () => assert.deepEqual(errors, []));
         await page.screenshot({ path: path.join(profile, 'audit.png') });
