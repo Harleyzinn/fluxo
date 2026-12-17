@@ -62,6 +62,7 @@
       "themes-volume-six.css",
       "themes-volume-seven.css",
       "fonts/**/*",
+      "features/**/*",
       "icon.ico",
       "README.md",
       "node_modules/**/*",

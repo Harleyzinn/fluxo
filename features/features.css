@@ -1,0 +1,53 @@
+/* Styles for the feature modules in features/*.js. Every color comes from the
+   active theme's variables, so these views follow all 132 themes. */
+
+/* ---- Synced lyrics ------------------------------------------------------ */
+#lyricContent.lyrics-synced { padding: 0 !important; text-align: left !important; white-space: normal !important; line-height: 1.5 !important; }
+.lyrics-sync-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; background: var(--bg-panel); border-bottom: var(--border-tech); color: var(--text-muted); font-size: .8rem; }
+.lyrics-sync-bar span { flex: 1 1 220px; }
+.lyrics-sync-lines { max-height: 56vh; overflow-y: auto; padding: 18px 26px 40vh; scroll-behavior: smooth; }
+.lyric-line { margin: 0; padding: 6px 10px; border-radius: 6px; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; transition: color .2s, transform .2s, background .2s; transform-origin: left center; }
+.lyric-line:hover { color: var(--text-main); background: color-mix(in srgb, var(--text-main) 6%, transparent); }
+.lyric-line.active { color: var(--text-main); font-weight: 700; transform: scale(1.04); background: color-mix(in srgb, var(--neon-cyan) 14%, transparent); box-shadow: inset 3px 0 0 var(--neon-cyan); }
+
+.karaoke-overlay { position: fixed; inset: 0; z-index: 99990; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 40px; background: color-mix(in srgb, var(--bg-base, #05070c) 94%, transparent); color: var(--text-main); backdrop-filter: blur(10px); text-align: center; }
+.karaoke-close { position: absolute; top: 22px; right: 22px; }
+.karaoke-track { color: var(--neon-cyan); font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; }
+.karaoke-lines { display: grid; gap: 18px; max-width: 1000px; }
+.karaoke-lines p { margin: 0; }
+.karaoke-prev, .karaoke-next { color: var(--text-muted); font-size: clamp(1rem, 2.4vw, 1.6rem); opacity: .7; min-height: 1.4em; }
+.karaoke-now { font-size: clamp(1.8rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15; min-height: 1.2em; text-shadow: 0 0 28px color-mix(in srgb, var(--neon-cyan) 40%, transparent); }
+.karaoke-now.karaoke-pop { animation: fluxoKaraokePop .35s ease-out; }
+.karaoke-progress { width: min(640px, 80vw); height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text-main) 14%, transparent); overflow: hidden; }
+.karaoke-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink)); transition: width .25s linear; }
+@keyframes fluxoKaraokePop { from { opacity: .4; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* ---- Shared panel layout for feature views ------------------------------ */
+.stats-view, .prefs-view, .feature-view { list-style: none; display: grid; gap: 18px; padding: 20px 22px 28px !important; color: var(--text-main); }
+.feature-view h4, .stats-view h4, .prefs-view h4 { margin: 0 0 8px; color: var(--neon-cyan); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.feature-hint { margin: 0; color: var(--text-muted); font-size: .85rem; line-height: 1.5; }
+
+/* ---- Retrospectiva ------------------------------------------------------ */
+.stats-periods { display: flex; flex-wrap: wrap; gap: 8px; }
+.stats-periods .active { color: var(--bg-base); background: var(--neon-cyan); border-color: var(--neon-cyan); }
+.stats-empty { color: var(--text-muted); }
+.stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.stats-cards div { display: grid; gap: 4px; padding: 16px; border: var(--border-tech); border-radius: var(--item-radius); background: color-mix(in srgb, var(--neon-cyan) 6%, transparent); }
+.stats-cards strong { font-size: 1.6rem; color: var(--text-main); }
+.stats-cards span { color: var(--text-muted); font-size: .8rem; }
+.stats-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.stats-columns ol { margin: 0; padding-left: 22px; display: grid; gap: 7px; }
+.stats-columns li span { display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stats-columns li small { color: var(--text-muted); }
+.stats-hour-bars { display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 3px; height: 90px; padding: 6px; border: var(--border-tech); border-radius: var(--item-radius); }
+.stats-hour-bars span { display: block; min-height: 2px; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink)); }
+.stats-hours p { margin: 10px 0 0; color: var(--text-muted); font-size: .9rem; }
+
+/* ---- Preferences -------------------------------------------------------- */
+.prefs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px 16px; border: var(--border-tech); border-radius: var(--item-radius); }
+.prefs-row > div { flex: 1 1 260px; display: grid; gap: 3px; }
+.prefs-row strong { color: var(--text-main); }
+.prefs-row small { color: var(--text-muted); line-height: 1.45; }
+.prefs-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--neon-cyan); }
+.prefs-row select { min-width: 150px; }
+.playlist-crossfade { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: .85rem; }

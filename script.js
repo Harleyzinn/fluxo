@@ -3010,7 +3010,15 @@ function estimateTrackBpm(track) {
     return 120;
 }
 
+// Crossfade length in seconds chosen by the user (Preferencias) or by the playing playlist; 0 = automatic.
+let crossfadeSecondsOverride = clampNumber(Number(localStorage.getItem('fluxo_crossfade_seconds')), 0, 12, 0);
+
+function getCrossfadeLeadSeconds() {
+    return Math.max(6, crossfadeSecondsOverride + 1.5);
+}
+
 function getSmartFadeDuration(nextTrack) {
+    if (crossfadeSecondsOverride > 0) return crossfadeSecondsOverride * 1000;
     if (!isBpmTransitionEnabled || !queue[currentIndex] || !nextTrack) return 850;
     const currentBpm = estimateTrackBpm(queue[currentIndex]);
     const nextBpm = estimateTrackBpm(nextTrack);
@@ -3254,6 +3262,30 @@ function buildAutoMixQueries(currentTrack, seedTrack = autoMixSeedTrack) {
     return queries.slice(0, 7);
 }
 
+// Keeps the same artist from playing twice in a row (and softly, three songs apart).
+function getArtistRepeatPenalty(candidate, currentTrack) {
+    const artistOf = track => normalizeLookupText(track?.artist || '');
+    const artist = artistOf(candidate);
+    if (!artist) return 0;
+    if (artist === artistOf(currentTrack)) return 30;
+    const previous = queue[Math.max(0, currentIndex - 1)];
+    return previous && previous !== currentTrack && artist === artistOf(previous) ? 12 : 0;
+}
+
+// "Continuar com musicas parecidas" (Preferencias): when the last song ends with
+// Auto-Mix off, add one similar song instead of stopping.
+async function appendSimilarWhenQueueEnds() {
+    if (isAutoMix || loopMode === 1 || localStorage.getItem('fluxo_continue_similar') === 'off') return false;
+    if (currentIndex !== queue.length - 1 || !queue[currentIndex]) return false;
+    const seed = normalizeTrack(queue[currentIndex]);
+    const next = seed ? await getSmartAutoMixTrack(seed, seed) : null;
+    if (!next) return false;
+    queue.push(next);
+    originalQueue.push(next);
+    publishRoomState();
+    return true;
+}
+
 async function getSmartAutoMixTrack(currentTrack, seedTrack = autoMixSeedTrack) {
     const seen = getSeenTrackSets();
     const collected = [];
@@ -3266,7 +3298,7 @@ async function getSmartAutoMixTrack(currentTrack, seedTrack = autoMixSeedTrack) 
             for (const track of data.tracks || []) {
                 const normalized = normalizeTrack(track);
                 const key = getTrackFingerprint(normalized) || normalized?.id;
-                const score = scoreAutoMixCandidate(normalized, currentTrack, seen, anchorTrack);
+                const score = scoreAutoMixCandidate(normalized, currentTrack, seen, anchorTrack) - getArtistRepeatPenalty(normalized, currentTrack);
                 if (score > -9999 && key && !collectedKeys.has(key)) {
                     collectedKeys.add(key);
                     collected.push({ track: normalized, score });
@@ -3509,9 +3541,9 @@ function saveLyricCache() {
     localStorage.setItem('fluxo_lyrics_cache', JSON.stringify(lyricCache));
 }
 
-function rememberLyricCache(cacheKey, lyrics) {
+function rememberLyricCache(cacheKey, lyrics, synced = '') {
     if (!cacheKey || !lyrics) return;
-    lyricCache[cacheKey] = { lyrics, savedAt: Date.now() };
+    lyricCache[cacheKey] = { lyrics, ...(synced ? { synced } : {}), savedAt: Date.now() };
     saveLyricCache();
 }
 
@@ -3535,20 +3567,30 @@ async function fetchLyricCandidate(query, artist, title) {
         .sort((a, b) => lyricScore(b, artist, title) - lyricScore(a, artist, title))[0] || null;
 }
 
+function stripLrcTimestamps(text) {
+    return String(text || '').replace(/^(\[[^\]]*\]\s*)+/gm, '').trim();
+}
+
 async function findLyrics(artist, title) {
+    return (await findLyricsBundle(artist, title))?.lyrics || null;
+}
+
+// Plain text plus the timed LRC version when lrclib has one (used by the karaoke view).
+async function findLyricsBundle(artist, title) {
     const queries = buildLyricQueries(artist, title);
     const cacheKey = getLyricCacheKey(artist, title);
     if (cacheKey && lyricCache[cacheKey]?.lyrics) {
-        return lyricCache[cacheKey].lyrics;
+        return { lyrics: lyricCache[cacheKey].lyrics, synced: lyricCache[cacheKey].synced || '' };
     }
 
     for (const query of queries) {
         try {
             const candidate = await fetchLyricCandidate(query, artist, title);
             if (candidate?.plainLyrics || candidate?.syncedLyrics) {
-                const lyrics = candidate.plainLyrics || candidate.syncedLyrics;
-                rememberLyricCache(cacheKey, lyrics);
-                return lyrics;
+                const lyrics = candidate.plainLyrics || stripLrcTimestamps(candidate.syncedLyrics);
+                const synced = typeof candidate.syncedLyrics === 'string' ? candidate.syncedLyrics : '';
+                rememberLyricCache(cacheKey, lyrics, synced);
+                return { lyrics, synced };
             }
         } catch (error) {
             console.log('Tentativa de letra falhou:', error.message);
@@ -3563,9 +3605,12 @@ async function loadLyricsIntoPanel(artist, title) {
     if (!content) return;
 
     try {
-        const lyrics = await findLyrics(artist, title);
-        if (lyrics) {
-            content.innerText = lyrics;
+        const bundle = await findLyricsBundle(artist, title);
+        if (!content.isConnected) return;
+        if (bundle?.synced && window.FluxoLyricsSync?.render(content, bundle.synced, bundle.lyrics)) {
+            // Timed lines highlight with the music (features/lyrics-sync.js).
+        } else if (bundle?.lyrics) {
+            content.innerText = bundle.lyrics;
         } else {
             content.innerHTML = 'Letra não encontrada automaticamente.<br><small style="color:var(--neon-pink)">Ajuste a busca manual se essa faixa tiver nome incomum.</small>';
         }
@@ -3590,7 +3635,7 @@ function renderLyricsPanel(manualQuery = null) {
     panelTitle.innerText = `DECODIFICADOR DE LETRAS`;
     resultsList.innerHTML = `
         <li style="padding: 15px; border-bottom: var(--border-tech); display: flex; gap: 10px; background: rgba(0,0,0,0.2);">
-            <input type="text" id="manualLyricSearch" class="inline-input" style="flex:1;" placeholder="Busca Manual (Ex: Artista - Nome da Música)" value="${sArtist ? sArtist + ' - ' : ''}${sTitle}">
+            <input type="text" id="manualLyricSearch" class="inline-input" style="flex:1;" placeholder="Busca Manual (Ex: Artista - Nome da Música)" value="${escapeHtml(`${sArtist ? sArtist + ' - ' : ''}${sTitle}`)}">
             <button class="btn-confirm" id="btnManualLyricSearch"><i class="ph ph-magnifying-glass"></i> BUSCAR</button>
         </li>
         <li id="lyricContent" style="padding: 40px; text-align: center; white-space: pre-wrap; line-height: 2.2; font-size: 1.15rem; color: var(--text-main);">
@@ -5384,6 +5429,12 @@ audioPlayer.onended = async () => {
             } catch (error) {
                 console.log('Auto-Mix falhou no fim da faixa:', error.message);
             }
+        } else if (currentIndex === queue.length - 1) {
+            try {
+                await appendSimilarWhenQueueEnds();
+            } catch (error) {
+                console.log('Continuar com parecidas falhou:', error.message);
+            }
         }
         if (generation !== playbackLoadGeneration) return;
         if (currentIndex < queue.length - 1) {
@@ -5517,7 +5568,7 @@ audioPlayer.ontimeupdate = () => {
     }
 
     // LÓGICA DE TRANSICÃO E AUTO-MIX (Dispara quando faltarem 6 segundos para a música acabar)
-    if (audioPlayer.duration && audioPlayer.currentTime >= audioPlayer.duration - 6 && !crossfadeTriggered && !isSmoothTransitioning) {
+    if (audioPlayer.duration && audioPlayer.currentTime >= audioPlayer.duration - getCrossfadeLeadSeconds() && !crossfadeTriggered && !isSmoothTransitioning) {
         crossfadeTriggered = true; // Trava para não disparar duas vezes seguidas
 
         // Criamos uma função assíncrona isolada para que o rádio não atrase o Crossfade
@@ -6919,6 +6970,12 @@ function renderSharedPresetsPanel() {
     };
 }
 
+// Feature modules (features/*.js) add their entry points to Central Fluxo here.
+const FLUXO_LAB_EXTRAS = [];
+function registerFluxoLabExtra(extra) {
+    if (extra && typeof extra.open === 'function') FLUXO_LAB_EXTRAS.push({ icon: 'ph-star', label: 'Extra', ...extra });
+}
+
 function renderFluxoLab() {
     panelTitle.innerText = "CENTRAL FLUXO";
     queueCounter.innerText = "ferramentas";
@@ -6951,6 +7008,7 @@ function renderFluxoLab() {
                 <button class="btn-action" id="btnMusicInbox"><i class="ph ph-tray"></i><span>Inbox</span></button>
                 <button class="btn-action" id="btnOpenWidget"><i class="ph ph-picture-in-picture"></i><span>Widget</span></button>
                 <button class="btn-action" id="btnOpenStreamer"><i class="ph ph-broadcast"></i><span>OBS</span></button>
+                ${FLUXO_LAB_EXTRAS.map((extra, index) => `<button class="btn-action lab-extra" data-lab-extra="${index}"><i class="ph ${escapeHtml(extra.icon)}"></i><span>${escapeHtml(extra.label)}</span></button>`).join('')}
             </section>
 
             <details class="lab-details lab-advanced-tools">
@@ -7056,6 +7114,9 @@ function renderFluxoLab() {
         updateNowPlayingWidget();
         window.electronAPI?.openNowPlayingWidget?.('widget');
     };
+    document.querySelectorAll('[data-lab-extra]').forEach(button => {
+        button.onclick = () => FLUXO_LAB_EXTRAS[Number(button.dataset.labExtra)]?.open();
+    });
     document.getElementById('btnOpenStreamer').onclick = () => {
         updateNowPlayingWidget();
         window.electronAPI?.openNowPlayingWidget?.('streamer');
@@ -7541,7 +7602,7 @@ function initEQ() {
     try {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const source = audioCtx.createMediaElementSource(audioPlayer);
-        let prevNode = source;
+        let prevNode = window.FluxoLoudness ? window.FluxoLoudness.attach(audioCtx, source) : source;
         let storedGains = null;
         try {
             storedGains = JSON.parse(localStorage.getItem('fluxo_eq_gains') || 'null');
@@ -7864,7 +7925,8 @@ const FLUXO_LIBRARY_BACKUP_KEYS = [
     'fluxo_master_gain', 'fluxo_stereo_pan', 'fluxo_compressor_enabled',
     'fluxo_compressor_threshold', 'fluxo_compressor_ratio', 'fluxo_compressor_attack',
     'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter', 'fluxo_theme_auto',
-    'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant'
+    'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant',
+    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
 ];
 
 function getFluxoLibraryBackupSnapshot() {
@@ -7931,7 +7993,7 @@ async function restoreLibraryBackupJson(file) {
     const keys = Object.keys(snapshot).filter(key => FLUXO_LIBRARY_BACKUP_KEYS.includes(key));
     if (!keys.length) throw new Error('Backup sem dados restauraveis.');
     const arrayKeys = new Set(['fluxo_playlists', 'fluxo_playlist_trash', 'fluxo_favorites', 'fluxo_history', 'fluxo_music_inbox', 'fluxo_media_issues', 'fluxo_queue_tabs', 'fluxo_eq_gains', 'fluxo_theme_favorites']);
-    const objectKeys = new Set(['fluxo_track_comments', 'fluxo_track_analysis', 'fluxo_achievements', 'fluxo_stats', 'fluxo_hotkeys', 'fluxo_theme_auto']);
+    const objectKeys = new Set(['fluxo_track_comments', 'fluxo_track_analysis', 'fluxo_achievements', 'fluxo_stats', 'fluxo_hotkeys', 'fluxo_theme_auto', 'fluxo_listening_log']);
     for (const key of keys) {
         if (typeof snapshot[key] !== 'string') throw new Error(`Dado invalido no backup: ${key}`);
         if (arrayKeys.has(key) || objectKeys.has(key)) {
@@ -7949,6 +8011,7 @@ async function restoreLibraryBackupJson(file) {
     try {
         keys.forEach(key => localStorage.setItem(key, snapshot[key]));
         reloadLibraryStateFromStorage();
+        window.FluxoStats?.reload();
     } catch (error) {
         keys.forEach(key => localStorage.removeItem(key));
         previous.forEach((value, key) => { if (value !== null) localStorage.setItem(key, value); });
@@ -8124,15 +8187,29 @@ document.getElementById('btnLibrary').onclick = () => {
         };
 
         // CLICAR NO TEXTO TOCA A PLAYLIST
-        li.onclick = () => { 
-            queue = [...pl.tracks]; 
-            originalQueue = [...pl.tracks];
-            loadAndPlayTrack(0); 
-            document.getElementById('btnQueueView').click(); 
-        };
+        li.onclick = () => startPlaylistPlayback(pl);
         resultsList.appendChild(li);
     });
 };
+
+// Plays a saved playlist with its own crossfade setting, if it has one.
+function startPlaylistPlayback(playlist) {
+    if (!playlist?.tracks?.length) return;
+    const setting = playlist.crossfade;
+    const globalSeconds = clampNumber(Number(localStorage.getItem('fluxo_crossfade_seconds')), 0, 12, 0);
+    crossfadeSecondsOverride = globalSeconds;
+    if (setting === 'off') {
+        isCrossfade = false;
+    } else if (Number(setting) > 0) {
+        isCrossfade = true;
+        crossfadeSecondsOverride = clampNumber(Number(setting), 1, 12, 5);
+    }
+    document.getElementById('crossfadeBtn')?.classList.toggle('active', isCrossfade);
+    queue = [...playlist.tracks];
+    originalQueue = [...playlist.tracks];
+    loadAndPlayTrack(0);
+    document.getElementById('btnQueueView').click();
+}
 
 // NOVA FUNÇÃO: EXIBE AS MÚSICAS DA PLAYLIST COM OPÇÃO DE DOWNLOAD TOTAL E LIMPEZA
 function renderPlaylistPreview(playlist) {
@@ -8145,6 +8222,16 @@ function renderPlaylistPreview(playlist) {
             <button class="btn-action" id="btnDownloadPlaylist" style="color: var(--neon-cyan); border-color: var(--neon-cyan);"><i class="ph ph-download-simple"></i> BAIXAR TUDO</button>
             <button class="btn-action" id="btnTogglePlaylistLock"><i class="ph ${playlist.locked ? 'ph-lock-key-open' : 'ph-lock-key'}"></i> ${playlist.locked ? 'DESBLOQUEAR' : 'BLOQUEAR'}</button>
             <button class="btn-abort" id="btnClearPlaylist"><i class="ph ph-trash"></i> LIMPAR</button>
+            <label class="playlist-crossfade" title="Transicao entre as musicas desta playlist"><i class="ph ph-shuffle-angular"></i> Crossfade
+                <select id="playlistCrossfade" class="inline-input">
+                    <option value="default">Padrao do app</option>
+                    <option value="off">Desligado</option>
+                    <option value="3">3 s</option>
+                    <option value="5">5 s</option>
+                    <option value="8">8 s</option>
+                    <option value="12">12 s</option>
+                </select>
+            </label>
         </li>
     `;
     
@@ -8159,10 +8246,17 @@ function renderPlaylistPreview(playlist) {
         renderPlaylistPreview(playlist);
     };
     
-    document.getElementById('btnPlayPreview').onclick = () => {
-        if (playlist.tracks.length === 0) return;
-        queue = [...playlist.tracks]; originalQueue = [...playlist.tracks];
-        loadAndPlayTrack(0); document.getElementById('btnQueueView').click();
+    document.getElementById('btnPlayPreview').onclick = () => startPlaylistPlayback(playlist);
+    const crossfadeSelect = document.getElementById('playlistCrossfade');
+    crossfadeSelect.value = String(playlist.crossfade ?? 'default');
+    crossfadeSelect.onchange = () => {
+        const value = crossfadeSelect.value;
+        playlist.crossfade = value === 'default' ? undefined : value === 'off' ? 'off' : Number(value);
+        const index = savedPlaylists.findIndex(p => p.title === playlist.title);
+        if (index !== -1) {
+            savedPlaylists[index].crossfade = playlist.crossfade;
+            savePlaylists();
+        }
     };
 
     // 1. NOVO: BOTÃO DE BAIXAR PLAYLIST INTEIRA
