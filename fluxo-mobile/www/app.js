@@ -6,7 +6,7 @@ import { appearanceDefaults, normalizeSettings, normalizeAppearance, playlistApp
 import { groupArtists, mergeTracks, collectionDuration, filterSearchResults, SearchCache, ActionGate, sameOccurrence } from './discovery.js';
 import { metadataFields, updateTrackCopies, updateModelMetadata, syncTargets, restoreTrackOrder, playlistFile, validatePlaylistFile } from './collection-tools.js';
 import { pollingDelay } from './runtime.js';
-import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, extendSleepTimer } from './player-state.js';
+import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, extendSleepTimer, playbackStatus } from './player-state.js';
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -527,7 +527,7 @@ function renderPlayer(force = false) {
     $('#player [data-action=radio-options]').classList.toggle('active', !!current.radio);
     $('#player [data-action=sleep]').classList.toggle('active', !!(current.sleepAt || current.sleepEnd));
     $('#player [data-action=speed] span').textContent = speedLabel(current.speed);
-    const status = current.error || (current.recovering ? 'Reconectando áudio...' : view.busy ? 'Preparando áudio...' : current.sleepEnd ? 'Parar ao fim desta música' : current.radioError || (current.radio ? `Infinite Radio${current.radioOffline ? ' offline' : ''}` : view.active ? record ? 'Reprodução offline' : 'Reproduzindo' : 'Pausada'));
+    const status = playbackStatus(current, view, !!record);
     const statusLabel = $('#player .player-status'), statusKey = `${view.busy}:${!!current.error}:${status}`;
     if (statusLabel.dataset.key !== statusKey) { statusLabel.dataset.key = statusKey; statusLabel.innerHTML = `${icon(current.error ? 'circle-alert' : view.busy ? 'loader-circle' : view.active ? 'audio-lines' : 'pause', view.busy ? 'spin' : '')}<span>${esc(status)}</span>`; changedIcons = true; }
     statusLabel.classList.toggle('player-error', !!current.error);

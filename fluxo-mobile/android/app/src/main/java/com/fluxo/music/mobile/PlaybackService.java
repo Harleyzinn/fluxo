@@ -486,7 +486,7 @@ public class PlaybackService extends MediaSessionService {
             data.put("canNext", player.hasNextMediaItem() || radio);
             data.put("speed", player.getPlaybackParameters().speed).put("sleepAt", sleepAt).put("error", error);
             data.put("volume", userVolume).put("ducking", ducking);
-            data.put("focusState", audioFocus.allowed() ? "held" : "none");
+            data.put("focusState", audioFocus.allowed() ? "held" : "none").put("focusHold", pausedByFocus);
             data.put("sleepEnd", sleepEnd).put("recovering", recovering).put("retries", retries);
             data.put("radio", radio).put("radioOffline", radioOffline).put("radioLoading", radioLoading)
                 .put("radioError", radioError).put("radioSeed", radioSeed);

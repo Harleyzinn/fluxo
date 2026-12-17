@@ -6,8 +6,21 @@ import { mergeTracks, groupArtists, collectionDuration, SearchCache, ActionGate,
 import { metadataFields, updateModelMetadata, syncTargets, restoreTrackOrder, playlistFile, validatePlaylistFile } from '../www/collection-tools.js';
 import { normalizeRuntime, pollingDelay } from '../www/runtime.js';
 import { readableAccent } from '../www/appearance.js';
-import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, normalizePlaybackPreferences, extendSleepTimer } from '../www/player-state.js';
+import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, normalizePlaybackPreferences, extendSleepTimer, playbackStatus } from '../www/player-state.js';
 const track = { id: 'one', title: 'Canção', artist: 'Álvaro', duration: 65, url: 'https://example.com/a.mp3' };
+test('player status explains every state in a fixed priority order', () => {
+  const status = (state, offline = false) => playbackStatus(state, playbackView(state), offline);
+  assert.equal(status({ playing: true }), 'Reproduzindo');
+  assert.equal(status({ playing: true }, true), 'Reprodução offline');
+  assert.equal(status({}), 'Pausada');
+  assert.equal(status({ playWhenReady: true, buffering: true }), 'Preparando áudio...');
+  assert.equal(status({ playWhenReady: true, recovering: true, buffering: true }), 'Reconectando áudio...');
+  assert.equal(status({ focusHold: true }), 'Pausada por outro app. Retoma sozinha.');
+  assert.equal(status({ focusHold: true, error: 'Falhou' }), 'Falhou');
+  assert.equal(status({ playing: true, sleepEnd: true }), 'Parar ao fim desta música');
+  assert.equal(status({ playing: true, radio: true, radioOffline: true }), 'Infinite Radio offline');
+  assert.equal(status({ playing: true, radio: true, radioError: 'Sem recomendações' }), 'Sem recomendações');
+});
 test('playback shortcuts have safe defaults and preserve only supported values', () => {
   assert.deepEqual(normalizePlaybackPreferences(null), { seekStep: 10, remainingTime: false });
   for (const seekStep of [5, 10, 15, 30]) assert.equal(normalizeSettings({ seekStep }).seekStep, seekStep);

@@ -35,11 +35,15 @@ Risco: o teste `test:android:focus` (player externo com foco transitorio) precis
 - Deslizar o app da lista de recentes durante uma pausa por ligacao nao encerra mais o servico, para a retomada ainda poder ocorrer.
 - `PlaybackStressTest`: 200 mil passos aleatorios sobre o watchdog e a politica de foco, com invariantes (saltos nunca acima de 3 seguidos, retomada so apos pausa valida, sem falso travamento). **Estresse da logica na JVM; nao substitui horas de reproducao em aparelho.**
 
+- O player passou a explicar a pausa causada por outro app: o servico informa `focusHold` e o texto fica "Pausada por outro app. Retoma sozinha.". A regra dos textos de status foi movida para `playbackStatus` (`www/player-state.js`), com teste de prioridade (erro > reconectando > preparando > pausa por outro app > timer > radio > estado normal).
+
 ## Testes
 
-- Executados aqui: 54 testes de dados (`npm test`), 8 verificacoes de autorizacao 186 do `PlaybackWatchdogTest` 17 do `FocusPolicyTest` e 974.998 do `PlaybackStressTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
+- Executados aqui: 55 testes de dados (`npm test`), 8 verificacoes de autorizacao 186 do `PlaybackWatchdogTest` 17 do `FocusPolicyTest` e 974.998 do `PlaybackStressTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
 - `AudioDiagnostics.java` e `AudioFocusController.java` compilam contra o Android 14; `PlaybackService.java` passou sem erro de sintaxe, mas **nao foi compilado por completo** (Media3 inacessivel neste ambiente).
-- **Nao executados:** suites `test:android:*` e UI (exigem emulador/Edge). O JavaScript nao foi alterado.
+- Suites de navegador (Chromium, `BROWSER_CHANNEL=chromium`): player, ui, experience, refinements, collections, professional, library-tools, appearance e studio passaram.
+- O CI do GitHub compila o APK (`assembleDebug`) e roda `testDebugUnitTest`; passou nos commits anteriores.
+- **Nao executados:** suites `test:android:*` (exigem emulador/aparelho).
 
 ## Pendente / recomendado
 
