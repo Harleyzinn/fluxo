@@ -1122,6 +1122,7 @@ function applyThemeClass(rawThemeId) {
     document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('rework-theme', REWORKED_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-eight-theme', VOLUME_EIGHT_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-nine-theme', VOLUME_NINE_THEMES.some(theme => theme.id === layoutId));
     return themeId;
 }
 
@@ -1205,12 +1206,24 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.41', date: '17/12/2026', title: '30 temas novos de jogos e animes', badge: 'Atual',
+        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 60 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Atual',
+        items: [
+            '60 temas novos com layout proprio: 30 de jogos e 30 de animes, nos volumes oito e nove. Agora sao 192 temas, e o filtro Novos na 4.0 mostra todos eles.',
+            'Volume nove: Deltarune, Okami, Journey, Sekiro, Bloodborne, Mass Effect, Halo, Overwatch, Among Us, Valorant, League of Legends, Five Nights, Kart, Rocket League, Katamari, Hellsing, Toradora, Slam Dunk, Initial D, Noragami, Mononoke, Dorohedoro, Hells Paradise, Kaiju No. 8, Beastars, Promare, Monster, Erased, Mushishi e NANA.',
+            'Layouts novos no volume nove: menu em cartao flutuante, fila em linha do tempo, menu com pontos e cabecalho dividido.',
+            'Paleta de comandos: Ctrl+K (ou /) busca musicas, playlists, temas e acoes como modo festa, equalizador, letra e as ferramentas da Central Fluxo. Setas escolhem e Enter abre.',
+            'Tema por playlist: na tela da playlist, escolha um tema para entrar quando ela comecar a tocar.',
+            'Tela de boas-vindas da 4.0 com as novidades e temas para experimentar (Central Fluxo > Novidades da 4.0).',
+            'Instalador novo em portugues: escolha a pasta, atalhos na area de trabalho e no menu Iniciar e abrir o Fluxo ao terminar. As atualizacoes automaticas continuam silenciosas.'
+        ]
+    },
+    {
+        version: '3.9.41', date: '17/12/2026', title: '30 temas novos de jogos e animes', badge: 'Anterior',
         items: [
             'Volume oito: 15 temas de jogos (Celeste, Stardew Valley, Cuphead, Outer Wilds, Balatro, Vice City, Half-Life, The Last of Us, God of War, Final Fantasy, Tetris, Pac-Man, Street Fighter, Kirby, Genshin) e 15 de animes (Re Zero, Konosuba, Dr. Stone, Black Clover, Fairy Tail, Sword Art Online, Your Name, Gintama, Inuyasha, Parasyte, The Promised Neverland, Kakegurui, Dungeon Meshi, Cardcaptor Sakura, Yu-Gi-Oh). Cada um tem um layout diferente.',
             'Layouts novos: menu em dock so de icones (no topo ou no rodape), fila em mosaico com a primeira musica em destaque, fila listrada e tres cabecalhos novos (faixa, cantoneira e fita).',
             'Tema surpresa ao abrir: o Fluxo entra com um tema diferente a cada vez, sorteado entre as favoritas quando houver duas ou mais (Central Fluxo > Preferencias).',
-            'No seletor de temas, o filtro Novos na 3.9.41 mostra so os temas novos.'
+            'Os temas do volume oito aparecem no filtro de temas novos do seletor.'
         ]
     },
     {
@@ -5108,30 +5121,89 @@ function openGlobalSearchOverlay(seed = '') {
     setTimeout(() => globalSearchInput.focus(), 30);
 }
 
+// Command palette (Ctrl+K or /): songs, actions, Central Fluxo tools, themes and playlists.
+const PALETTE_ACTIONS = [
+    ['ph-play', 'Tocar ou pausar', 'playPauseBtn'], ['ph-skip-forward', 'Proxima musica', 'nextBtn'], ['ph-skip-back', 'Musica anterior', 'prevBtn'],
+    ['ph-shuffle', 'Modo aleatorio', 'shuffleBtn'], ['ph-repeat', 'Repetir', 'loopBtn'], ['ph-sparkle', 'Modo festa', 'btnPartyMode'],
+    ['ph-picture-in-picture', 'Mini player', 'btnMiniPlayer'], ['ph-list-dashes', 'Fila atual', 'btnQueueView'], ['ph-books', 'Biblioteca e playlists', 'btnLibrary'],
+    ['ph-heart', 'Favoritas', 'btnFavorites'], ['ph-clock-counter-clockwise', 'Historico recente', 'btnHistory'], ['ph-text-aa', 'Letra da musica', 'btnLyrics'],
+    ['ph-sliders', 'Equalizador', 'btnEQ'], ['ph-timer', 'Sleep timer', 'btnTimer'], ['ph-radio', 'Radios ao vivo', 'btnRadio'],
+    ['ph-users-three', 'Sessao compartilhada', 'btnMultiplayer'], ['ph-palette', 'Temas', 'btnThemes'], ['ph-toolbox', 'Central Fluxo', 'btnFluxoLab'],
+    ['ph-keyboard', 'Atalhos de teclado', 'btnHotkeys'], ['ph-scroll', 'Changelog', 'btnChangelog']
+];
+let paletteItems = [];
+let paletteSelected = -1;
+
+function applyThemeFromPalette(themeId) {
+    const auto = readThemeAuto();
+    if (auto.enabled) writeThemeAuto({ ...auto, enabled: false });
+    applyThemeClass(themeId);
+    localStorage.setItem('fluxo_theme', themeId);
+    updateNowPlayingWidget();
+}
+
+function buildPaletteItems(rawQuery) {
+    const words = normalizeLookupText(rawQuery).split(/\s+/).filter(Boolean);
+    const matches = text => words.every(word => normalizeLookupText(text).includes(word));
+    const actions = [
+        ...PALETTE_ACTIONS.map(([icon, label, id]) => ({ group: 'Acao', icon, label, run: () => document.getElementById(id)?.click() })),
+        ...FLUXO_LAB_EXTRAS.map(extra => ({ group: 'Central Fluxo', icon: extra.icon, label: extra.label, run: () => { document.getElementById('btnFluxoLab')?.click(); extra.open(); } })),
+        { group: 'Acao', icon: 'ph-dice-five', label: 'Tema aleatorio', run: () => {
+            const pool = ALL_THEMES.filter(theme => theme.id !== (localStorage.getItem('fluxo_theme') || 'default'));
+            applyThemeFromPalette(pool[Math.floor(Math.random() * pool.length)].id);
+        } }
+    ];
+    const themes = [...(window.FluxoCustomThemes?.list?.() || []), ...ALL_THEMES].map(theme => ({
+        group: 'Tema', icon: 'ph-palette', label: theme.name, detail: theme.desc || '', search: `${theme.name} ${theme.desc || ''} ${(theme.tags || []).join(' ')} tema`, run: () => applyThemeFromPalette(theme.id)
+    }));
+    const playlists = savedPlaylists.filter(playlist => playlist?.tracks?.length).map(playlist => ({
+        group: 'Playlist', icon: 'ph-playlist', label: playlist.title, detail: `${playlist.tracks.length} musicas`, search: `${playlist.title} playlist`, run: () => startPlaylistPlayback(playlist)
+    }));
+    const pool = collectGlobalSearchPool();
+    const tracks = pool.map(track => ({
+        group: 'Musica', icon: 'ph-music-note', label: track.title, detail: track.artist || 'Fluxo', search: `${track.title} ${track.artist || ''}`, run: () => playTrackNow(track)
+    }));
+    if (!words.length) return [...tracks.slice(0, 6), ...actions.slice(0, 8)];
+    const pick = (list, max) => list.filter(item => matches(item.search || item.label)).slice(0, max);
+    return [...pick(actions, 6), ...pick(tracks, 6), ...pick(playlists, 4), ...pick(themes, 6)];
+}
+
+function highlightPaletteItem(index) {
+    const buttons = [...globalSearchResults.querySelectorAll('.global-result[data-index]')];
+    if (!buttons.length) { paletteSelected = -1; return; }
+    paletteSelected = (index + buttons.length) % buttons.length;
+    buttons.forEach((button, i) => button.classList.toggle('selected', i === paletteSelected));
+    buttons[paletteSelected].scrollIntoView({ block: 'nearest' });
+}
+
+function runPaletteItem(index) {
+    const item = paletteItems[index];
+    if (!item) return false;
+    closeGlobalSearchOverlay();
+    item.run();
+    return true;
+}
+
 function renderGlobalSearchResults() {
     if (!globalSearchResults || !globalSearchInput) return;
-    const query = normalizeLookupText(globalSearchInput.value);
-    const pool = collectGlobalSearchPool();
-    const matches = query
-        ? pool.filter(track => normalizeLookupText(`${track.title} ${track.artist}`).includes(query)).slice(0, 8)
-        : pool.slice(0, 8);
-
+    paletteItems = buildPaletteItems(globalSearchInput.value);
+    paletteSelected = -1;
+    let lastGroup = '';
     globalSearchResults.innerHTML = `
-        ${matches.map(track => `
-            <button class="global-result" data-key="${escapeHtml(getTrackKey(track))}">
-                <span>${escapeHtml(track.title)}</span>
-                <small>${escapeHtml(track.artist || 'Fluxo')}</small>
-            </button>
-        `).join('') || '<p class="lab-status">Digite para buscar no Fluxo ou pressione Enter para buscar no YouTube.</p>'}
+        ${paletteItems.map((item, index) => {
+            const heading = item.group !== lastGroup ? `<span class="palette-group">${escapeHtml(item.group)}</span>` : '';
+            lastGroup = item.group;
+            return `${heading}<button class="global-result palette-item" data-index="${index}">
+                <i class="ph ${escapeHtml(item.icon)}"></i>
+                <span>${escapeHtml(item.label)}</span>
+                ${item.detail ? `<small>${escapeHtml(item.detail)}</small>` : ''}
+            </button>`;
+        }).join('') || '<p class="lab-status">Nada no Fluxo com esse nome. Pressione Enter para buscar no YouTube.</p>'}
         <button class="global-result global-youtube" id="btnGlobalYouTube"><span>Buscar no YouTube/SoundCloud</span><small>${escapeHtml(globalSearchInput.value || 'Digite algo')}</small></button>
+        <p class="palette-hint">Setas para escolher, Enter para abrir, Esc para fechar.</p>
     `;
-
-    globalSearchResults.querySelectorAll('.global-result[data-key]').forEach(btn => {
-        btn.onclick = () => {
-            const track = pool.find(item => getTrackKey(item) === btn.dataset.key);
-            if (track) playTrackNow(track);
-            closeGlobalSearchOverlay();
-        };
+    globalSearchResults.querySelectorAll('.global-result[data-index]').forEach(button => {
+        button.onclick = () => runPaletteItem(Number(button.dataset.index));
     });
     document.getElementById('btnGlobalYouTube').onclick = () => {
         searchInput.value = globalSearchInput.value;
@@ -5143,7 +5215,13 @@ function renderGlobalSearchResults() {
 globalSearchInput?.addEventListener('input', renderGlobalSearchResults);
 globalSearchInput?.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeGlobalSearchOverlay();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        highlightPaletteItem(paletteSelected + (event.key === 'ArrowDown' ? 1 : paletteSelected === -1 ? 0 : -1));
+    }
     if (event.key === 'Enter') {
+        event.preventDefault();
+        if (paletteSelected >= 0 && runPaletteItem(paletteSelected)) return;
         searchInput.value = globalSearchInput.value;
         closeGlobalSearchOverlay();
         executeSearch();
@@ -8276,7 +8354,23 @@ document.getElementById('btnLibrary').onclick = () => {
     });
 };
 
-// Plays a saved playlist with its own crossfade setting, if it has one.
+// A playlist can carry its own theme. Day/night automation, when on, keeps priority.
+function playlistThemeChoices() {
+    const custom = window.FluxoCustomThemes?.list?.() || [];
+    return [...custom.map(theme => ({ id: theme.id, name: theme.name })), ...ALL_THEMES.map(theme => ({ id: theme.id, name: theme.name }))];
+}
+
+function applyPlaylistTheme(playlist) {
+    const id = typeof playlist?.theme === 'string' ? sanitizeThemeId(playlist.theme) : '';
+    if (!id || readThemeAuto().enabled || !playlistThemeChoices().some(theme => theme.id === id)) return false;
+    if (id === (localStorage.getItem('fluxo_theme') || 'default')) return false;
+    applyThemeClass(id);
+    localStorage.setItem('fluxo_theme', id);
+    updateNowPlayingWidget();
+    return true;
+}
+
+// Plays a saved playlist with its own crossfade and theme settings, if it has them.
 function startPlaylistPlayback(playlist) {
     if (!playlist?.tracks?.length) return;
     const setting = playlist.crossfade;
@@ -8289,6 +8383,7 @@ function startPlaylistPlayback(playlist) {
         crossfadeSecondsOverride = clampNumber(Number(setting), 1, 12, 5);
     }
     document.getElementById('crossfadeBtn')?.classList.toggle('active', isCrossfade);
+    applyPlaylistTheme(playlist);
     queue = [...playlist.tracks];
     originalQueue = [...playlist.tracks];
     loadAndPlayTrack(0);
@@ -8316,6 +8411,12 @@ function renderPlaylistPreview(playlist) {
                     <option value="12">12 s</option>
                 </select>
             </label>
+            <label class="playlist-crossfade" title="Ao tocar esta playlist, o Fluxo troca para este tema (menos com o dia/noite automatico ligado)"><i class="ph ph-palette"></i> Tema
+                <select id="playlistTheme" class="inline-input">
+                    <option value="">Manter o atual</option>
+                    ${playlistThemeChoices().map(theme => `<option value="${escapeHtml(theme.id)}">${escapeHtml(theme.name)}</option>`).join('')}
+                </select>
+            </label>
         </li>
     `;
     
@@ -8339,6 +8440,16 @@ function renderPlaylistPreview(playlist) {
         const index = savedPlaylists.findIndex(p => p.title === playlist.title);
         if (index !== -1) {
             savedPlaylists[index].crossfade = playlist.crossfade;
+            savePlaylists();
+        }
+    };
+    const themeSelect = document.getElementById('playlistTheme');
+    themeSelect.value = playlistThemeChoices().some(theme => theme.id === playlist.theme) ? playlist.theme : '';
+    themeSelect.onchange = () => {
+        playlist.theme = themeSelect.value || undefined;
+        const index = savedPlaylists.findIndex(p => p.title === playlist.title);
+        if (index !== -1) {
+            savedPlaylists[index].theme = playlist.theme;
             savePlaylists();
         }
     };

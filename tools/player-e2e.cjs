@@ -125,6 +125,7 @@ async function step(name, fn) {
     await step('repetir uma vez recomeca a mesma musica', async () => {
         await page.locator('#loopBtn').click();
         await page.locator('#loopBtn').click();
+        await waitFor(() => Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 1);
         assert.equal(await page.evaluate(() => loopMode), 2);
         await page.evaluate(() => { audioPlayer.currentTime = Math.max(0, audioPlayer.duration - 0.4); });
         await waitFor(() => audioPlayer.currentTime < 2 && !audioPlayer.paused, null, 6000);
@@ -135,7 +136,7 @@ async function step(name, fn) {
 
     await step('fila termina e o player para', async () => {
         await page.locator('#nextBtn').click();
-        await waitFor(() => document.getElementById('title').textContent.trim() === 'Terceira' && !audioPlayer.paused);
+        await waitFor(() => document.getElementById('title').textContent.trim() === 'Terceira' && !audioPlayer.paused && Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 1);
         await page.evaluate(() => { audioPlayer.currentTime = Math.max(0, audioPlayer.duration - 0.4); });
         await waitFor(() => audioPlayer.paused || audioPlayer.ended, null, 6000);
         await page.waitForTimeout(500);

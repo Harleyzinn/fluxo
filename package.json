@@ -1,6 +1,6 @@
 {
   "name": "fluxo-music",
-  "version": "3.9.41",
+  "version": "4.0.0",
   "description": "Fluxo Music - Player",
   "main": "main.js",
   "author": "Adrian",
@@ -66,6 +66,7 @@
       "themes-volume-six.css",
       "themes-volume-seven.css",
       "themes-volume-eight.css",
+      "themes-volume-nine.css",
       "themes-rework.css",
       "fonts/**/*",
       "features/**/*",
@@ -94,8 +95,21 @@
       "target": "nsis"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fluxo Music",
+      "runAfterFinish": true,
+      "installerLanguages": ["pt_BR"],
+      "language": "1046",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico",
+      "uninstallDisplayName": "Fluxo Music",
+      "deleteAppDataOnUninstall": false,
       "include": "build/installer.nsh"
     },
     "publish": {
