@@ -38,7 +38,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     toggleAlwaysOnTop: (isPinned) => ipcRenderer.send('toggle-always-on-top', isPinned),
     
     // Funções de Atalho Global e Atualização (Mantenha se já tiver)
-    registerGlobalShortcuts: (hotkeys) => ipcRenderer.send('register-global-shortcuts', hotkeys),
+    registerGlobalShortcuts: (hotkeys) => ipcRenderer.invoke('register-global-shortcuts', hotkeys),
     unregisterGlobalShortcuts: () => ipcRenderer.send('unregister-global-shortcuts'),
     onGlobalShortcutAction: (callback) => ipcRenderer.on('global-shortcut-action', callback),
     onUpdateMessage: (callback) => ipcRenderer.on('update-message', callback),

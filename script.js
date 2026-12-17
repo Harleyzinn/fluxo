@@ -1266,7 +1266,15 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.38', date: '17/12/2026', title: 'Seguranca do controle local, acessibilidade e busca por layout', badge: 'Atual',
+        version: '3.9.39', date: '17/12/2026', title: 'Atalhos globais seguros, teclas de midia e politica de scripts', badge: 'Atual',
+        items: [
+            'Atalhos globais: com a opcao ligada, Espaco e as setas eram capturados no Windows inteiro e paravam de funcionar em outros programas. Agora teclas sem Ctrl, Alt ou F ficam so dentro do Fluxo, e a tela de atalhos explica o que ficou de fora ou ja esta em uso por outro programa.',
+            'As teclas de midia do teclado (play/pause, proxima, anterior) passam a controlar o Fluxo quando os atalhos globais estao ligados.',
+            'A janela ganhou uma politica de seguranca de conteudo: so rodam scripts do proprio app e do Firebase da sessao compartilhada. Os ultimos botoes com codigo embutido foram reescritos.'
+        ]
+    },
+    {
+        version: '3.9.38', date: '17/12/2026', title: 'Seguranca do controle local, acessibilidade e busca por layout', badge: 'Anterior',
         items: [
             'Seguranca: sites abertos no navegador nao conseguem mais acionar o controle local do Fluxo (porta do Stream Deck). Stream Deck, atalhos e links digitados continuam funcionando.',
             'Um nome de tema invalido enviado por plugin, automacao ou controle remoto podia impedir o Fluxo de abrir ate limpar os dados. Agora ele volta ao tema padrao.',
@@ -3769,10 +3777,15 @@ function renderMultiplayerPanel() {
                         <button id="btnJoinRoom" class="btn-action" style="width: 100%; justify-content: center;"><i class="ph ph-sign-in"></i> CONECTAR</button>
                     </div>
                 </div>
-                <button class="btn-abort" style="margin-top: 15px; border: none; background: transparent; font-size: 0.8rem; opacity: 0.5;" onclick="localStorage.removeItem('fluxo_name'); myName=''; renderMultiplayerPanel();">ALTERAR IDENTIDADE</button>
+                <button class="btn-abort" style="margin-top: 15px; border: none; background: transparent; font-size: 0.8rem; opacity: 0.5;" id="btnChangeIdentity">ALTERAR IDENTIDADE</button>
             </li>
         `;
         
+        document.getElementById('btnChangeIdentity')?.addEventListener('click', () => {
+            localStorage.removeItem('fluxo_name');
+            myName = '';
+            renderMultiplayerPanel();
+        });
         document.getElementById('btnCreateRoom').onclick = async () => {
             const btnCreate = document.getElementById('btnCreateRoom');
             const originalHTML = btnCreate.innerHTML;
@@ -4149,9 +4162,10 @@ function renderKickedUI(reason) {
     panelTitle.innerText = "AVISO DE CONEXÃO";
     resultsList.innerHTML = `<li style="padding:60px; text-align:center;">
         <i class="ph ph-warning-octagon" style="font-size:4rem; color:var(--neon-pink);"></i><br><br>
-        <div style="font-size:1.2rem; border:1px solid var(--neon-pink); padding:10px;">${reason}</div><br>
-        <button class="btn-confirm" onclick="renderMultiplayerPanel()">VOLTAR AO LOBBY</button>
+        <div style="font-size:1.2rem; border:1px solid var(--neon-pink); padding:10px;">${escapeHtml(reason)}</div><br>
+        <button class="btn-confirm" id="btnBackToLobby">VOLTAR AO LOBBY</button>
     </li>`;
+    document.getElementById('btnBackToLobby').addEventListener('click', () => renderMultiplayerPanel());
 }
 
 function sendChatMessage() {
@@ -8696,6 +8710,10 @@ function handleRemoteControlAction(message = {}) {
 
 window.electronAPI?.onRemoteControlAction?.((event, message) => handleRemoteControlAction(message));
 
+document.getElementById('btnCancelRequestModal')?.addEventListener('click', () => {
+    document.getElementById('requestModal').style.display = 'none';
+});
+
 // Inicialização Final
 document.getElementById('btnQueueView').click();
 
@@ -9066,10 +9084,42 @@ let currentHotkeys = {
     ...readStoredObject('fluxo_hotkeys')
 };
 
-// Registra imediatamente ao abrir o app caso a opção global esteja ativa
-if (window.electronAPI && window.electronAPI.registerGlobalShortcuts) {
-    window.electronAPI.registerGlobalShortcuts(currentHotkeys);
+// Global shortcuts: the main process registers what is safe and reports the rest.
+let lastGlobalShortcutResult = null;
+const GLOBAL_SHORTCUT_LABELS = { playPause: 'Play / Pause', volUp: 'Aumentar Volume', volDown: 'Abaixar Volume', nextTrack: 'Proxima Musica', prevTrack: 'Musica Anterior' };
+
+function renderGlobalShortcutStatus() {
+    const box = document.getElementById('globalHotkeysStatus');
+    if (!box) return;
+    const result = lastGlobalShortcutResult;
+    if (!currentHotkeys.globalEnabled || !result) {
+        box.textContent = '';
+        return;
+    }
+    const lines = [];
+    const media = (result.registered || []).filter(key => /^Media/.test(key));
+    if (media.length) lines.push('Teclas de midia do teclado ativas (play/pause, proxima, anterior).');
+    for (const item of result.skipped || []) {
+        const label = GLOBAL_SHORTCUT_LABELS[item.action] || item.action;
+        lines.push(item.reason === 'needs-modifier'
+            ? `${label} (${item.key}) funciona so com o Fluxo em foco: fora dele use Ctrl, Alt ou uma tecla F para nao bloquear essa tecla nos outros programas.`
+            : `${label} (${item.key}) ja esta em uso por outro programa.`);
+    }
+    box.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('');
 }
+
+async function syncGlobalShortcuts() {
+    if (!window.electronAPI?.registerGlobalShortcuts) return;
+    try {
+        lastGlobalShortcutResult = await window.electronAPI.registerGlobalShortcuts(currentHotkeys);
+    } catch {
+        lastGlobalShortcutResult = null;
+    }
+    renderGlobalShortcutStatus();
+}
+
+// Registra imediatamente ao abrir o app caso a opção global esteja ativa
+syncGlobalShortcuts();
 
 // 1. Ouvinte para capturar os atalhos locais (Apenas quando o app está em foco)
 document.addEventListener('keydown', (e) => {
@@ -9161,6 +9211,7 @@ document.getElementById('btnHotkeys').addEventListener('click', () => {
                     <input type="checkbox" id="cbGlobalHotkeys" ${currentHotkeys.globalEnabled ? 'checked' : ''} style="transform: scale(1.5);"> ATIVADO
                 </label>
             </div>
+            <div id="globalHotkeysStatus" class="global-hotkeys-status" role="status"></div>
         </li>
         ${createKeybindRow('Play / Pause', 'playPause')}
         ${createKeybindRow('Aumentar Volume', 'volUp')}
@@ -9177,16 +9228,14 @@ document.getElementById('btnHotkeys').addEventListener('click', () => {
         </li>
     `;
 
+    renderGlobalShortcutStatus();
+
     // Lógica do Checkbox de Atalhos Globais
     document.getElementById('cbGlobalHotkeys').onchange = (e) => {
         currentHotkeys.globalEnabled = e.target.checked;
         localStorage.setItem('fluxo_hotkeys', JSON.stringify(currentHotkeys));
         
-        if (currentHotkeys.globalEnabled) {
-            window.electronAPI.registerGlobalShortcuts(currentHotkeys);
-        } else {
-            window.electronAPI.unregisterGlobalShortcuts();
-        }
+        syncGlobalShortcuts();
     };
 
     // NOVO: Lógica do Botão de Repor Atalhos (Reset)
@@ -9205,9 +9254,7 @@ document.getElementById('btnHotkeys').addEventListener('click', () => {
         localStorage.setItem('fluxo_hotkeys', JSON.stringify(currentHotkeys));
         
         // Regista os atalhos de origem no sistema operativo (caso a opção global esteja ativa)
-        if (currentHotkeys.globalEnabled && window.electronAPI) {
-            window.electronAPI.registerGlobalShortcuts(currentHotkeys);
-        }
+        syncGlobalShortcuts();
         
         // Clica automaticamente na aba novamente para recarregar os botões com os nomes corretos no ecrã
         document.getElementById('btnHotkeys').click();
@@ -9253,9 +9300,7 @@ document.getElementById('btnHotkeys').addEventListener('click', () => {
                     button.style.borderColor = "var(--neon-cyan)";
                     button.style.color = "var(--neon-cyan)";
                     
-                    if (currentHotkeys.globalEnabled && window.electronAPI) {
-                        window.electronAPI.registerGlobalShortcuts(currentHotkeys);
-                    }
+                    syncGlobalShortcuts();
                     
                     document.removeEventListener('keydown', handleKeyDown);
                     document.removeEventListener('click', cancelCapture);

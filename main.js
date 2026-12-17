@@ -2780,26 +2780,59 @@ ipcMain.handle('export-track-sample', async (event, track, startSeconds = 0, end
 // ========================================================
 // SISTEMA DE ATALHOS GLOBAIS (SEGUNDO PLANO)
 // ========================================================
-ipcMain.on('register-global-shortcuts', (event, hotkeys) => {
-    globalShortcut.unregisterAll(); // Limpa os antigos
-    
-    if (!hotkeys.globalEnabled) return; // Só registra se o usuário ativou a chave global
+// A global shortcut takes the key away from every other program, so plain keys
+// (Space, arrows, letters) stay in-app only; they need Ctrl/Alt/Shift/Super or an F-key.
+// The keyboard's media keys always work while global shortcuts are on.
+const GLOBAL_SHORTCUT_ACTIONS = ['playPause', 'volUp', 'volDown', 'nextTrack', 'prevTrack'];
+const MEDIA_KEY_ACTIONS = { MediaPlayPause: 'playPause', MediaNextTrack: 'nextTrack', MediaPreviousTrack: 'prevTrack' };
 
-    const mapAction = (acceleratorStr, actionName) => {
-        if (!acceleratorStr) return;
+function isSafeGlobalAccelerator(accelerator) {
+    const parts = String(accelerator || '').split('+').map(part => part.trim()).filter(Boolean);
+    if (!parts.length) return false;
+    const key = parts[parts.length - 1];
+    const hasModifier = parts.slice(0, -1).some(part => /^(ctrl|control|cmd|command|cmdorctrl|commandorcontrol|alt|option|altgr|shift|super|meta)$/i.test(part));
+    // Shift + a printable key would still steal a capital letter or symbol from text boxes.
+    const onlyShift = parts.slice(0, -1).every(part => /^shift$/i.test(part));
+    const printable = key.length === 1 || /^(space|plus)$/i.test(key);
+    if (/^F([1-9]|1\d|2[0-4])$/i.test(key)) return true;
+    if (/^Media|^Volume/i.test(key)) return true;
+    return hasModifier && !(onlyShift && printable);
+}
+
+function registerGlobalShortcutSet(hotkeys = {}) {
+    globalShortcut.unregisterAll();
+    const result = { enabled: Boolean(hotkeys && hotkeys.globalEnabled), registered: [], skipped: [] };
+    if (!result.enabled) return result;
+
+    const send = actionName => {
+        if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('global-shortcut-action', actionName);
+    };
+    const tryRegister = (accelerator, actionName, reasonIfBusy) => {
         try {
-            globalShortcut.register(acceleratorStr, () => {
-                if (mainWindow) mainWindow.webContents.send('global-shortcut-action', actionName);
-            });
-        } catch (e) { console.log(`Falha ao registrar atalho global: ${acceleratorStr}`); }
+            if (globalShortcut.register(accelerator, () => send(actionName))) {
+                result.registered.push(accelerator);
+                return;
+            }
+        } catch {}
+        if (reasonIfBusy) result.skipped.push({ action: actionName, key: accelerator, reason: reasonIfBusy });
     };
 
-    mapAction(hotkeys.playPause, 'playPause');
-    mapAction(hotkeys.volUp, 'volUp');
-    mapAction(hotkeys.volDown, 'volDown');
-    mapAction(hotkeys.nextTrack, 'nextTrack');
-    mapAction(hotkeys.prevTrack, 'prevTrack');
-});
+    for (const actionName of GLOBAL_SHORTCUT_ACTIONS) {
+        const accelerator = String(hotkeys[actionName] || '').trim();
+        if (!accelerator) continue;
+        if (!isSafeGlobalAccelerator(accelerator)) {
+            result.skipped.push({ action: actionName, key: accelerator, reason: 'needs-modifier' });
+            continue;
+        }
+        tryRegister(accelerator, actionName, 'in-use');
+    }
+    for (const [mediaKey, actionName] of Object.entries(MEDIA_KEY_ACTIONS)) {
+        if (!result.registered.includes(mediaKey)) tryRegister(mediaKey, actionName, '');
+    }
+    return result;
+}
+
+ipcMain.handle('register-global-shortcuts', (event, hotkeys) => registerGlobalShortcutSet(hotkeys && typeof hotkeys === 'object' ? hotkeys : {}));
 
 ipcMain.on('unregister-global-shortcuts', () => {
     globalShortcut.unregisterAll();

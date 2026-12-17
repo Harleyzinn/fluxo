@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fluxo - Cyber Deck</title>
+    <!-- Only scripts shipped with the app (plus Firebase for shared sessions) may run. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: http:; media-src 'self' data: blob: https: http:; connect-src 'self' data: blob: https: wss: http://127.0.0.1:* http://localhost:*; frame-src https://widget.livepix.gg; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="icon.ico">
     
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&family=Fira+Code:wght@400;700&family=Orbitron:wght@400;700&family=Outfit:wght@400;700&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
@@ -36,7 +38,7 @@
             <div id="reqModalTrackInfo" style="color: var(--text-main); font-size: 0.9rem; margin-bottom: 15px; padding: 10px; background: rgba(0,0,0,0.3); border: var(--border-tech);"></div>
             <textarea id="reqModalMsg" class="inline-input" style="width: 100%; height: 80px; resize: none; margin-bottom: 15px;" placeholder="Mensagem para o Anfitrião (Ex: Toca essa por favor!)..."></textarea>
             <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button class="btn-action" onclick="document.getElementById('requestModal').style.display = 'none';">CANCELAR</button>
+                <button class="btn-action" id="btnCancelRequestModal">CANCELAR</button>
                 <button class="btn-confirm" id="btnSendRequest">ENVIAR PEDIDO</button>
             </div>
         </div>

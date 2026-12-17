@@ -2,9 +2,9 @@
 
 Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Android compartilham a identidade do projeto, com aplicativos independentes para cada plataforma.
 
-**Versao 3.9.38** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
+**Versao 3.9.39** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 3.9.38](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.38), com 132 temas, busca por layout e correcoes de seguranca.
+Windows: [release 3.9.39](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.39), com 132 temas, teclas de midia e atalhos globais seguros.
 
 ## Fluxo Mobile para Android
 
@@ -62,6 +62,12 @@ O aplicativo e destinado a **Windows 10/11 de 64 bits**. Se o Windows mostrar um
 O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiver pronta, o aplicativo avisa e reinicia para concluir a instalacao.
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
+
+## Novidades da 3.9.39
+
+- **Atalhos globais seguros:** Espaco e setas nao sao mais capturados no Windows inteiro; atalhos globais precisam de Ctrl, Alt ou uma tecla F, e a tela de atalhos avisa quando um atalho ficou de fora ou ja esta em uso.
+- **Teclas de midia** do teclado controlam o Fluxo com os atalhos globais ligados.
+- **Politica de seguranca de conteudo:** a janela so executa scripts do proprio app e do Firebase.
 
 ## Novidades da 3.9.38
 
