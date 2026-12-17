@@ -1234,6 +1234,126 @@ function setStreamProxyCorsHeaders(res) {
     });
 }
 
+// ========================================================
+// Offline library: audio files already saved in Downloads/Fluxo Music.
+// Tracks carry a "local:<relative path>" id; the main process alone maps it
+// back to a file inside the library folder and serves it by a random token.
+// ========================================================
+const LOCAL_AUDIO_EXTENSIONS = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.opus', '.wav', '.flac', '.webm']);
+const LOCAL_LIBRARY_MAX_FILES = 4000;
+const LOCAL_LIBRARY_MAX_DEPTH = 4;
+const localFileTokens = new Map();
+const localFileTokenByPath = new Map();
+
+function getLocalLibraryRoot() {
+    return path.join(app.getPath('downloads'), 'Fluxo Music');
+}
+
+function isLocalTrackPayload(track) {
+    return Boolean(track && typeof track === 'object' && /^local:/i.test(String(track.id || '')));
+}
+
+function resolveLocalLibraryFile(localId) {
+    const relative = String(localId || '').replace(/^local:/i, '').replace(/\\/g, '/');
+    if (!relative || relative.includes('\0')) return null;
+    const root = path.resolve(getLocalLibraryRoot());
+    const absolute = path.resolve(root, relative);
+    if (!absolute.startsWith(root + path.sep)) return null;
+    if (!LOCAL_AUDIO_EXTENSIONS.has(path.extname(absolute).toLowerCase())) return null;
+    return absolute;
+}
+
+function parseLocalFileName(fileName) {
+    const base = path.basename(fileName, path.extname(fileName)).replace(/_/g, ' ').trim();
+    const parts = base.split(/\s+[-–]\s+/);
+    if (parts.length >= 2) {
+        return { artist: parts.shift().trim() || 'Arquivo local', title: parts.join(' - ').trim() || base };
+    }
+    return { artist: 'Arquivo local', title: base || 'Faixa local' };
+}
+
+async function scanLocalLibrary() {
+    const root = path.resolve(getLocalLibraryRoot());
+    const tracks = [];
+    async function walk(dir, depth) {
+        if (depth > LOCAL_LIBRARY_MAX_DEPTH || tracks.length >= LOCAL_LIBRARY_MAX_FILES) return;
+        let entries = [];
+        try {
+            entries = await fs.promises.readdir(dir, { withFileTypes: true });
+        } catch {
+            return;
+        }
+        for (const entry of entries) {
+            if (tracks.length >= LOCAL_LIBRARY_MAX_FILES) return;
+            if (entry.name.startsWith('.')) continue;
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) {
+                await walk(full, depth + 1);
+            } else if (entry.isFile() && LOCAL_AUDIO_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+                let stat = null;
+                try { stat = await fs.promises.stat(full); } catch { continue; }
+                const relative = path.relative(root, full).split(path.sep).join('/');
+                const folder = path.dirname(relative) === '.' ? '' : path.dirname(relative);
+                tracks.push({
+                    id: `local:${relative}`,
+                    ...parseLocalFileName(entry.name),
+                    album: folder,
+                    source: 'local',
+                    size: stat.size,
+                    modifiedAt: stat.mtimeMs
+                });
+            }
+        }
+    }
+    await walk(root, 0);
+    tracks.sort((a, b) => b.modifiedAt - a.modifiedAt);
+    return { root, tracks, truncated: tracks.length >= LOCAL_LIBRARY_MAX_FILES };
+}
+
+function createLocalFileUrl(absolutePath) {
+    if (!controlServerInfo.url) return null;
+    let token = localFileTokenByPath.get(absolutePath);
+    if (!token) {
+        token = crypto.randomBytes(18).toString('hex');
+        localFileTokenByPath.set(absolutePath, token);
+        localFileTokens.set(token, absolutePath);
+    }
+    return `${controlServerInfo.url}/local/${token}`;
+}
+
+async function resolveLocalTrackStream(track, quality = 'audio') {
+    const absolute = resolveLocalLibraryFile(track.id);
+    if (!absolute) throw new Error('Arquivo local invalido.');
+    try {
+        await fs.promises.access(absolute, fs.constants.R_OK);
+    } catch {
+        throw new Error('Arquivo local nao encontrado. Ele foi movido ou apagado?');
+    }
+    const url = createLocalFileUrl(absolute);
+    if (!url) throw new Error('Servidor local ainda iniciando. Tente de novo.');
+    return { url, target: track.id, source: 'local', quality };
+}
+
+function handleLocalFileRequest(req, res) {
+    setStreamProxyCorsHeaders(res);
+    if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+    }
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.status(405).end();
+        return;
+    }
+    const absolute = localFileTokens.get(String(req.params.token || ''));
+    if (!absolute) {
+        res.status(404).end();
+        return;
+    }
+    res.sendFile(absolute, { acceptRanges: true, dotfiles: 'deny', cacheControl: false }, (error) => {
+        if (error && !res.headersSent) res.status(404).end();
+    });
+}
+
 async function handleStreamProxyRequest(req, res) {
     setStreamProxyCorsHeaders(res);
     if (req.method === 'OPTIONS') {
@@ -1505,6 +1625,7 @@ async function getDirectStreamUrl(target, quality = 'audio', options = {}) {
 }
 
 async function resolveTrackStreamUrl(payload, quality = 'audio', options = {}) {
+    if (isLocalTrackPayload(payload)) return resolveLocalTrackStream(payload, quality);
     const primaryTarget = typeof payload === 'string'
         ? normalizeYouTubeTarget(payload)
         : getTrackTargetFromPayload(payload);
@@ -1571,6 +1692,93 @@ async function resolveSpotifyUrl(input) {
         url = new URL(location, url);
     }
     throw new Error('O link do Spotify tem redirecionamentos demais.');
+}
+
+// ========================================================
+// Public Deezer metadata (official open API); audio is matched by search like Spotify.
+// ========================================================
+const DEEZER_HOSTS = new Set(['www.deezer.com', 'deezer.com', 'link.deezer.com', 'deezer.page.link']);
+const DEEZER_MAX_TRACKS = 1000;
+
+function isDeezerUrl(value) {
+    try {
+        const url = new URL(String(value || '').trim());
+        return url.protocol === 'https:' && DEEZER_HOSTS.has(url.hostname.toLowerCase());
+    } catch {
+        return false;
+    }
+}
+
+function parseDeezerPath(href) {
+    const match = new URL(href).pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(playlist|album|track)\/(\d{1,20})\/?$/i);
+    return match ? { type: match[1].toLowerCase(), id: match[2] } : null;
+}
+
+async function resolveDeezerUrl(input) {
+    let url = new URL(String(input || '').trim());
+    const signal = AbortSignal.timeout(15000);
+    for (let hop = 0; hop < 6; hop++) {
+        if (url.protocol !== 'https:' || url.username || url.password || url.port || !DEEZER_HOSTS.has(url.hostname.toLowerCase())) {
+            throw new Error('Use um link publico do Deezer.');
+        }
+        const parsed = parseDeezerPath(url.href);
+        if (parsed) return parsed;
+        if (!['link.deezer.com', 'deezer.page.link'].includes(url.hostname.toLowerCase())) break;
+        const res = await fetch(url.href, { method: 'HEAD', redirect: 'manual', signal });
+        const location = res.headers.get('location');
+        if (res.status < 300 || res.status >= 400 || !location) throw new Error('Link curto do Deezer indisponivel.');
+        url = new URL(location, url);
+    }
+    throw new Error('Cole um link de musica, album ou playlist publica do Deezer.');
+}
+
+async function fetchDeezerJson(apiUrl) {
+    const res = await fetch(apiUrl, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`Deezer indisponivel (HTTP ${res.status}).`);
+    const data = await res.json();
+    if (data?.error) throw new Error(data.error.message === 'no data' ? 'Essa colecao do Deezer nao existe ou e privada.' : `Deezer: ${data.error.message || 'erro'}`);
+    return data;
+}
+
+function mapDeezerTrack(t, fallbackCover = '') {
+    if (!t || typeof t.title !== 'string' || !t.title.trim()) return null;
+    const artist = String(t.artist?.name || '').trim();
+    const seconds = Math.max(0, Math.round(Number(t.duration) || 0));
+    const title = t.title.trim();
+    return {
+        id: `ghost_deezer_${String(t.id || '').replace(/\D/g, '') || crypto.randomBytes(6).toString('hex')}`,
+        title,
+        artist,
+        thumbnail: t.album?.cover_medium || t.album?.cover || fallbackCover,
+        duration: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
+        isGhost: true,
+        query: `${title} ${artist}`.trim(),
+        source: 'Deezer',
+        deezerUrl: /^https:\/\/www\.deezer\.com\//.test(String(t.link || '')) ? t.link : ''
+    };
+}
+
+async function getDeezerCollection(input) {
+    const { type, id } = await resolveDeezerUrl(input);
+    const base = `https://api.deezer.com/${type}/${id}`;
+    const entity = await fetchDeezerJson(base);
+    const cover = entity.picture_medium || entity.cover_medium || entity.album?.cover_medium || '';
+    let rows = type === 'track' ? [entity] : (entity.tracks?.data || []);
+    let next = type === 'track' ? '' : entity.tracks?.next;
+    while (next && rows.length < DEEZER_MAX_TRACKS && /^https:\/\/api\.deezer\.com\//.test(next)) {
+        const page = await fetchDeezerJson(next);
+        rows = rows.concat(page.data || []);
+        next = page.next;
+    }
+    const tracks = rows.slice(0, DEEZER_MAX_TRACKS).map(t => mapDeezerTrack(t, cover)).filter(Boolean);
+    if (!tracks.length) throw new Error('Nenhuma musica publica foi encontrada neste link do Deezer.');
+    return {
+        title: entity.title || 'Deezer',
+        tracks,
+        searchQueries: tracks.map(t => t.query),
+        source: 'Deezer',
+        warning: type === 'track' ? '' : 'Faixas importadas do Deezer; o audio de cada uma e encontrado pela busca.'
+    };
 }
 
 function parseSpotifyEmbed(html, type) {
@@ -1734,9 +1942,9 @@ function startControlServer(port = 38995, attempts = 8) {
             res.status(403).json({ ok: false, error: 'host not allowed' });
             return;
         }
-        // /stream/<token> feeds the app's own <audio>/<video> (a file:// page, so the
+        // /stream/<token> and /local/<token> feed the app's own <audio>/<video> (a file:// page, so the
         // browser marks it cross-site); the random token already guards it.
-        if (!req.path.startsWith('/stream/') && isCrossSiteBrowserRequest(req)) {
+        if (!/^\/(stream|local)\//.test(req.path) && isCrossSiteBrowserRequest(req)) {
             res.status(403).json({ ok: false, error: 'cross-site request blocked' });
             return;
         }
@@ -1763,6 +1971,10 @@ function startControlServer(port = 38995, attempts = 8) {
 
     remoteApp.all('/stream/:token', (req, res) => {
         handleStreamProxyRequest(req, res);
+    });
+
+    remoteApp.all('/local/:token', (req, res) => {
+        handleLocalFileRequest(req, res);
     });
 
     remoteApp.all('/action/:action', (req, res) => {
@@ -2467,6 +2679,13 @@ ipcMain.handle('app-info-get', () => ({
     pluginsPath: getPluginsDir()
 }));
 
+ipcMain.handle('local-library-list', () => scanLocalLibrary());
+ipcMain.handle('local-library-open-folder', async () => {
+    const root = getLocalLibraryRoot();
+    await fs.promises.mkdir(root, { recursive: true });
+    return shell.openPath(root);
+});
+
 ipcMain.handle('plugins-list', () => scanFluxoPlugins());
 
 ipcMain.handle('plugins-open-folder', async () => {
@@ -2636,6 +2855,14 @@ ipcMain.handle('get-spotify-info', async (event, url) => {
         return { error: error.message || 'Nao foi possivel acessar o Spotify.' };
     }
 });
+ipcMain.handle('get-deezer-info', async (event, url) => {
+    try {
+        return await getDeezerCollection(url);
+    } catch (error) {
+        console.error('Erro no Deezer:', error.message);
+        return { error: error.message || 'Nao foi possivel acessar o Deezer.' };
+    }
+});
 // =========================================================================
 // SISTEMA DE BUSCA (yt-search)
 // =========================================================================
@@ -2724,6 +2951,7 @@ ipcMain.handle('download-audio', async (event, url, title, collectionTitle = '')
 
 ipcMain.handle('convert-current-track', async (event, track, format = 'mp3') => {
     try {
+        if (isLocalTrackPayload(track)) return { success: false, error: 'Esta faixa ja e um arquivo no seu PC.' };
         const allowed = new Set(['mp3', 'm4a', 'wav', 'opus', 'flac']);
         const audioFormat = allowed.has(String(format).toLowerCase()) ? String(format).toLowerCase() : 'mp3';
         const targetDir = path.join(app.getPath('downloads'), 'Fluxo Music', 'Convertidos');
@@ -2751,6 +2979,7 @@ ipcMain.handle('convert-current-track', async (event, track, format = 'mp3') => 
 
 ipcMain.handle('export-track-sample', async (event, track, startSeconds = 0, endSeconds = 30) => {
     try {
+        if (isLocalTrackPayload(track)) return { success: false, error: 'Esta faixa ja e um arquivo no seu PC.' };
         const start = Math.max(0, Number(startSeconds) || 0);
         const end = Math.max(start + 1, Number(endSeconds) || start + 30);
         const targetDir = path.join(app.getPath('downloads'), 'Fluxo Music', 'Samples');

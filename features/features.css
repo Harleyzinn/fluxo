@@ -51,3 +51,16 @@
 .prefs-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--neon-cyan); }
 .prefs-row select { min-width: 150px; }
 .playlist-crossfade { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: .85rem; }
+
+/* Biblioteca offline */
+.offline-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.offline-filter { flex: 1 1 220px; min-width: 0; padding: 9px 12px; background: var(--bg-base); color: var(--text-main); border: var(--border-tech); border-radius: var(--item-radius, 6px); font: inherit; }
+.offline-note { color: var(--text-muted); font-size: 0.8rem; margin: 0 0 8px; }
+.offline-tracks { list-style: none; margin: 0; padding: 0; }
+.offline-track { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-bottom: var(--border-tech); cursor: pointer; border-radius: var(--item-radius, 6px); }
+.offline-track:hover, .offline-track:focus-visible { background: color-mix(in srgb, var(--neon-cyan) 12%, transparent); }
+.offline-track > i { font-size: 1.3rem; color: var(--neon-cyan); flex: none; }
+.offline-track-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.offline-track-text strong, .offline-track-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.offline-track-text small, .offline-track-size { color: var(--text-muted); font-size: 0.78rem; }
+.offline-track-size { flex: none; }

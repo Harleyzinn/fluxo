@@ -4697,6 +4697,21 @@ async function executeSearch() {
             }
         }
 
+        if (/^https:\/\/(?:www\.)?(?:deezer\.com|link\.deezer\.com|deezer\.page\.link)\//i.test(query) && window.electronAPI.getDeezerInfo) {
+            resultsList.innerHTML = '<li class="search-status"><i class="ph ph-spinner-gap ph-spin"></i> Importando do Deezer...</li>';
+            try {
+                const dzData = await window.electronAPI.getDeezerInfo(query);
+                if (requestId !== searchGeneration) return;
+                if (dzData?.error) throw new Error(dzData.error);
+                if (!dzData?.tracks?.length) throw new Error('O Deezer nao disponibilizou faixas publicas neste link.');
+                renderYouTubePlaylistImportSelector(dzData);
+            } catch (err) {
+                if (requestId !== searchGeneration) return;
+                resultsList.innerHTML = `<li class="search-status" role="alert">${escapeHtml(err.message || 'Nao foi possivel acessar o Deezer.')}</li>`;
+            }
+            return;
+        }
+
         const urlKind = getSearchUrlKind(query);
         if (urlKind.type === 'soundcloud') {
             resultsList.innerHTML = '<li style="padding: 20px; text-align: center;"><i class="ph ph-spinner-gap ph-spin" style="font-size:2rem; color:var(--neon-cyan)"></i><br>Importando faixa, set ou playlist do SoundCloud...</li>';
