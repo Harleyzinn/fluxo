@@ -35,6 +35,7 @@ body.theme-deltarune.party-mode .np-info { border-top:4px solid #36d1ff; padding
 body.theme-deltarune.party-mode { background-image:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 2px),radial-gradient(ellipse at 50% 50%,transparent 50%,#000000aa 100%); }
 body.theme-deltarune { font-size:12px; }
 body.theme-deltarune .results-area, body.theme-deltarune .player-deck { box-shadow:inset 0 0 0 3px #ffffff; }
+body.theme-deltarune .sidebar-btn { font-size:.56rem; letter-spacing:0; line-height:1.5; }
 
 /* Okami / Pincel Celestial: nav left, deck side-right, queue rows, menu dots, header split. */
 body.theme-okami { --bg-base:#f2ede0; --bg-panel:#fbf8ef; --text-main:#1d1a17; --text-muted:#56504a; --neon-cyan:#b8282b; --neon-pink:#2f5d8a; --neon-purple:#8a6a12; --theme-line:#d8cfbd; --global-font:Georgia,'Times New Roman',serif; --collection-label:'PINCEL CELESTIAL / NIPPON'; --item-radius:4px; }

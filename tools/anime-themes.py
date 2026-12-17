@@ -133,7 +133,7 @@ DECK_TAGS = {'bottom': 'player embaixo', 'top': 'player no topo', 'side-right': 
              'side-left': 'player lateral', 'float': 'player flutuante'}
 QUEUE_TAGS = {'rows': 'fila em lista', 'grid': 'fila em grade', 'offset': 'fila deslocada',
               'ticket': 'fila em ingressos', 'score': 'fila em partitura', 'striped': 'fila listrada',
-              'tiles3': 'fila em mosaico', 'timeline': 'fila em linha do tempo'}
+              'tiles3': 'fila em mosaico', 'timeline': 'fila em linha do tempo', 'bignum': 'fila com numeros grandes'}
 
 
 def layout_tags(t):
@@ -236,6 +236,22 @@ TEXTURES = {
     'snow': ('linear-gradient(90deg,{a},{b})', 'radial-gradient({text}50 1.5px,transparent 2px) 0 0/38px 38px,radial-gradient({text}30 1px,transparent 1.5px) 19px 11px/38px 38px'),
     'fireflies': ('linear-gradient(90deg,{a},{b})', 'radial-gradient(circle,{a}55 0 2px,{a}14 3px 7px,transparent 8px) 0 0/90px 90px,radial-gradient(circle,{b}40 0 1.5px,{b}10 2px 6px,transparent 7px) 45px 30px/90px 90px'),
     'safety': ('repeating-linear-gradient(90deg,{a} 0 6px,{text} 6px 8px)', 'repeating-linear-gradient(45deg,{line}24 0 2px,transparent 2px 9px)'),
+    # Volume Ten.
+    'bubbles': ('linear-gradient(90deg,{a},{b})', 'radial-gradient(circle,transparent 0 6px,{a}24 7px 8px,transparent 9px) 0 0/70px 90px,radial-gradient(circle,transparent 0 3px,{b}20 4px 5px,transparent 6px) 35px 45px/70px 90px,linear-gradient(180deg,{a}0c,transparent 50%)'),
+    'neonfloor': ('linear-gradient(90deg,{a},{b},{a})', 'linear-gradient({a}10 2px,transparent 2px) 0 0/100% 40px,linear-gradient(90deg,{b}0c 2px,transparent 2px) 0 0/40px 100%'),
+    'velvet': ('linear-gradient(90deg,{a},{c})', 'radial-gradient(ellipse at 50% 0,{a}1c,transparent 60%),repeating-linear-gradient(90deg,transparent 0 30px,#00000018 30px 32px)'),
+    'codec': ('repeating-linear-gradient(90deg,{a} 0 4px,transparent 4px 6px)', 'repeating-linear-gradient(0deg,{a}08 0 1px,transparent 1px 4px)'),
+    'artdeco2': ('linear-gradient(90deg,{a} 0 45%,{text} 45% 46%,{a} 46% 54%,{text} 54% 55%,{a} 55%)', 'repeating-linear-gradient(90deg,transparent 0 40px,{a}10 40px 41px),radial-gradient(ellipse at 50% 120%,{a}18,transparent 50%)'),
+    'aurora2': ('linear-gradient(90deg,{a},{c},{b})', 'linear-gradient(170deg,transparent 0 20%,{a}12 30%,transparent 45%),linear-gradient(190deg,transparent 0 40%,{c}10 52%,transparent 65%)'),
+    'gems': ('linear-gradient(90deg,{a},{b},{c})', 'linear-gradient(45deg,{a}0e 25%,transparent 25% 75%,{a}0e 75%) 0 0/36px 36px,linear-gradient(-45deg,{b}0c 25%,transparent 25% 75%,{b}0c 75%) 0 0/36px 36px'),
+    'crates': ('repeating-linear-gradient(90deg,{a} 0 16px,{c} 16px 18px)', 'linear-gradient({line}66 2px,transparent 2px) 0 0/56px 56px,linear-gradient(90deg,{line}66 2px,transparent 2px) 0 0/56px 56px,linear-gradient(45deg,transparent 49%,{line}40 49% 51%,transparent 51%) 0 0/56px 56px'),
+    'sprouts': ('linear-gradient(90deg,{a},{b},{c})', 'radial-gradient(ellipse 8px 14px at 50% 100%,{a}26 99%,transparent) 0 100%/48px 60px repeat-x,radial-gradient({c}30 2px,transparent 2.5px) 0 0/48px 48px'),
+    'pixeldust': ('linear-gradient(90deg,{a},{b})', 'linear-gradient({a}22 4px,transparent 4px) 0 0/44px 44px,linear-gradient(90deg,{b}1a 4px,transparent 4px) 22px 22px/44px 44px'),
+    'dust': ('linear-gradient(90deg,{a},{c})', 'radial-gradient(ellipse 140% 50% at 50% 115%,{a}1e,transparent 60%),radial-gradient({muted}22 1px,transparent 1.5px) 0 0/24px 24px'),
+    'panelgrid': ('linear-gradient(90deg,{a} 0 30%,{b} 30% 60%,{c} 60%)', 'linear-gradient(90deg,{line} 0 2px,transparent 2px) 0 0/33.33% 100%,linear-gradient({line} 0 2px,transparent 2px) 0 0/100% 50%'),
+    'filmstrip': ('repeating-linear-gradient(90deg,{a} 0 10px,{bg} 10px 14px)', 'repeating-linear-gradient(180deg,{line} 0 10px,transparent 10px 20px) 0 0/14px 100% repeat-y,repeating-linear-gradient(180deg,{line} 0 10px,transparent 10px 20px) 100% 0/14px 100% repeat-y'),
+    'wheat': ('linear-gradient(90deg,{a},{c})', 'repeating-linear-gradient(80deg,transparent 0 22px,{a}12 22px 24px),radial-gradient(ellipse at 50% 120%,{a}22,transparent 55%)'),
+    'blossom': ('linear-gradient(90deg,{a},{b},{c})', 'radial-gradient(circle,{a}30 0 4px,transparent 5px) 0 0/56px 56px,radial-gradient(circle,{b}26 0 3px,transparent 4px) 28px 28px/56px 56px,radial-gradient(circle,{c}24 0 2px,transparent 3px) 14px 40px/56px 56px'),
     'pyramid': ('linear-gradient(90deg,{a},{b})', 'linear-gradient(60deg,transparent 0 48%,{a}10 48% 49%,transparent 49%),linear-gradient(-60deg,transparent 0 48%,{a}10 48% 49%,transparent 49%)'),
 }
 
@@ -260,6 +276,8 @@ COVERS = {
     'ticket': 'border-radius:4px; clip-path:polygon(0 0,100% 0,100% 40%,92% 50%,100% 60%,100% 100%,0 100%,0 60%,8% 50%,0 40%);',
     'leaf': 'border-radius:0 60% 0 60%;',
     'window': 'border-radius:50% 50% 0 0 / 30% 30% 0 0;',
+    'ring': 'border-radius:50%; outline:3px solid var(--neon-cyan); outline-offset:4px;',
+    'pill': 'border-radius:999px;',
 }
 
 
@@ -379,6 +397,10 @@ def css_for(t):
     elif menu == 'boxed':
         out += [f"{T} .sidebar-btn {{ border:1px solid {line}; background:{panel}; border-radius:{r}px; }}",
                 f"{T} .sidebar-btn.active {{ {fill(b)} border-color:{b}; }}"]
+    elif menu == 'bracket':
+        out += [f"{T} .sidebar-btn {{ border:0; font-size:.78rem; }}",
+                f"{T} .sidebar-btn.active {{ color:{a}; background:transparent; }}",
+                f"{T} .sidebar-btn.active::before {{ content:'['; color:{a}; font-weight:900; }} {T} .sidebar-btn.active::after {{ content:']'; color:{a}; font-weight:900; margin-left:2px; }}"]
     elif menu == 'dots':
         out += [f"{T} .sidebar-btn {{ border:0; font-size:.78rem; }}",
                 f"{T} .sidebar-btn::before {{ content:''; flex:0 0 7px; height:7px; border-radius:50%; background:{line}; }}",
@@ -403,6 +425,7 @@ def css_for(t):
         'rivet': f"{T} .panel-header {{ border-block:4px double {line}; }} {T} #panelTitle {{ color:{a}; }}",
         'system': f"{T} .panel-header {{ border:1px solid {a}; box-shadow:0 0 14px {a}44, inset 0 0 14px {a}22; margin:8px; border-radius:{r}px; }} {T} #panelTitle::before {{ content:'[ '; }} {T} #panelTitle::after {{ content:' ]'; }}",
         'glow': f"{T} #panelTitle {{ color:{a}; text-shadow:0 0 10px {a}88; }} {T} .panel-header {{ border-bottom:2px solid {a}; }}",
+        'tag': f"{T} .panel-header {{ border-bottom:1px solid {line}; }} {T} #panelTitle {{ display:inline-block; padding:4px 14px; border:2px solid {a}; border-radius:30px; background:{a}22; color:{text}; }}",
         'split': f"{T} .panel-header {{ border-bottom:2px solid {line}; background:linear-gradient(90deg,{a} 0 6px,transparent 6px); padding-left:22px; }} {T} #panelTitle {{ color:{a}; font-weight:900; }}",
         'banner': f"{T} .panel-header {{ background:linear-gradient(90deg,{a},{a} 55%,{b}); color:{on(a)}; }} {T} .panel-header .btn, {T} .panel-header i {{ color:{on(a)}; }}",
         'bracket': f"{T} .panel-header {{ margin:8px; border:0; background:linear-gradient({a},{a}) 0 0/18px 2px,linear-gradient({a},{a}) 0 0/2px 18px,linear-gradient({a},{a}) 100% 100%/18px 2px,linear-gradient({a},{a}) 100% 100%/2px 18px,{panel}; background-repeat:no-repeat; }} {T} #panelTitle {{ color:{a}; letter-spacing:.06em; }}",
@@ -431,6 +454,10 @@ def css_for(t):
         out += [f"{item} {{ border:0; border-left:4px solid transparent; }}",
                 f"{item}:nth-child(odd) {{ background:{bg}; }}",
                 f"{item}:hover {{ border-left-color:{a}; }}"]
+    elif q == 'bignum':
+        out += [f"{item} {{ border:0; border-bottom:1px solid {line}; padding-block:12px; }}",
+                f"{item} > div:nth-child(2) {{ font-size:2rem; font-weight:200; line-height:1; color:{muted}; width:60px !important; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }}",
+                f"{item}:hover > div:nth-child(2) {{ color:{a}; }}"]
     elif q == 'timeline':
         out += [f"{rows} {{ position:relative; padding-left:26px; background:linear-gradient({line},{line}) 22px 0/2px 100% no-repeat; }}",
                 f"{item} {{ position:relative; border:0; margin:4px 10px 4px 18px; border-radius:{r}px; }}",
@@ -715,7 +742,8 @@ VOLUME_NINE = [
          pal=('#0b0b12', '#14141f', '#ffffff', '#b4b4cc', '#36d1ff', '#ff5ec4', '#ffe14d', '#3a3a52'), font="'Press Start 2P','Space Mono',monospace",
          label='MUNDO SOMBRIO / CAPITULO 2', radius=0, nav='card-left', deck='bottom', queue='timeline', menu='boxed', header='outline', cover='card', texture='static', party='column',
          extra="""{T} {{ font-size:12px; }}
-{T} .results-area, {T} .player-deck {{ box-shadow:inset 0 0 0 3px #ffffff; }}"""),
+{T} .results-area, {T} .player-deck {{ box-shadow:inset 0 0 0 3px #ffffff; }}
+{T} .sidebar-btn {{ font-size:.56rem; letter-spacing:0; line-height:1.5; }}"""),
     dict(id='okami', category=G, name='Okami / Pincel Celestial', desc='Pintura de nanquim em papel claro, menu com pontos e player lateral.', icon='ph-paint-brush',
          pal=('#f2ede0', '#fbf8ef', '#1d1a17', '#56504a', '#b8282b', '#2f5d8a', '#8a6a12', '#d8cfbd'), font=SERIF,
          label='PINCEL CELESTIAL / NIPPON', radius=4, nav='left', deck='side-right', queue='rows', menu='dots', header='split', cover='circle', texture='ink', party='row'),
@@ -811,8 +839,111 @@ def main_nine():
     write_volume(VOLUME_NINE, 'themes-volume-nine.css', 'VOLUME_NINE_THEMES', 'volume-nine-theme', 'VOLUME_EIGHT_THEMES',
                  'Volume Nine (3.9.42): another fifteen game and fifteen anime layouts from the VOLUME_NINE table.')
 
+# Volume Ten (4.0): a third set of fifteen games and fifteen anime.
+VOLUME_TEN = [
+    dict(id='subnautica', category=G, name='Subnautica / Oceano Alienigena', desc='Bolhas e bioluminescencia, menu em cartao e fila com numeros grandes.', icon='ph-fish',
+         pal=('#06141c', '#0b1f2a', '#e9f7fb', '#9fc2cc', '#3fe0d0', '#ffb347', '#8fa8ff', '#1f3c4a'), font=SANS,
+         label='PROFUNDIDADE / 300 M', radius=14, nav='card-left', deck='bottom', queue='bignum', menu='list', header='tag', cover='ring', texture='bubbles', party='column'),
+    dict(id='hotlinemiami', category=G, name='Hotline Miami / Neon 89', desc='Neon rosa e piso quadriculado, menu no topo e player lateral.', icon='ph-phone',
+         pal=('#140a1c', '#1f0f2a', '#fff0fb', '#d6aed0', '#ff3fa4', '#3fe8ff', '#ffe14d', '#47285c'), font=TECH,
+         label='LIGACAO / MIAMI 1989', radius=0, nav='top', deck='side-right', queue='bignum', menu='bracket', header='chamfer', cover='slash', texture='neonfloor', party='row',
+         extra="""{T} .np-title, {T} #panelTitle {{ font-style:italic; text-transform:uppercase; text-shadow:2px 2px 0 #3fe8ff66; }}"""),
+    dict(id='katanazero', category=G, name='Katana Zero / Fita Rebobinada', desc='VHS chuviscado em roxo e ciano, trilho de icones e player no topo.', icon='ph-film-strip',
+         pal=('#100c18', '#191326', '#f4efff', '#b6abcc', '#c27bff', '#4ff0d8', '#ff6a8a', '#382c52'), font=MONO,
+         label='REPRODUZIR / FITA 07', radius=2, nav='rail-left', deck='top', queue='bignum', menu='rail', header='tag', cover='card', texture='static', party='column'),
+    dict(id='persona3', category=G, name='Persona 3 / Hora Sombria', desc='Azul profundo com lua cheia, menu a direita e fila listrada.', icon='ph-moon',
+         pal=('#06101e', '#0c1a30', '#eef5ff', '#9eb6d6', '#4fb8ff', '#ffe066', '#b0d8ff', '#223a5c'), font=TECH,
+         label='HORA SOMBRIA / 00:00', radius=4, nav='right', deck='float', queue='striped', menu='bracket', header='tag', cover='circle', texture='stars', party='row',
+         extra="""{T} .np-title, {T} #panelTitle {{ font-style:italic; letter-spacing:.06em; }}"""),
+    dict(id='kingdomhearts', category=G, name='Kingdom Hearts / Vitral', desc='Vitral colorido e coracoes, dock no topo e player lateral.', icon='ph-key',
+         pal=('#0f1022', '#181a34', '#f4f2ff', '#b6b4d4', '#ffd23f', '#4fb0ff', '#ff6fa8', '#353866'), font=SERIF, display="'Cinzel',Georgia,serif",
+         label='VITRAL / MUNDO', radius=10, nav='dock-top', deck='side-left', queue='timeline', menu='pills', header='tag', cover='circle', texture='gems', party='row'),
+    dict(id='metalgear', category=G, name='Metal Gear / Codec', desc='Tela verde de radio codec, menu em cartao e player no topo.', icon='ph-radio',
+         pal=('#07100b', '#0d1a12', '#e6f7ea', '#98bfa2', '#5ff08a', '#ffd34a', '#7fd0ff', '#1f3a28'), font=MONO,
+         label='CODEC / 140.85', radius=2, nav='card-right', deck='top', queue='rows', menu='bracket', header='system', cover='chamfer', texture='codec', party='column'),
+    dict(id='bioshock', category=G, name='BioShock / Cidade Submersa', desc='Art deco debaixo do mar, menu a esquerda e fila com numeros grandes.', icon='ph-lighthouse',
+         pal=('#0c1212', '#141d1d', '#f3efe2', '#b3ad98', '#e8c06a', '#5fc8c0', '#d97a5a', '#2e3b38'), font=SERIF, display="'Cinzel',Georgia,serif",
+         label='CIDADE SUBMERSA / 1960', radius=2, nav='left', deck='side-right', queue='bignum', menu='underline', header='rivet', cover='arch', texture='artdeco2', party='row'),
+    dict(id='skyrim', category=G, name='Skyrim / Terras Geladas', desc='Pedra e neve nordica, trilho a direita e fila em linha do tempo.', icon='ph-mountains',
+         pal=('#121416', '#1b1e21', '#eef0f2', '#a8adb3', '#d8d0b8', '#7fb6d8', '#c9a46a', '#33383d'), font=SERIF, display="'Cinzel',Georgia,serif",
+         label='TERRAS GELADAS / CANCAO', radius=2, nav='rail-right', deck='side-left', queue='timeline', menu='rail', header='giant', cover='shield', texture='snow', party='row-reverse'),
+    dict(id='witcher', category=G, name='The Witcher / Contrato', desc='Pergaminho de contrato e prata, menu com pontos e fila em ingressos.', icon='ph-scroll',
+         pal=('#141210', '#1e1b18', '#f2ede4', '#b4ab9e', '#d9a441', '#c9d4dc', '#c25a4a', '#3a342e'), font=SERIF, display="'Cinzel',Georgia,serif",
+         label='CONTRATO / RECOMPENSA', radius=4, nav='right', deck='bottom', queue='bignum', menu='dots', header='stamp', cover='octagon', texture='runes', party='row'),
+    dict(id='spyro', category=G, name='Spyro / Reino dos Dragoes', desc='Roxo e dourado com gemas, menu no topo e player flutuante.', icon='ph-diamond',
+         pal=('#1a0f2a', '#24163a', '#fbf3ff', '#cdb8de', '#c78bff', '#ffd23f', '#5fe0a0', '#47306a'), font=SANS,
+         label='REINO DOS DRAGOES / GEMAS', radius=16, nav='top', deck='float', queue='tiles3', menu='pills', header='tag', cover='diamond', texture='gems', party='column'),
+    dict(id='crash', category=G, name='Crash / Caixas', desc='Caixas de madeira e laranja vibrante, dock no rodape e fila em grade.', icon='ph-package',
+         pal=('#1c1208', '#2a1b0d', '#fff4e6', '#d8bb98', '#ff8a1f', '#4fc0ff', '#e8b45a', '#4c3318'), font=TECH,
+         label='ILHA / 100 FRUTAS', radius=6, nav='dock-bottom', deck='top', queue='grid', menu='boxed', header='giant', cover='card', texture='crates', party='row'),
+    dict(id='pikmin', category=G, name='Pikmin / Jardim Gigante', desc='Brotos coloridos num jardim enorme, menu em cartao e fila em mosaico.', icon='ph-plant',
+         pal=('#eef6e8', '#fafdf7', '#1c2a18', '#4d5d47', '#2f7a2a', '#c2342a', '#2f5fc0', '#cfe0c6'), font=SANS,
+         label='DIA 12 / JARDIM', radius=18, nav='card-left', deck='side-right', queue='tiles3', menu='pills', header='tag', cover='leaf', texture='sprouts', party='row'),
+    dict(id='hyperlight', category=G, name='Hyper Light Drifter / Ruinas', desc='Pixels rosa e ciano em ruinas, trilho a esquerda e player flutuante.', icon='ph-sword',
+         pal=('#140f1e', '#1e172c', '#fbf2ff', '#c4b4d4', '#ff5fa8', '#4ff0e0', '#ffd25a', '#3e2f56'), font=MONO,
+         label='RUINAS / DRIFTER', radius=0, nav='rail-left', deck='float', queue='bignum', menu='rail', header='bracket', cover='diamond', texture='pixeldust', party='column'),
+    dict(id='deadcells', category=G, name='Dead Cells / Ilha Prisao', desc='Masmorra com brilho verde e laranja, menu a esquerda e fila deslocada.', icon='ph-skull',
+         pal=('#0e1014', '#16191f', '#eef1f5', '#a6adb8', '#ff8a3a', '#5ff0c0', '#d0a0ff', '#2f343d'), font=TECH,
+         label='CELULAS / BIOMA 3', radius=4, nav='left', deck='top', queue='offset', menu='bracket', header='chamfer', cover='hex', texture='fireflies', party='row'),
+    dict(id='reddead', category=G, name='Red Dead / Faroeste', desc='Poeira do oeste e couro, menu com pontos e player lateral.', icon='ph-horse',
+         pal=('#1a120c', '#261a12', '#f6ebdc', '#c9b49c', '#d9442f', '#e0b45a', '#8fb0c8', '#4a3424'), font=SERIF,
+         label='PROCURADO / 1899', radius=2, nav='left', deck='side-left', queue='ticket', menu='dots', header='stamp', cover='window', texture='dust', party='row'),
+    dict(id='gundam', category=A, name='Gundam / Hangar', desc='Branco, azul e vermelho de robo gigante, menu no topo e fila em grade.', icon='ph-robot',
+         pal=('#eef1f6', '#fbfcfe', '#182032', '#4a5468', '#2856c4', '#c8282e', '#9a7400', '#cfd6e4'), font=TECH,
+         label='HANGAR / UNIDADE 78', radius=2, nav='top', deck='bottom', queue='bignum', menu='boxed', header='chamfer', cover='chamfer', texture='panelgrid', party='column'),
+    dict(id='macross', category=A, name='Macross / Idol no Espaco', desc='Show de idol entre caças, trilho a direita e player no topo.', icon='ph-airplane',
+         pal=('#0c1020', '#141a32', '#f3f5ff', '#aab3d4', '#ff5fa0', '#5fd0ff', '#ffd25a', '#2e3760'), font=SANS,
+         label='SHOW ESPACIAL / VALKYRIE', radius=12, nav='rail-right', deck='top', queue='bignum', menu='rail', header='glow', cover='star', texture='stars', party='column'),
+    dict(id='devilman', category=A, name='Devilman Crybaby / Pista', desc='Vermelho cru e linhas de corrida, menu em cartao e player lateral.', icon='ph-drop',
+         pal=('#0c0a0c', '#161214', '#f6eeee', '#b8a8aa', '#ff3a46', '#f0f0f0', '#8fa0ff', '#3a2a2e'), font=SANS,
+         label='PISTA / CHORE', radius=0, nav='card-right', deck='side-left', queue='bignum', menu='list', header='giant', cover='slash', texture='speed', party='row-reverse'),
+    dict(id='perfectblue', category=A, name='Perfect Blue / Reflexo', desc='Azul de espelho e quarto de idol, menu no topo e fila listrada.', icon='ph-mirror',
+         pal=('#0c1426', '#132038', '#f1f5ff', '#a9b7d6', '#7fb2ff', '#ff6f9a', '#e0d4ff', '#2b3c64'), font=SANS,
+         label='REFLEXO / QUEM E VOCE', radius=6, nav='top', deck='side-left', queue='striped', menu='underline', header='tag', cover='circle', texture='glitch', party='row'),
+    dict(id='paprika', category=A, name='Paprika / Desfile dos Sonhos', desc='Desfile colorido de sonhos, menu com pontos e fila em mosaico.', icon='ph-mask-happy',
+         pal=('#1a0f14', '#26161e', '#fff1f6', '#d8b2c4', '#ff5a7a', '#ffd23f', '#5fd0ff', '#4c2a3a'), font=SANS,
+         label='DESFILE / SONHO', radius=14, nav='right', deck='top', queue='tiles3', menu='dots', header='banner', cover='blob', texture='confetti', party='column'),
+    dict(id='redline', category=A, name='Redline / Corrida', desc='Corrida intergalactica em amarelo e vermelho, dock no topo e placar.', icon='ph-flag',
+         pal=('#140e08', '#20160c', '#fff6e8', '#d8c0a0', '#ffd02f', '#ff4a3a', '#5fc8ff', '#4a3418'), font=TECH,
+         label='LARGADA / ROUBO', radius=2, nav='dock-top', deck='bottom', queue='score', menu='boxed', header='banner', cover='slash', texture='road', party='row'),
+    dict(id='blueperiod', category=A, name='Blue Period / Atelie', desc='Atelie de pintura em azul, menu em cartao e fila em linha do tempo.', icon='ph-paint-brush-broad',
+         pal=('#eef3fa', '#fbfdff', '#152238', '#475672', '#1f5fc0', '#c0402e', '#7a5a12', '#cfdbec'), font=SERIF,
+         label='ATELIE / AZUL DA MANHA', radius=6, nav='card-left', deck='top', queue='timeline', menu='bracket', header='line', cover='squircle', texture='ink', party='row'),
+    dict(id='sangatsu', category=A, name='March Comes in Like a Lion / Shogi', desc='Tabuleiro de shogi e rio ao entardecer, menu a esquerda e placar.', icon='ph-grid-nine',
+         pal=('#f5eee0', '#fcf8ef', '#24201a', '#5a5246', '#2a5f8a', '#b8402e', '#6a5a12', '#ddd2bc'), font=SERIF,
+         label='TABULEIRO / 3 DE MARCO', radius=2, nav='left', deck='float', queue='score', menu='bracket', header='tag', cover='card', texture='tatami', party='row'),
+    dict(id='ouran', category=A, name='Ouran / Clube dos Anfitrioes', desc='Salao rosa com veludo e rosas, menu a direita e player flutuante.', icon='ph-flower-tulip',
+         pal=('#fff0f4', '#fffafb', '#3a1426', '#6e4558', '#c2185b', '#6a3fb5', '#8a6212', '#f2c8d6'), font=SERIF, display="'Cinzel',Georgia,serif",
+         label='CLUBE / SALA DE MUSICA 3', radius=16, nav='right', deck='float', queue='offset', menu='pills', header='ribbon', cover='heart', texture='velvet', party='column'),
+    dict(id='fruitsbasket', category=A, name='Fruits Basket / Jardim', desc='Jardim pastel de frutas, dock no rodape e fila em linha do tempo.', icon='ph-orange',
+         pal=('#fff6ea', '#fffbf5', '#2e2014', '#665240', '#b8481f', '#2f7a4a', '#5a4fa0', '#f0dcc0'), font=SANS,
+         label='JARDIM / DOZE', radius=16, nav='dock-bottom', deck='side-left', queue='timeline', menu='pills', header='tag', cover='blob', texture='blossom', party='row'),
+    dict(id='ranma', category=A, name='Ranma / Dojo', desc='Dojo dos anos 80 em vermelho e preto, menu no topo e fila deslocada.', icon='ph-yin-yang',
+         pal=('#f6efe6', '#fdf9f3', '#1e1814', '#544a42', '#c0282e', '#1f5aa8', '#7a5a12', '#ddd0c0'), font=SANS,
+         label='DOJO / AGUA FRIA', radius=4, nav='top', deck='side-right', queue='offset', menu='boxed', header='tag', cover='circle', texture='washi', party='row'),
+    dict(id='clannad', category=A, name='Clannad / Cidade Pequena', desc='Colina com cerejeiras e luz quente, trilho a esquerda e fila em ingressos.', icon='ph-tree',
+         pal=('#f6f0f6', '#fdfafd', '#2a1e2c', '#5e5062', '#a83a7a', '#2f6aa8', '#7a5a20', '#e2d4e2'), font=SERIF,
+         label='COLINA / DEPOIS DA HISTORIA', radius=10, nav='rail-left', deck='side-right', queue='ticket', menu='rail', header='tag', cover='arch', texture='petals', party='row'),
+    dict(id='akame', category=A, name='Akame ga Kill / Noite Vermelha', desc='Assassinos noturnos em vermelho, menu com pontos e fila com numeros grandes.', icon='ph-knife',
+         pal=('#120a0c', '#1c1114', '#f8eef0', '#bea8ac', '#ff3d4f', '#d8c08a', '#8fa8d8', '#40252a'), font=SANS,
+         label='NOITE VERMELHA / ALVO', radius=2, nav='card-left', deck='side-right', queue='bignum', menu='dots', header='split', cover='slash', texture='gothic', party='row-reverse'),
+    dict(id='zom100', category=A, name='Zom 100 / Lista de Desejos', desc='Apocalipse colorido em neon, menu no topo e fila em mosaico.', icon='ph-list-checks',
+         pal=('#120f1e', '#1c172c', '#fbf6ff', '#c4b8d8', '#ff4fd0', '#5fff9a', '#ffe14d', '#3a2f56'), font=TECH,
+         label='LISTA / 100 DESEJOS', radius=10, nav='top', deck='float', queue='tiles3', menu='bracket', header='banner', cover='star', texture='confetti', party='column'),
+    dict(id='spicewolf', category=A, name='Spice and Wolf / Rota Comercial', desc='Trigo dourado e couro de mercador, menu a direita e player lateral.', icon='ph-coins',
+         pal=('#1a140c', '#241c12', '#f8efe0', '#ccb898', '#e8b44a', '#c86a3a', '#9fc0a0', '#4a3a22'), font=SERIF,
+         label='ROTA COMERCIAL / COLHEITA', radius=6, nav='right', deck='side-left', queue='striped', menu='underline', header='tag', cover='circle', texture='wheat', party='row-reverse'),
+]
+
+
+def main_ten():
+    check(THEMES + REWORKED + VOLUME_EIGHT + VOLUME_NINE + VOLUME_TEN)
+    write_volume(VOLUME_TEN, 'themes-volume-ten.css', 'VOLUME_TEN_THEMES', 'volume-ten-theme', 'VOLUME_NINE_THEMES',
+                 'Volume Ten (4.0): a third set of fifteen game and fifteen anime layouts from the VOLUME_TEN table.')
+
 if __name__ == '__main__':
     main()
     main_rework()
     main_eight()
     main_nine()
+    main_ten()

@@ -39,7 +39,7 @@ jobs:
 
   interface:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,10 +48,22 @@ jobs:
           cache: npm
       - run: sudo apt-get update && sudo apt-get install -y xvfb
       - run: npm ci
-      - name: Auditoria da interface (192 temas)
+      - name: Auditoria da interface (222 temas)
         env:
           ELECTRON_DISABLE_SANDBOX: '1'
         run: xvfb-run -a npm run test:ui
+
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
+      - run: npm ci
       - name: Player de ponta a ponta (audio real, sem internet)
         env:
           ELECTRON_DISABLE_SANDBOX: '1'
@@ -82,7 +94,7 @@ jobs:
     # Builds the installer on version tags or by hand. Signs it when the
     # repository has the WINDOWS_CERTIFICATE secrets (see docs/ASSINATURA.md).
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-    needs: [test, interface, themes]
+    needs: [test, interface, player, themes]
     runs-on: windows-latest
     timeout-minutes: 40
     steps:

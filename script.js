@@ -1123,6 +1123,7 @@ function applyThemeClass(rawThemeId) {
     document.body.classList.toggle('rework-theme', REWORKED_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-eight-theme', VOLUME_EIGHT_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-nine-theme', VOLUME_NINE_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-ten-theme', VOLUME_TEN_THEMES.some(theme => theme.id === layoutId));
     return themeId;
 }
 
@@ -1206,13 +1207,17 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 60 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Atual',
+        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 90 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Atual',
         items: [
-            '60 temas novos com layout proprio: 30 de jogos e 30 de animes, nos volumes oito e nove. Agora sao 192 temas, e o filtro Novos na 4.0 mostra todos eles.',
+            '90 temas novos com layout proprio: 45 de jogos e 45 de animes, nos volumes oito, nove e dez. Agora sao 222 temas, e o filtro Novos na 4.0 mostra todos eles.',
+            'Volume dez: Subnautica, Hotline Miami, Katana Zero, Persona 3, Kingdom Hearts, Metal Gear, BioShock, Skyrim, The Witcher, Spyro, Crash, Pikmin, Hyper Light Drifter, Dead Cells e Red Dead, alem de Gundam, Macross, Devilman Crybaby, Perfect Blue, Paprika, Redline, Blue Period, March Comes in Like a Lion, Ouran, Fruits Basket, Ranma, Clannad, Akame ga Kill, Zom 100 e Spice and Wolf.',
+            'Layouts novos no volume dez: menu entre colchetes, fila com numeros gigantes, cabecalho em etiqueta e capas em anel e em pilula.',
             'Volume nove: Deltarune, Okami, Journey, Sekiro, Bloodborne, Mass Effect, Halo, Overwatch, Among Us, Valorant, League of Legends, Five Nights, Kart, Rocket League, Katamari, Hellsing, Toradora, Slam Dunk, Initial D, Noragami, Mononoke, Dorohedoro, Hells Paradise, Kaiju No. 8, Beastars, Promare, Monster, Erased, Mushishi e NANA.',
             'Layouts novos no volume nove: menu em cartao flutuante, fila em linha do tempo, menu com pontos e cabecalho dividido.',
             'Paleta de comandos: Ctrl+K (ou /) busca musicas, playlists, temas e acoes como modo festa, equalizador, letra e as ferramentas da Central Fluxo. Setas escolhem e Enter abre.',
             'Tema por playlist: na tela da playlist, escolha um tema para entrar quando ela comecar a tocar.',
+            'Rodizio de temas (Preferencias): troca o tema a cada musica, a cada 15 minutos ou a cada hora, entre os favoritos (ou todos, se houver menos de dois).',
+            'A paleta de comandos lembra o que voce abriu: com a busca vazia, aparecem os itens recentes.',
             'Tela de boas-vindas da 4.0 com as novidades e temas para experimentar (Central Fluxo > Novidades da 4.0).',
             'Instalador novo em portugues: escolha a pasta, atalhos na area de trabalho e no menu Iniciar e abrir o Fluxo ao terminar. As atualizacoes automaticas continuam silenciosas.'
         ]
@@ -5163,9 +5168,22 @@ function buildPaletteItems(rawQuery) {
     const tracks = pool.map(track => ({
         group: 'Musica', icon: 'ph-music-note', label: track.title, detail: track.artist || 'Fluxo', search: `${track.title} ${track.artist || ''}`, run: () => playTrackNow(track)
     }));
-    if (!words.length) return [...tracks.slice(0, 6), ...actions.slice(0, 8)];
+    if (!words.length) {
+        // The last things run from the palette come first, so repeat actions are one key away.
+        const everything = [...actions, ...themes, ...playlists];
+        const recent = readStoredArray('fluxo_palette_recent')
+            .map(key => everything.find(item => paletteKey(item) === key))
+            .filter(Boolean).slice(0, 5)
+            .map(item => ({ ...item, group: 'Recentes', origin: item.group }));
+        const recentKeys = new Set(recent.map(paletteKey));
+        return [...recent, ...tracks.slice(0, 6), ...actions.filter(item => !recentKeys.has(paletteKey(item))).slice(0, 8)];
+    }
     const pick = (list, max) => list.filter(item => matches(item.search || item.label)).slice(0, max);
     return [...pick(actions, 6), ...pick(tracks, 6), ...pick(playlists, 4), ...pick(themes, 6)];
+}
+
+function paletteKey(item) {
+    return `${item.origin || item.group}|${item.label}`;
 }
 
 function highlightPaletteItem(index) {
@@ -5179,6 +5197,11 @@ function highlightPaletteItem(index) {
 function runPaletteItem(index) {
     const item = paletteItems[index];
     if (!item) return false;
+    if ((item.origin || item.group) !== 'Musica') {
+        const key = paletteKey(item);
+        const recent = readStoredArray('fluxo_palette_recent').filter(entry => typeof entry === 'string' && entry !== key);
+        localStorage.setItem('fluxo_palette_recent', JSON.stringify([key, ...recent].slice(0, 8)));
+    }
     closeGlobalSearchOverlay();
     item.run();
     return true;
@@ -8088,7 +8111,7 @@ const FLUXO_LIBRARY_BACKUP_KEYS = [
     'fluxo_compressor_threshold', 'fluxo_compressor_ratio', 'fluxo_compressor_attack',
     'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter', 'fluxo_theme_auto',
     'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant',
-    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_theme_surprise', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
+    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_theme_surprise', 'fluxo_theme_rotation', 'fluxo_palette_recent', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
 ];
 
 function getFluxoLibraryBackupSnapshot() {

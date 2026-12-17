@@ -4,7 +4,7 @@ Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Andro
 
 **Versao 4.0.0** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 4.0.0](https://github.com/Harleyzinn/fluxo/releases/tag/v4.0.0), com 60 temas novos de jogos e animes, paleta de comandos (Ctrl+K), tema por playlist e instalador novo.
+Windows: [release 4.0.0](https://github.com/Harleyzinn/fluxo/releases/tag/v4.0.0), com 90 temas novos de jogos e animes, paleta de comandos (Ctrl+K), tema por playlist e instalador novo.
 
 ## Fluxo Mobile para Android
 
@@ -65,8 +65,9 @@ Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](htt
 
 ## Novidades da 4.0
 
-- **60 temas novos** com layout proprio (volumes oito e nove): 30 de jogos e 30 de animes. Agora sao **192 temas**.
-- **Paleta de comandos:** `Ctrl+K` (ou `/`) busca musicas, playlists, temas e acoes do app. Setas escolhem, Enter abre.
+- **90 temas novos** com layout proprio (volumes oito, nove e dez): 45 de jogos e 45 de animes. Agora sao **222 temas**.
+- **Rodizio de temas:** troca o tema a cada musica, a cada 15 minutos ou a cada hora (Central Fluxo > Preferencias).
+- **Paleta de comandos:** `Ctrl+K` (ou `/`) busca musicas, playlists, temas e acoes do app. Setas escolhem, Enter abre. Com a busca vazia, mostra os itens usados por ultimo.
 - **Tema por playlist:** cada playlist pode entrar com o proprio tema quando comeca a tocar.
 - **Tela de boas-vindas** com as novidades e temas para experimentar.
 - **Instalador novo:** em portugues, com escolha de pasta, atalhos na area de trabalho e no menu Iniciar. As atualizacoes automaticas continuam silenciosas.

@@ -23,7 +23,7 @@ async function main() {
             titleEl.innerText = 'Carnaval'; artistEl.innerText = 'Kamaitachi';
             coverEl.style.backgroundImage = `url('${queue[0].thumbnail}')`; coverIcon.style.display = 'none';
         });
-        const themes = await page.evaluate(volume => (volume === '9' ? VOLUME_NINE_THEMES : volume === '8' ? VOLUME_EIGHT_THEMES : volume === 'r' ? REWORKED_THEMES : volume === '7' ? VOLUME_SEVEN_THEMES : volume === '6' ? VOLUME_SIX_THEMES : volume === '5' ? VOLUME_FIVE_THEMES : volume === '4' ? VOLUME_FOUR_THEMES : volume === '3' ? VOLUME_THREE_THEMES : volume === '2' ? VOLUME_TWO_THEMES : COLLECTION_THEMES).map(theme => theme.id), process.env.FLUXO_THEME_VOLUME || 'all');
+        const themes = await page.evaluate(volume => (volume === '10' ? VOLUME_TEN_THEMES : volume === '9' ? VOLUME_NINE_THEMES : volume === '8' ? VOLUME_EIGHT_THEMES : volume === 'r' ? REWORKED_THEMES : volume === '7' ? VOLUME_SEVEN_THEMES : volume === '6' ? VOLUME_SIX_THEMES : volume === '5' ? VOLUME_FIVE_THEMES : volume === '4' ? VOLUME_FOUR_THEMES : volume === '3' ? VOLUME_THREE_THEMES : volume === '2' ? VOLUME_TWO_THEMES : COLLECTION_THEMES).map(theme => theme.id), process.env.FLUXO_THEME_VOLUME || 'all');
         // FLUXO_THEME_SHARD=2/4 checks every fourth theme starting at the second, so CI can split the run.
         const shard = /^(\d+)\/(\d+)$/.exec(process.env.FLUXO_THEME_SHARD || '');
         if (shard) {
