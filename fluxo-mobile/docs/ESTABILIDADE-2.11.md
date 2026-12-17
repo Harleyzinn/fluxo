@@ -39,7 +39,7 @@ Risco: o teste `test:android:focus` (player externo com foco transitorio) precis
 
 ## Testes
 
-- Executados aqui: 55 testes de dados (`npm test`), 8 verificacoes de autorizacao 186 do `PlaybackWatchdogTest` 17 do `FocusPolicyTest` e 974.998 do `PlaybackStressTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
+- Executados aqui: 55 testes de dados (`npm test`), 8 verificacoes de autorizacao, 186 do `PlaybackWatchdogTest`, 17 do `FocusPolicyTest` e 974.998 do `PlaybackStressTest` (`scripts/test-audio-policy.ps1` roda os quatro testes Java).
 - `AudioDiagnostics.java` e `AudioFocusController.java` compilam contra o Android 14; `PlaybackService.java` passou sem erro de sintaxe, mas **nao foi compilado por completo** (Media3 inacessivel neste ambiente).
 - Suites de navegador (Chromium, `BROWSER_CHANNEL=chromium`): player, ui, experience, refinements, collections, professional, library-tools, appearance e studio passaram.
 - O CI do GitHub compila o APK (`assembleDebug`) e roda `testDebugUnitTest`; passou nos commits anteriores.
