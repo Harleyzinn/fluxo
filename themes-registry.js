@@ -1,6 +1,38 @@
 // Fluxo theme registry: every theme the picker lists, in display order.
-// Loaded before script.js. Volume seven is written by tools/anime-themes.py.
-const FLUXO_THEMES_NEW_IN = '3.9.40';
+// Loaded before script.js. Volumes seven and eight and the reworked themes are written by tools/anime-themes.py.
+const FLUXO_THEMES_NEW_IN = '3.9.41';
+const VOLUME_EIGHT_THEMES = [
+    { id: 'celeste', name: 'Celeste / Montanha', desc: 'Escalada noturna: neve rosada, morango e player flutuante.', icon: 'ph-mountains', category: 'games', colors: ['#262046', '#ff6fa5', '#5fd3ff'], tags: ['menu a direita', 'player flutuante', 'fila listrada'] },
+    { id: 'stardew', name: 'Stardew Valley / Fazenda', desc: 'Dia de colheita: dock de ferramentas, player no topo e fila em canteiros.', icon: 'ph-plant', category: 'games', colors: ['#fff6de', '#3f7f2a', '#b4471f'], tags: ['dock de icones no rodape', 'player no topo', 'fila em mosaico'] },
+    { id: 'cuphead', name: 'Cuphead / Desenho de 1930', desc: 'Animacao em sepia com granulado de filme, menu no topo e cabecalho de cartaz.', icon: 'ph-film-reel', category: 'games', colors: ['#f8eed4', '#b8201a', '#1f4e8c'], tags: ['menu no topo', 'player embaixo', 'fila deslocada'] },
+    { id: 'outerwilds', name: 'Outer Wilds / Observatorio', desc: 'Sistema solar em miniatura: orbitas, trilho de icones e player lateral.', icon: 'ph-planet', category: 'games', colors: ['#171d33', '#f29b38', '#6ad0c4'], tags: ['menu de icones', 'player lateral', 'fila em partitura'] },
+    { id: 'balatro', name: 'Balatro / Mesa de Cartas', desc: 'Feltro verde de cassino, fichas e cartas inclinadas em mosaico.', icon: 'ph-club', category: 'games', colors: ['#1a4a3c', '#ff6b6b', '#6fb6ff'], tags: ['menu a esquerda', 'player embaixo', 'fila em mosaico'] },
+    { id: 'vicecity', name: 'Vice City / Praia 86', desc: 'Por do sol neon dos anos 80, menu no topo e player flutuante.', icon: 'ph-sun-horizon', category: 'games', colors: ['#24163d', '#ff4fa8', '#3fe0e0'], tags: ['menu no topo', 'player flutuante', 'fila em grade'] },
+    { id: 'halflife', name: 'Half-Life / Instalacao de Pesquisa', desc: 'Laboratorio subterraneo: faixas de perigo, laranja de traje e player lateral.', icon: 'ph-flask', category: 'games', colors: ['#211e17', '#ff8a1f', '#7fc4ff'], tags: ['menu a esquerda', 'player lateral', 'fila em lista'] },
+    { id: 'lastofus', name: 'The Last of Us / Esporos', desc: 'Cidade tomada pelo musgo, menu a direita e fila em fichas de sobrevivencia.', icon: 'ph-leaf', category: 'games', colors: ['#1b211b', '#9ccc65', '#e0a35a'], tags: ['menu a direita', 'player embaixo', 'fila em ingressos'] },
+    { id: 'godofwar', name: 'God of War / Runas Nordicas', desc: 'Pedra fria e runas, dock no topo e player lateral esquerdo.', icon: 'ph-axe', category: 'games', colors: ['#1d252c', '#ff6a55', '#7fc6e8'], tags: ['dock de icones no topo', 'player lateral', 'fila deslocada'] },
+    { id: 'finalfantasy', name: 'Final Fantasy / Janela de Menu', desc: 'Janelas azuis classicas de RPG, trilho a direita e player no topo.', icon: 'ph-diamond', category: 'games', colors: ['#16206b', '#ffd84d', '#7fe3ff'], tags: ['menu de icones a direita', 'player no topo', 'fila listrada'] },
+    { id: 'tetris', name: 'Tetris / Linhas', desc: 'Pecas caindo: menu no rodape, player no topo e fila em mosaico de blocos.', icon: 'ph-squares-four', category: 'games', colors: ['#171724', '#33d1ff', '#ffd23f'], tags: ['menu no rodape', 'player no topo', 'fila em mosaico'] },
+    { id: 'pacman', name: 'Pac-Man / Labirinto', desc: 'Labirinto azul de fliperama, pastilhas no player e trilho de icones.', icon: 'ph-circle-half', category: 'games', colors: ['#07072a', '#ffe14d', '#ff6fb1'], tags: ['menu de icones', 'player embaixo', 'fila em lista'] },
+    { id: 'streetfighter', name: 'Street Fighter / Versus', desc: 'Tela de luta: linhas de velocidade, placar e player lateral.', icon: 'ph-hand-fist', category: 'games', colors: ['#26140f', '#ffb020', '#ff5a48'], tags: ['menu no topo', 'player lateral', 'fila em partitura'] },
+    { id: 'kirby', name: 'Kirby / Terra dos Sonhos', desc: 'Nuvens cor de rosa, cantos macios e player flutuante.', icon: 'ph-cloud', category: 'games', colors: ['#fff8fb', '#c42a6e', '#2d6fd1'], tags: ['menu a esquerda', 'player flutuante', 'fila em grade'] },
+    { id: 'genshin', name: 'Genshin / Continente', desc: 'Mapa de aventura com estrelas douradas, menu a direita e player no topo.', icon: 'ph-compass', category: 'games', colors: ['#1d2540', '#e7c77c', '#6fd3e6'], tags: ['menu a direita', 'player no topo', 'fila em grade'] },
+    { id: 'rezero', name: 'Re Zero / Ciclo de Retorno', desc: 'Relogio que volta: ponteiros, fila listrada e player lateral.', icon: 'ph-clock-counter-clockwise', category: 'anime', colors: ['#1c1727', '#8fb7ff', '#d27ae0'], tags: ['menu a esquerda', 'player lateral', 'fila listrada'] },
+    { id: 'konosuba', name: 'Konosuba / Guilda', desc: 'Quadro de missoes da guilda: fichas, estrelas e menu no topo.', icon: 'ph-scroll', category: 'anime', colors: ['#fbfdff', '#2f5fd0', '#c23a6b'], tags: ['menu no topo', 'player embaixo', 'fila em ingressos'] },
+    { id: 'drstone', name: 'Dr. Stone / Laboratorio de Pedra', desc: 'Ciencia do zero: pedra rachada, codigo verde e player lateral.', icon: 'ph-test-tube', category: 'anime', colors: ['#1e2420', '#7ee081', '#c9a4ff'], tags: ['menu no rodape', 'player lateral', 'fila em lista'] },
+    { id: 'blackclover', name: 'Black Clover / Grimorio', desc: 'Grimorio escuro de trevo, trilho a direita e player flutuante.', icon: 'ph-book-open', category: 'anime', colors: ['#181b19', '#5ed38a', '#e4c25b'], tags: ['menu de icones a direita', 'player flutuante', 'fila deslocada'] },
+    { id: 'fairytail', name: 'Fairy Tail / Guilda das Fadas', desc: 'Salao de guilda em chamas: brasas, menu a direita e fila em grade.', icon: 'ph-flame', category: 'anime', colors: ['#26171b', '#ff7a45', '#ffd166'], tags: ['menu a direita', 'player embaixo', 'fila em grade'] },
+    { id: 'sao', name: 'Sword Art Online / Interface', desc: 'Interface clara de realidade virtual: hexagonos, trilho e player no topo.', icon: 'ph-sword', category: 'anime', colors: ['#f8fafc', '#b85d00', '#2a6fd6'], tags: ['menu de icones', 'player no topo', 'fila listrada'] },
+    { id: 'kiminonawa', name: 'Your Name / Cometa', desc: 'Ceu de crepusculo com cometa, menu no topo e player flutuante.', icon: 'ph-shooting-star', category: 'anime', colors: ['#1b2550', '#ff9ec0', '#8fd6ff'], tags: ['menu no topo', 'player flutuante', 'fila em lista'] },
+    { id: 'gintama', name: 'Gintama / Faz-Tudo', desc: 'Escritorio de faz-tudo em Edo: tatame, carimbos e player no topo.', icon: 'ph-briefcase', category: 'anime', colors: ['#fdfcf9', '#1f6fb8', '#b0233b'], tags: ['menu a esquerda', 'player no topo', 'fila deslocada'] },
+    { id: 'inuyasha', name: 'Inuyasha / Era Feudal', desc: 'Japao feudal: colar de contas, menu a direita e fila em fichas.', icon: 'ph-torii-gate', category: 'anime', colors: ['#261616', '#e8504a', '#e9e2c9'], tags: ['menu a direita', 'player lateral', 'fila em ingressos'] },
+    { id: 'parasyte', name: 'Parasyte / Hospedeiro', desc: 'Celulas sob o microscopio, dock no rodape e player lateral.', icon: 'ph-dna', category: 'anime', colors: ['#181c1f', '#ff5c5c', '#9fe3ff'], tags: ['dock de icones no rodape', 'player lateral', 'fila em lista'] },
+    { id: 'neverland', name: 'The Promised Neverland / Orfanato', desc: 'Casa no campo cercada por muros, trilho de icones e placar numerado.', icon: 'ph-house-line', category: 'anime', colors: ['#fbfcf8', '#2c6b45', '#a8322a'], tags: ['menu de icones', 'player lateral', 'fila em partitura'] },
+    { id: 'kakegurui', name: 'Kakegurui / Mesa de Aposta', desc: 'Clube de apostas em vermelho e dourado, fichas e cartas em mosaico.', icon: 'ph-poker-chip', category: 'anime', colors: ['#260f16', '#ff3d5e', '#f5d76e'], tags: ['menu a esquerda', 'player embaixo', 'fila em mosaico'] },
+    { id: 'dungeonmeshi', name: 'Dungeon Meshi / Receitas', desc: 'Caderno de receitas do calabouco: papel pautado e player flutuante.', icon: 'ph-cooking-pot', category: 'anime', colors: ['#fbf5e8', '#a2431b', '#2f6c3a'], tags: ['menu a direita', 'player flutuante', 'fila listrada'] },
+    { id: 'cardcaptor', name: 'Cardcaptor Sakura / Cartas', desc: 'Cartas magicas e petalas, dock no topo e fila em mosaico.', icon: 'ph-cards', category: 'anime', colors: ['#fffafc', '#c2185b', '#6a3fb5'], tags: ['dock de icones no topo', 'player embaixo', 'fila em mosaico'] },
+    { id: 'yugioh', name: 'Yu-Gi-Oh / Duelo', desc: 'Campo de duelo: cartas em mosaico, menu no topo e player lateral.', icon: 'ph-pyramid', category: 'anime', colors: ['#201831', '#e8b84a', '#b06cff'], tags: ['menu no topo', 'player lateral', 'fila em mosaico'] }
+];
 const REWORKED_THEMES = [
     { id: 'minecraft', name: 'Minecraft / Mesa de Trabalho', desc: 'Inventario em blocos: hotbar no rodape, fila em slots e player no topo.', icon: 'ph-cube', category: 'games', colors: ['#332d26', '#7fd14f', '#f2c84b'], tags: ['menu no rodape', 'player no topo', 'fila em grade'] },
     { id: 'souleater', name: 'Soul Eater / Academia Gotica', desc: 'Manga gotico torto: lua amarela, cartas inclinadas e player lateral esquerdo.', icon: 'ph-moon-stars', category: 'anime', colors: ['#1f1822', '#ffd23f', '#ff5a5f'], tags: ['menu a direita', 'player lateral', 'fila deslocada'] },
@@ -94,8 +126,8 @@ const VOLUME_TWO_THEMES = [
     { id: 'interstellar', name: 'Interstellar / Endurance', desc: 'Registro de bordo. Frequencia da Endurance.', icon: 'ph-planet', category: 'cinema', colors: ['#15191b', '#e9edf0', '#d3b775'] },
     { id: 'cassette', name: 'Cassette Deck / Side A', desc: 'Lado A. Gravado para ouvir de novo.', icon: 'ph-cassette-tape', category: 'design', colors: ['#dedfd8', '#202a2b', '#9d4930'] }
 ];
-// 3.9.40 rebuilt five older themes instead of adding new ones.
-const FLUXO_NEW_THEMES = [...REWORKED_THEMES];
+// Themes listed under "Novos" in the picker.
+const FLUXO_NEW_THEMES = [...VOLUME_EIGHT_THEMES];
 const COLLECTION_THEMES = [
     { id: 'portal', name: 'Portal / Aperture', desc: 'Centro de enriquecimento. Camara de testes 07.', icon: 'ph-aperture' },
     { id: 'residentevil', name: 'Resident Evil / Save Room', desc: 'Raccoon City. Arquivo de sobrevivencia.', icon: 'ph-first-aid-kit' },
@@ -111,7 +143,8 @@ const COLLECTION_THEMES = [
     ...VOLUME_FIVE_THEMES,
     ...VOLUME_SIX_THEMES,
     ...VOLUME_SEVEN_THEMES,
-    ...REWORKED_THEMES
+    ...REWORKED_THEMES,
+    ...VOLUME_EIGHT_THEMES
 ];
 
 const LEGACY_THEMES = [

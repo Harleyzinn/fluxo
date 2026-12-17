@@ -7833,7 +7833,7 @@ body.theme-nightcity select { color: #0d0d0d !important; }
 body.theme-nightcity select option { color: #0d0d0d; background: #f3e600; }
 
 /* Theme switch: jump straight to the new layout instead of animating widths (3.9.37) */
-body.fx-theme-switching *, body.fx-theme-switching *::before, body.fx-theme-switching *::after { transition: none !important; }
+body.fx-theme-switching, body.fx-theme-switching *, body.fx-theme-switching *::before, body.fx-theme-switching *::after { transition: none !important; }
 
 /* Accessibility (3.9.38): visible keyboard focus in every theme */
 :where(button, a[href], select, summary, [tabindex]:not([tabindex="-1"]), input[type="range"], input[type="checkbox"], input[type="radio"], input[type="time"]):focus-visible {

@@ -2,9 +2,9 @@
 
 Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Android compartilham a identidade do projeto, com aplicativos independentes para cada plataforma.
 
-**Versao 3.9.40** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
+**Versao 3.9.41** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 3.9.40](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.40), com karaoke, biblioteca offline, editor de temas e controle pelo celular.
+Windows: [release 3.9.41](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.41), com 30 temas novos de jogos e animes, alem do karaoke, biblioteca offline, editor de temas e controle pelo celular da 3.9.40.
 
 ## Fluxo Mobile para Android
 
@@ -62,6 +62,13 @@ O aplicativo e destinado a **Windows 10/11 de 64 bits**. Se o Windows mostrar um
 O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiver pronta, o aplicativo avisa e reinicia para concluir a instalacao.
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
+
+## Novidades da 3.9.41
+
+- **30 temas novos**, cada um com layout proprio: 15 de jogos (Celeste, Stardew Valley, Cuphead, Outer Wilds, Balatro, Vice City, Half-Life, The Last of Us, God of War, Final Fantasy, Tetris, Pac-Man, Street Fighter, Kirby, Genshin) e 15 de animes (Re Zero, Konosuba, Dr. Stone, Black Clover, Fairy Tail, Sword Art Online, Your Name, Gintama, Inuyasha, Parasyte, The Promised Neverland, Kakegurui, Dungeon Meshi, Cardcaptor Sakura, Yu-Gi-Oh).
+- **Layouts novos:** dock so de icones no topo ou no rodape, fila em mosaico com a primeira musica em destaque e fila listrada.
+- **Tema surpresa ao abrir** (Central Fluxo > Preferencias).
+- Trocar de tema ficou instantaneo, sem a tela passar por um layout esticado no meio.
 
 ## Novidades da 3.9.40
 

@@ -157,6 +157,8 @@
         'Continuar com musicas parecidas': ['Continuar com músicas parecidas', 'Keep going with similar songs', 'Seguir con canciones parecidas'],
         'Duracao do crossfade': ['Duração do crossfade', 'Crossfade length', 'Duración del crossfade'],
         'Fechar para a bandeja': ['', 'Close to tray', 'Cerrar a la bandeja'],
+        'Tema surpresa ao abrir': ['', 'Surprise theme on start', 'Tema sorpresa al abrir'],
+        'Cada vez que o Fluxo abre, entra com um tema diferente. Com duas ou mais favoritas, sorteia so entre elas.': ['Cada vez que o Fluxo abre, entra com um tema diferente. Com duas ou mais favoritas, sorteia só entre elas.', 'Every time Fluxo opens it starts with a different theme. With two or more favorites it picks only among them.', 'Cada vez que Fluxo se abre, empieza con un tema distinto. Con dos o más favoritos, elige solo entre ellos.'],
         'Cores da capa no tema': ['', 'Cover colors in the theme', 'Colores de la portada en el tema'],
         'Relatorio de erros': ['Relatório de erros', 'Error report', 'Informe de errores'],
         'Copiar relatorio': ['Copiar relatório', 'Copy report', 'Copiar informe'],

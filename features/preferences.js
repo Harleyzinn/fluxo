@@ -52,6 +52,13 @@
     });
 
     addRow({
+        id: 'prefThemeSurprise',
+        title: 'Tema surpresa ao abrir',
+        hint: 'Cada vez que o Fluxo abre, entra com um tema diferente. Com duas ou mais favoritas, sorteia so entre elas.',
+        control: toggle('fluxo_theme_surprise', { defaultOn: false })
+    });
+
+    addRow({
         id: 'prefCloseToTray',
         title: 'Fechar para a bandeja',
         hint: 'O X esconde o Fluxo perto do relogio e a musica continua. Clique no icone para voltar; Sair fica no menu do icone.',

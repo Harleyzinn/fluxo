@@ -1121,9 +1121,24 @@ function applyThemeClass(rawThemeId) {
     document.body.classList.toggle('volume-six-theme', VOLUME_SIX_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('rework-theme', REWORKED_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-eight-theme', VOLUME_EIGHT_THEMES.some(theme => theme.id === layoutId));
     return themeId;
 }
 
+// "Tema surpresa": a different theme on every start, picked from the favorites when
+// there are at least two, otherwise from every built-in theme. Day/night wins when on.
+function pickSurpriseTheme() {
+    try {
+        if (localStorage.getItem('fluxo_theme_surprise') !== 'on') return;
+        if (JSON.parse(localStorage.getItem('fluxo_theme_auto') || '{}').enabled) return;
+        const known = new Set(ALL_THEMES.map(theme => theme.id));
+        const favorites = JSON.parse(localStorage.getItem('fluxo_theme_favorites') || '[]').filter(id => known.has(id));
+        const current = localStorage.getItem('fluxo_theme') || 'default';
+        const pool = (favorites.length >= 2 ? favorites : [...known]).filter(id => id !== current);
+        if (pool.length) localStorage.setItem('fluxo_theme', pool[Math.floor(Math.random() * pool.length)]);
+    } catch { /* keep the saved theme */ }
+}
+pickSurpriseTheme();
 const savedTheme = localStorage.getItem('fluxo_theme') || 'default';
 applyThemeClass(savedTheme);
 
@@ -1190,7 +1205,16 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.40', date: '17/12/2026', title: 'Karaoke, biblioteca offline, editor de temas, controle pelo celular e 5 temas refeitos', badge: 'Atual',
+        version: '3.9.41', date: '17/12/2026', title: '30 temas novos de jogos e animes', badge: 'Atual',
+        items: [
+            'Volume oito: 15 temas de jogos (Celeste, Stardew Valley, Cuphead, Outer Wilds, Balatro, Vice City, Half-Life, The Last of Us, God of War, Final Fantasy, Tetris, Pac-Man, Street Fighter, Kirby, Genshin) e 15 de animes (Re Zero, Konosuba, Dr. Stone, Black Clover, Fairy Tail, Sword Art Online, Your Name, Gintama, Inuyasha, Parasyte, The Promised Neverland, Kakegurui, Dungeon Meshi, Cardcaptor Sakura, Yu-Gi-Oh). Cada um tem um layout diferente.',
+            'Layouts novos: menu em dock so de icones (no topo ou no rodape), fila em mosaico com a primeira musica em destaque, fila listrada e tres cabecalhos novos (faixa, cantoneira e fita).',
+            'Tema surpresa ao abrir: o Fluxo entra com um tema diferente a cada vez, sorteado entre as favoritas quando houver duas ou mais (Central Fluxo > Preferencias).',
+            'No seletor de temas, o filtro Novos na 3.9.41 mostra so os temas novos.'
+        ]
+    },
+    {
+        version: '3.9.40', date: '17/12/2026', title: 'Karaoke, biblioteca offline, editor de temas, controle pelo celular e 5 temas refeitos', badge: 'Anterior',
         items: [
             'Letra sincronizada: quando existe letra com tempo, a linha cantada fica destacada e da para clicar numa linha para pular ate ela. O botao Karaoke abre a letra em tela cheia.',
             'Volume normalizado entre musicas, crossfade com duracao por playlist e fila que continua com musicas parecidas sem repetir o mesmo artista em seguida (Central Fluxo > Preferencias).',
@@ -1974,7 +1998,7 @@ function renderThemes() {
                 <option value="all">Todos os temas</option>
                 <option value="favorites">Favoritos</option>
                 <option value="custom">Meus temas</option>
-                <option value="new">Refeitos na ${FLUXO_THEMES_NEW_IN}</option>
+                <option value="new">Novos na ${FLUXO_THEMES_NEW_IN}</option>
                 <option value="games">Jogos</option>
                 <option value="anime">Animes e mangas</option>
                 <option value="cinema">Cinema</option>
@@ -7986,7 +8010,7 @@ const FLUXO_LIBRARY_BACKUP_KEYS = [
     'fluxo_compressor_threshold', 'fluxo_compressor_ratio', 'fluxo_compressor_attack',
     'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter', 'fluxo_theme_auto',
     'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant',
-    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
+    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_theme_surprise', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
 ];
 
 function getFluxoLibraryBackupSnapshot() {

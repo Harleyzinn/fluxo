@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates themes-volume-seven.css and the matching JS registry block.
+"""Generates the Volume Seven, Volume Eight and reworked theme stylesheets and their registry blocks.
 
 Each theme is a unique combination of composition modules (navigation, deck,
 queue, menu, header, cover, texture and party scene) plus its own palette.
@@ -8,7 +8,8 @@ new entries stay legible and genuinely different. Run:
 
     python3 tools/anime-themes.py
 
-It rewrites themes-volume-seven.css and the VOLUME_SEVEN_THEMES block in themes-registry.js.
+It rewrites themes-volume-seven.css, themes-rework.css and themes-volume-eight.css,
+plus the matching VOLUME_SEVEN_THEMES, REWORKED_THEMES and VOLUME_EIGHT_THEMES blocks in themes-registry.js.
 """
 import json
 import re
@@ -125,11 +126,13 @@ def contrast(a, b):
 
 # Plain-language layout tags shown in the theme picker and matched by its search.
 NAV_TAGS = {'left': 'menu a esquerda', 'right': 'menu a direita', 'top': 'menu no topo', 'bottom': 'menu no rodape',
-            'rail-left': 'menu de icones', 'rail-right': 'menu de icones a direita'}
+            'rail-left': 'menu de icones', 'rail-right': 'menu de icones a direita',
+            'dock-top': 'dock de icones no topo', 'dock-bottom': 'dock de icones no rodape'}
 DECK_TAGS = {'bottom': 'player embaixo', 'top': 'player no topo', 'side-right': 'player lateral',
              'side-left': 'player lateral', 'float': 'player flutuante'}
 QUEUE_TAGS = {'rows': 'fila em lista', 'grid': 'fila em grade', 'offset': 'fila deslocada',
-              'ticket': 'fila em ingressos', 'score': 'fila em partitura'}
+              'ticket': 'fila em ingressos', 'score': 'fila em partitura', 'striped': 'fila listrada',
+              'tiles3': 'fila em mosaico'}
 
 
 def layout_tags(t):
@@ -188,6 +191,34 @@ TEXTURES = {
     'aura': ('linear-gradient(90deg,{a},{c})', 'radial-gradient(ellipse at 0 100%,{a}1e,transparent 55%)'),
     'wires': ('repeating-linear-gradient(90deg,{muted} 0 1px,transparent 1px 9px)', 'linear-gradient(170deg,transparent 0 30%,{line} 30% calc(30% + 1px),transparent calc(30% + 1px) 60%,{line} 60% calc(60% + 1px),transparent calc(60% + 1px))'),
     'hearts': ('repeating-linear-gradient(90deg,{a} 0 10px,{b} 10px 20px)', 'radial-gradient({a}1a 3px,transparent 3.5px) 0 0/30px 30px'),
+    # Volume Eight.
+    'peaks': ('linear-gradient(90deg,{a},{b})', 'linear-gradient(160deg,transparent 0 70%,{a}12 70% 71%,transparent 71%),linear-gradient(20deg,transparent 0 76%,{b}10 76% 77%,transparent 77%),radial-gradient({text}40 1px,transparent 1.5px) 0 0/46px 46px'),
+    'plaid': ('repeating-linear-gradient(90deg,{a} 0 12px,{b} 12px 16px,{a} 16px 28px,{c} 28px 30px)', 'repeating-linear-gradient(0deg,{a}0d 0 10px,transparent 10px 40px),repeating-linear-gradient(90deg,{b}0b 0 10px,transparent 10px 40px)'),
+    'grain': ('linear-gradient(90deg,{a} 0 33%,{text} 33% 34%,{b} 34%)', 'radial-gradient(ellipse at 50% 50%,transparent 55%,{line}aa 100%),radial-gradient({text}12 .8px,transparent 1.2px) 0 0/5px 5px'),
+    'orbits': ('linear-gradient(90deg,{c},{a},{b})', 'radial-gradient(circle at 88% 14%,{a}33 0 18px,transparent 19px 70px,{line}90 70px 71px,transparent 72px 120px,{line}70 120px 121px,transparent 122px)'),
+    'felt': ('repeating-linear-gradient(90deg,{a} 0 14px,{b} 14px 28px)', 'radial-gradient(ellipse at 50% 40%,{a}0d,transparent 60%),radial-gradient({text}0a 1px,transparent 1.4px) 0 0/6px 6px'),
+    'sunset': ('linear-gradient(90deg,{c},{a},{b})', 'linear-gradient(180deg,transparent 0 58%,{a}10 58% 60%,transparent 60% 66%,{a}0c 66% 68%,transparent 68% 74%,{b}0c 74% 76%,transparent 76%)'),
+    'hazard': ('repeating-linear-gradient(-45deg,{a} 0 10px,{bg} 10px 20px)', 'linear-gradient({line}50 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,{line}50 1px,transparent 1px) 0 0/60px 60px'),
+    'moss': ('linear-gradient(90deg,{a},{c})', 'radial-gradient(circle at 8% 92%,{a}18 0 90px,transparent 91px),radial-gradient(circle at 18% 100%,{c}14 0 60px,transparent 61px),radial-gradient(circle at 96% 6%,{b}10 0 70px,transparent 71px)'),
+    'runes': ('repeating-linear-gradient(90deg,{a} 0 6px,transparent 6px 10px,{b} 10px 12px,transparent 12px 18px)', 'repeating-linear-gradient(60deg,{line}30 0 1px,transparent 1px 36px),repeating-linear-gradient(-60deg,{line}30 0 1px,transparent 1px 36px)'),
+    'crystal': ('linear-gradient(90deg,{a},{b},{c})', 'linear-gradient(180deg,{a}14,transparent 35%),repeating-linear-gradient(135deg,transparent 0 60px,{b}0c 60px 61px)'),
+    'blocks': ('linear-gradient(90deg,{a} 0 25%,{b} 25% 50%,{c} 50% 75%,{a} 75%)', 'linear-gradient({line}66 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,{line}66 1px,transparent 1px) 0 0/24px 24px'),
+    'pellets': ('radial-gradient(circle,{a} 0 3px,transparent 3.5px) 0 50%/16px 100% repeat-x,{panel}', 'radial-gradient({a}30 1.6px,transparent 2px) 0 0/28px 28px'),
+    'speed': ('linear-gradient(90deg,{b},{a})', 'repeating-linear-gradient(100deg,transparent 0 40px,{a}0a 40px 42px,transparent 42px 90px)'),
+    'clouds': ('linear-gradient(90deg,{a},{c},{b})', 'radial-gradient(ellipse 120px 50px at 12% 18%,#ffffffaa,transparent 70%),radial-gradient(ellipse 160px 60px at 82% 30%,#ffffff99,transparent 70%),radial-gradient({a}1c 2px,transparent 2.5px) 0 0/36px 36px'),
+    'clock': ('repeating-linear-gradient(90deg,{a} 0 2px,transparent 2px 8px)', 'repeating-conic-gradient(from 0deg at 92% 12%,{a}14 0 1deg,transparent 1deg 30deg)'),
+    'cracks': ('linear-gradient(90deg,{a},{c})', 'linear-gradient(115deg,transparent 0 40%,{line} 40% calc(40% + 1px),transparent calc(40% + 1px)),linear-gradient(65deg,transparent 0 72%,{line} 72% calc(72% + 1px),transparent calc(72% + 1px))'),
+    'clover': ('linear-gradient(90deg,{a},{b})', 'radial-gradient(circle at 30% 30%,{a}12 0 6px,transparent 7px) 0 0/40px 40px,radial-gradient(circle at 70% 70%,{a}12 0 6px,transparent 7px) 0 0/40px 40px'),
+    'embers': ('linear-gradient(90deg,{a},{b})', 'radial-gradient({a}55 1.5px,transparent 2px) 0 0/52px 52px,radial-gradient({b}40 1px,transparent 1.5px) 26px 13px/52px 52px,radial-gradient(ellipse at 50% 110%,{a}1c,transparent 55%)'),
+    'hexgrid': ('linear-gradient(90deg,{a},{b})', 'repeating-linear-gradient(60deg,{line}55 0 1px,transparent 1px 30px),repeating-linear-gradient(-60deg,{line}55 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,{line}55 0 1px,transparent 1px 26px)'),
+    'comet': ('linear-gradient(90deg,{b},{a})', 'linear-gradient(150deg,transparent 0 30%,{a}1e 30% 31%,transparent 31.5%),radial-gradient({text}55 1px,transparent 1.5px) 0 0/44px 44px'),
+    'tatami': ('repeating-linear-gradient(90deg,{a} 0 30px,{text} 30px 33px)', 'repeating-linear-gradient(0deg,{line}50 0 2px,transparent 2px 90px),repeating-linear-gradient(90deg,{line}50 0 2px,transparent 2px 180px)'),
+    'beads': ('radial-gradient(circle,{a} 0 4px,transparent 4.5px) 0 50%/14px 100% repeat-x,{panel}', 'radial-gradient(circle at 50% -20%,transparent 0 300px,{a}22 301px 305px,transparent 306px)'),
+    'cells': ('linear-gradient(90deg,{a},{b})', 'radial-gradient(circle,transparent 0 14px,{line}70 15px 16px,transparent 17px) 0 0/48px 48px,radial-gradient(circle,transparent 0 9px,{line}50 10px 11px,transparent 12px) 24px 24px/48px 48px'),
+    'fence': ('repeating-linear-gradient(90deg,{a} 0 3px,transparent 3px 14px)', 'repeating-linear-gradient(90deg,{line}80 0 2px,transparent 2px 70px),linear-gradient(0deg,transparent 0 92%,{line}80 92% 93%,transparent 93%)'),
+    'chips': ('repeating-linear-gradient(90deg,{a} 0 18px,{c} 18px 22px,{b} 22px 40px,{c} 40px 44px)', 'repeating-radial-gradient(circle at 92% 88%,{a}12 0 10px,transparent 10px 22px)'),
+    'petals': ('linear-gradient(90deg,{a},{b})', 'radial-gradient(ellipse 6px 10px at 50% 50%,{a}22 99%,transparent) 0 0/60px 60px,radial-gradient(ellipse 10px 6px at 50% 50%,{b}1a 99%,transparent) 30px 30px/60px 60px'),
+    'pyramid': ('linear-gradient(90deg,{a},{b})', 'linear-gradient(60deg,transparent 0 48%,{a}10 48% 49%,transparent 49%),linear-gradient(-60deg,transparent 0 48%,{a}10 48% 49%,transparent 49%)'),
 }
 
 COVERS = {
@@ -205,6 +236,9 @@ COVERS = {
     'envelope': 'border-radius:2px; clip-path:polygon(0 0,50% 14%,100% 0,100% 100%,0 100%);',
     'pick': 'border-radius:50% 50% 50% 50% / 38% 38% 62% 62%;',
     'heart': 'border-radius:0; clip-path:polygon(50% 18%,62% 5%,80% 2%,96% 14%,100% 34%,92% 56%,50% 98%,8% 56%,0 34%,4% 14%,20% 2%,38% 5%);',
+    'octagon': 'border-radius:0; clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);',
+    'tilt': 'border-radius:6px; transform:rotate(-4deg);',
+    'squircle': 'border-radius:32%;',
 }
 
 
@@ -237,6 +271,23 @@ def css_for(t):
                 f"{T} .sidebar-bottom {{ width:136px; flex-shrink:0; padding:10px; border:0; align-self:center; }}",
                 f"{T} .sidebar-bottom button {{ font-size:.62rem; }}",
                 f"@media (max-width:1100px) {{ {T} .brand {{ width:120px; font-size:1rem; }} {T} .sidebar-menu {{ grid-template-columns:repeat(4,minmax(0,1fr)); }} {T} .sidebar-btn {{ min-height:30px; font-size:.58rem; }} {T} .sidebar-bottom {{ width:118px; padding:8px; }} }}"]
+    elif nav.startswith('dock'):
+        top = nav == 'dock-top'
+        edge = 'bottom' if top else 'top'
+        out += [f"{T}:not(.party-mode):not(.mini-mode) .app-layout {{ flex-direction:{'column' if top else 'column-reverse'}; }}",
+                f"{T} .sidebar {{ width:100%; height:66px; flex-direction:row; align-items:center; border-right:0; border-{edge}:3px solid {line}; }}",
+                f"{T} .brand {{ width:auto; flex-shrink:0; padding:0 18px; font-size:0; border:0; }}",
+                f"{T} .brand span {{ font-size:1.35rem; }}",
+                f"{T} .brand::after {{ display:none !important; }}",
+                f"{T} .sidebar-menu {{ display:flex; flex-direction:row; flex:1; min-width:0; justify-content:safe center; align-items:center; gap:5px; padding:6px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }}",
+                f"{T} .sidebar-menu .sidebar-btn {{ flex:0 0 46px; width:46px; min-height:46px; margin:0; padding:0; font-size:0; gap:0; justify-content:center; border-radius:{max(r, 8)}px; }}",
+                f"{T} .sidebar-menu .sidebar-btn i {{ font-size:1.3rem; margin:0; }}",
+                f"{T} .sidebar-btn:hover {{ transform:translateY({'2px' if top else '-3px'}); }}",
+                f"{T} .sidebar-donate {{ margin:0; }}",
+                f"{T} .sidebar-bottom {{ flex-direction:row !important; width:auto; flex-shrink:0; padding:8px 14px; border:0; }}",
+                f"{T} .sidebar-bottom button {{ width:auto !important; font-size:0 !important; padding:11px !important; }}",
+                f"{T} .sidebar-bottom button i {{ font-size:1.2rem; }}",
+                f"@media (max-width:1100px) {{ {T} .sidebar-menu {{ gap:2px; padding:4px; }} {T} .sidebar-menu .sidebar-btn {{ flex-basis:34px; width:34px; min-height:38px; }} {T} .sidebar-menu .sidebar-btn i {{ font-size:1.05rem; }} {T} .brand {{ padding:0 8px; }} {T} .sidebar-bottom {{ gap:4px !important; padding:6px; }} {T} .sidebar-bottom button {{ padding:9px !important; }} }}"]
     elif nav.startswith('rail'):
         side = 'left' if nav == 'rail-left' else 'right'
         out += [f"{T} .sidebar {{ width:76px; {'order:2; border-left' if side == 'right' else 'border-right'}:3px solid {line}; {'border-right:0;' if side == 'right' else ''} }}",
@@ -323,6 +374,9 @@ def css_for(t):
         'rivet': f"{T} .panel-header {{ border-block:4px double {line}; }} {T} #panelTitle {{ color:{a}; }}",
         'system': f"{T} .panel-header {{ border:1px solid {a}; box-shadow:0 0 14px {a}44, inset 0 0 14px {a}22; margin:8px; border-radius:{r}px; }} {T} #panelTitle::before {{ content:'[ '; }} {T} #panelTitle::after {{ content:' ]'; }}",
         'glow': f"{T} #panelTitle {{ color:{a}; text-shadow:0 0 10px {a}88; }} {T} .panel-header {{ border-bottom:2px solid {a}; }}",
+        'banner': f"{T} .panel-header {{ background:linear-gradient(90deg,{a},{a} 55%,{b}); color:{on(a)}; }} {T} .panel-header .btn, {T} .panel-header i {{ color:{on(a)}; }}",
+        'bracket': f"{T} .panel-header {{ margin:8px; border:0; background:linear-gradient({a},{a}) 0 0/18px 2px,linear-gradient({a},{a}) 0 0/2px 18px,linear-gradient({a},{a}) 100% 100%/18px 2px,linear-gradient({a},{a}) 100% 100%/2px 18px,{panel}; background-repeat:no-repeat; }} {T} #panelTitle {{ color:{a}; letter-spacing:.06em; }}",
+        'ribbon': f"{T} .panel-header {{ border-bottom:2px solid {line}; }} {T} #panelTitle {{ {fill(a)} display:inline-block; padding:4px 22px 4px 12px; clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%); }}",
     }[h]
     out.append(hdr)
     # Queue arrangement (only the queue and lists, never the theme picker).
@@ -343,6 +397,20 @@ def css_for(t):
     elif q == 'ticket':
         out.append(f"{item} {{ margin:6px 10px; border:1px dashed {line}; border-left:6px solid {a}; border-radius:{r}px; "
                    f"background:radial-gradient(circle at 0 50%,{panel} 0 7px,transparent 8px),radial-gradient(circle at 100% 50%,{panel} 0 7px,transparent 8px),{bg}; }}")
+    elif q == 'striped':
+        out += [f"{item} {{ border:0; border-left:4px solid transparent; }}",
+                f"{item}:nth-child(odd) {{ background:{bg}; }}",
+                f"{item}:hover {{ border-left-color:{a}; }}"]
+    elif q == 'tiles3':
+        first = f"{T} .result-item:nth-child(1 of .result-item:not(.theme-result-item))"
+        out += [f"{rows} {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px; align-content:start; }}",
+                f"{T} .results-list > :not(.result-item) {{ grid-column:1/-1; }}",
+                f"{item} {{ flex-wrap:wrap; gap:8px; padding:10px; border:2px solid {line}; border-radius:{r}px; background:{panel}; }}",
+                f"{item}:nth-child(4n+1), {item}:nth-child(4n+4) {{ background:{bg}; }}",
+                f"{item}:hover {{ border-color:{a}; }}",
+                f"{first} {{ grid-column:1/-1; padding:16px 14px; border-color:{a}; border-width:2px 2px 2px 8px; background:{bg}; }}",
+                f"@media (min-width:1500px) {{ {rows} {{ grid-template-columns:repeat(3,minmax(0,1fr)); }} }}",
+                f"@media (max-width:950px) {{ {rows} {{ grid-template-columns:minmax(0,1fr); }} }}"]
     elif q == 'score':
         out += [f"{item} {{ border-bottom:2px solid {line}; }}",
                 f"{item} > div:nth-child(2) {{ font-size:1.35rem; font-weight:900; color:{a}; width:44px !important; font-variant-numeric:tabular-nums; }}"]
@@ -464,6 +532,146 @@ def main_rework():
     print(f'{len(REWORKED)} reworked themes written')
 
 
+# Volume Eight (3.9.41): fifteen games and fifteen anime. Same rules as Volume Seven:
+# palettes, shapes and composition only, never logos, characters or artwork.
+G, A = 'games', 'anime'
+SANS, MONO, SERIF, TECH = "'Outfit',Arial,sans-serif", "'Space Mono',monospace", "Georgia,'Times New Roman',serif", "'Chakra Petch',Arial,sans-serif"
+VOLUME_EIGHT = [
+    dict(id='celeste', category=G, name='Celeste / Montanha', desc='Escalada noturna: neve rosada, morango e player flutuante.', icon='ph-mountains',
+         pal=('#1b1530', '#262046', '#f7f1ff', '#bdb2dc', '#ff6fa5', '#5fd3ff', '#ffd166', '#463d73'), font=MONO,
+         label='CUME / CAPITULO 7', radius=6, nav='right', deck='float', queue='striped', menu='pills', header='bracket', cover='octagon', texture='peaks', party='column'),
+    dict(id='stardew', category=G, name='Stardew Valley / Fazenda', desc='Dia de colheita: dock de ferramentas, player no topo e fila em canteiros.', icon='ph-plant',
+         pal=('#f4e7c5', '#fff6de', '#3b2a14', '#6e5636', '#3f7f2a', '#b4471f', '#2e6fa8', '#d9c28d'), font=MONO,
+         label='FAZENDA / PRIMAVERA DIA 1', radius=6, nav='dock-bottom', deck='top', queue='tiles3', menu='tiles', header='ribbon', cover='card', texture='plaid', party='row'),
+    dict(id='cuphead', category=G, name='Cuphead / Desenho de 1930', desc='Animacao em sepia com granulado de filme, menu no topo e cabecalho de cartaz.', icon='ph-film-reel',
+         pal=('#efe3c4', '#f8eed4', '#22170c', '#5a4a33', '#b8201a', '#1f4e8c', '#7a5a12', '#c9b48a'), font=SERIF,
+         label='PROGRAMA DUPLO / 1930', radius=10, nav='top', deck='bottom', queue='offset', menu='boxed', header='banner', cover='circle', texture='grain', party='column',
+         extra="""{T} .results-area, {T} .player-deck {{ box-shadow:inset 0 0 60px #5a4a3340; }}
+{T} .np-title, {T} #panelTitle {{ font-weight:900; letter-spacing:.03em; }}"""),
+    dict(id='outerwilds', category=G, name='Outer Wilds / Observatorio', desc='Sistema solar em miniatura: orbitas, trilho de icones e player lateral.', icon='ph-planet',
+         pal=('#0e1220', '#171d33', '#f2efe6', '#a9adc4', '#f29b38', '#6ad0c4', '#b28df0', '#2f3858'), font=SANS,
+         label='OBSERVATORIO / LOOP DE 22 MIN', radius=10, nav='rail-left', deck='side-right', queue='score', menu='rail', header='nixie', cover='circle', texture='orbits', party='row'),
+    dict(id='balatro', category=G, name='Balatro / Mesa de Cartas', desc='Feltro verde de cassino, fichas e cartas inclinadas em mosaico.', icon='ph-club',
+         pal=('#12382d', '#1a4a3c', '#fbf6ea', '#b9d3c6', '#ff6b6b', '#6fb6ff', '#ffc94d', '#2f6b58'), font=MONO,
+         label='MESA / APOSTA ALTA', radius=8, nav='left', deck='bottom', queue='tiles3', menu='numbered', header='chamfer', cover='tilt', texture='felt', party='row-reverse',
+         extra="""{T} .result-item:not(.theme-result-item):nth-child(3n+1) {{ transform:rotate(-.7deg); }}
+{T} .result-item:not(.theme-result-item):nth-child(3n) {{ transform:rotate(.6deg); }}"""),
+    dict(id='vicecity', category=G, name='Vice City / Praia 86', desc='Por do sol neon dos anos 80, menu no topo e player flutuante.', icon='ph-sun-horizon',
+         pal=('#1a0f2e', '#24163d', '#fff2fb', '#d0b5d8', '#ff4fa8', '#3fe0e0', '#ffb347', '#4a2f6b'), font=SANS,
+         label='RADIO DA ORLA / 1986', radius=14, nav='top', deck='float', queue='grid', menu='underline', header='banner', cover='squircle', texture='sunset', party='column'),
+    dict(id='halflife', category=G, name='Half-Life / Instalacao de Pesquisa', desc='Laboratorio subterraneo: faixas de perigo, laranja de traje e player lateral.', icon='ph-flask',
+         pal=('#16140f', '#211e17', '#f4efe2', '#b6ab93', '#ff8a1f', '#7fc4ff', '#d8c06a', '#3c362a'), font=TECH,
+         label='SETOR C / ANOMALIA', radius=2, nav='left', deck='side-left', queue='rows', menu='list', header='rivet', cover='octagon', texture='hazard', party='row'),
+    dict(id='lastofus', category=G, name='The Last of Us / Esporos', desc='Cidade tomada pelo musgo, menu a direita e fila em fichas de sobrevivencia.', icon='ph-leaf',
+         pal=('#121612', '#1b211b', '#eef1e6', '#a8b3a0', '#9ccc65', '#e0a35a', '#7fb3a8', '#323d31'), font=SANS,
+         label='ZONA DE QUARENTENA / 20 ANOS DEPOIS', radius=4, nav='right', deck='bottom', queue='ticket', menu='list', header='line', cover='blob', texture='moss', party='row-reverse'),
+    dict(id='godofwar', display="'Cinzel',Georgia,serif", category=G, name='God of War / Runas Nordicas', desc='Pedra fria e runas, dock no topo e player lateral esquerdo.', icon='ph-axe',
+         pal=('#141a1f', '#1d252c', '#f1f4f6', '#a9b6c0', '#ff6a55', '#7fc6e8', '#d9b46a', '#34424d'), font=SERIF,
+         label='NOVE REINOS / MIDGARD', radius=4, nav='dock-top', deck='side-left', queue='offset', menu='boxed', header='giant', cover='shield', texture='runes', party='row'),
+    dict(id='finalfantasy', category=G, name='Final Fantasy / Janela de Menu', desc='Janelas azuis classicas de RPG, trilho a direita e player no topo.', icon='ph-diamond',
+         pal=('#0a0f3c', '#16206b', '#ffffff', '#c3cbf5', '#ffd84d', '#7fe3ff', '#ff9bd2', '#8e9ad8'), font=TECH,
+         label='MENU / CRISTAL', radius=8, nav='rail-right', deck='top', queue='striped', menu='rail', header='outline', cover='card', texture='crystal', party='column',
+         extra="""{T} .results-area, {T} .player-deck, {T} .sidebar {{ background:linear-gradient(180deg,#2a3aa8,#16206b 60%,#0e1650); }}
+{T} .results-area {{ border:2px solid #e8ecff; border-radius:8px; box-shadow:0 0 0 2px #0a0f3c, inset 0 0 0 1px #8e9ad8; }}
+{T} .result-item:not(.theme-result-item):hover::before {{ content:'\\25B6'; color:#ffd84d; margin-right:6px; }}"""),
+    dict(id='tetris', category=G, name='Tetris / Linhas', desc='Pecas caindo: menu no rodape, player no topo e fila em mosaico de blocos.', icon='ph-squares-four',
+         pal=('#0d0d14', '#171724', '#f5f5ff', '#adadc8', '#33d1ff', '#ffd23f', '#c46bff', '#33334d'), font="'Press Start 2P','Space Mono',monospace",
+         label='NIVEL 9 / LINHAS 120', radius=0, nav='bottom', deck='top', queue='tiles3', menu='tiles', header='solid', cover='card', texture='blocks', party='column',
+         extra="""{T} {{ font-size:12px; }}
+@media (min-width:1100px) {{ {T}:not(.party-mode):not(.mini-mode) .now-playing {{ width:280px; }} }}
+{T} .result-item:not(.theme-result-item) {{ box-shadow:inset 3px 3px 0 #ffffff1c, inset -3px -3px 0 #00000066; }}"""),
+    dict(id='pacman', category=G, name='Pac-Man / Labirinto', desc='Labirinto azul de fliperama, pastilhas no player e trilho de icones.', icon='ph-circle-half',
+         pal=('#000010', '#07072a', '#ffffff', '#b8b8e6', '#ffe14d', '#ff6fb1', '#3db7ff', '#2a2aa8'), font="'Press Start 2P','Space Mono',monospace",
+         label='1UP / HIGH SCORE', radius=8, nav='rail-left', deck='bottom', queue='rows', menu='rail', header='glow', cover='circle', texture='pellets', party='column',
+         extra="""{T} {{ font-size:12px; }}
+{T} .results-area {{ border:3px double #3d4bff; border-radius:12px; }}
+{T} .sidebar {{ border-right:3px double #3d4bff !important; }}"""),
+    dict(id='streetfighter', category=G, name='Street Fighter / Versus', desc='Tela de luta: linhas de velocidade, placar e player lateral.', icon='ph-hand-fist',
+         pal=('#1a0d0a', '#26140f', '#fff4e8', '#d4b9a5', '#ffb020', '#ff5a48', '#4fa8ff', '#4a2a20'), font=TECH,
+         label='ROUND 1 / LUTE', radius=2, nav='top', deck='side-right', queue='score', menu='pills', header='chamfer', cover='slash', texture='speed', party='row',
+         extra="""{T} .np-title, {T} #panelTitle {{ font-style:italic; font-weight:900; text-transform:uppercase; }}"""),
+    dict(id='kirby', category=G, name='Kirby / Terra dos Sonhos', desc='Nuvens cor de rosa, cantos macios e player flutuante.', icon='ph-cloud',
+         pal=('#ffeef5', '#fff8fb', '#3a1630', '#6e4a63', '#c42a6e', '#2d6fd1', '#8a5a00', '#f4c6dc'), font=SANS,
+         label='TERRA DOS SONHOS / ESTRELA', radius=18, nav='left', deck='float', queue='grid', menu='pills', header='banner', cover='blob', texture='clouds', party='column'),
+    dict(id='genshin', display="'Cinzel',Georgia,serif", category=G, name='Genshin / Continente', desc='Mapa de aventura com estrelas douradas, menu a direita e player no topo.', icon='ph-compass',
+         pal=('#141a2c', '#1d2540', '#f6f1e3', '#b6b7c9', '#e7c77c', '#6fd3e6', '#c99cff', '#3a4466'), font=SERIF,
+         label='DIARIO DO VIAJANTE / ESTATUA', radius=6, nav='right', deck='top', queue='grid', menu='underline', header='bracket', cover='diamond', texture='stars', party='row'),
+    dict(id='rezero', category=A, name='Re Zero / Ciclo de Retorno', desc='Relogio que volta: ponteiros, fila listrada e player lateral.', icon='ph-clock-counter-clockwise',
+         pal=('#120f1a', '#1c1727', '#f4f0fb', '#b3a9c6', '#8fb7ff', '#d27ae0', '#ff6b8b', '#352d48'), font=SERIF,
+         label='PONTO DE RETORNO / DE NOVO', radius=8, nav='left', deck='side-right', queue='striped', menu='numbered', header='line', cover='arch', texture='clock', party='row-reverse'),
+    dict(id='konosuba', category=A, name='Konosuba / Guilda', desc='Quadro de missoes da guilda: fichas, estrelas e menu no topo.', icon='ph-scroll',
+         pal=('#eef4ff', '#fbfdff', '#1b2340', '#4c5678', '#2f5fd0', '#c23a6b', '#9a5400', '#cdd8f0'), font=SANS,
+         label='QUADRO DE MISSOES / RANK D', radius=10, nav='top', deck='bottom', queue='ticket', menu='pills', header='ribbon', cover='star', texture='sparkle', party='column'),
+    dict(id='drstone', category=A, name='Dr. Stone / Laboratorio de Pedra', desc='Ciencia do zero: pedra rachada, codigo verde e player lateral.', icon='ph-test-tube',
+         pal=('#141815', '#1e2420', '#eef3ec', '#a8b4a9', '#7ee081', '#c9a4ff', '#e6c35a', '#38433a'), font="'Fira Code','Space Mono',monospace",
+         label='REINO DA CIENCIA / ANO 5738', radius=4, nav='bottom', deck='side-left', queue='rows', menu='list', header='system', cover='hex', texture='cracks', party='row'),
+    dict(id='blackclover', display="'Cinzel',Georgia,serif", category=A, name='Black Clover / Grimorio', desc='Grimorio escuro de trevo, trilho a direita e player flutuante.', icon='ph-book-open',
+         pal=('#0f1110', '#181b19', '#f1f3ef', '#a7aea7', '#5ed38a', '#e4c25b', '#ff6464', '#2f3631'), font=SERIF,
+         label='GRIMORIO / ESQUADRAO', radius=4, nav='rail-right', deck='float', queue='offset', menu='rail', header='stamp', cover='shield', texture='clover', party='column'),
+    dict(id='fairytail', category=A, name='Fairy Tail / Guilda das Fadas', desc='Salao de guilda em chamas: brasas, menu a direita e fila em grade.', icon='ph-flame',
+         pal=('#1a0f12', '#26171b', '#fff1ee', '#d2b0aa', '#ff7a45', '#ffd166', '#7fb6ff', '#4a2a30'), font=SANS,
+         label='SALAO DA GUILDA / MAGNOLIA', radius=8, nav='right', deck='bottom', queue='grid', menu='boxed', header='banner', cover='circle', texture='embers', party='row'),
+    dict(id='sao', category=A, name='Sword Art Online / Interface', desc='Interface clara de realidade virtual: hexagonos, trilho e player no topo.', icon='ph-sword',
+         pal=('#e9edf2', '#f8fafc', '#1a2230', '#4d5869', '#b85d00', '#2a6fd6', '#7a4fd0', '#c9d2de'), font=SANS,
+         label='LINK START / ANDAR 1', radius=10, nav='rail-left', deck='top', queue='striped', menu='rail', header='outline', cover='circle', texture='hexgrid', party='column'),
+    dict(id='kiminonawa', category=A, name='Your Name / Cometa', desc='Ceu de crepusculo com cometa, menu no topo e player flutuante.', icon='ph-shooting-star',
+         pal=('#121a3a', '#1b2550', '#f6f2ff', '#b9bfe0', '#ff9ec0', '#8fd6ff', '#ffd27a', '#38457a'), font=SERIF,
+         label='CREPUSCULO / KATAWAREDOKI', radius=12, nav='top', deck='float', queue='rows', menu='underline', header='glow', cover='circle', texture='comet', party='column'),
+    dict(id='gintama', category=A, name='Gintama / Faz-Tudo', desc='Escritorio de faz-tudo em Edo: tatame, carimbos e player no topo.', icon='ph-briefcase',
+         pal=('#f3f1ec', '#fdfcf9', '#1e1f24', '#55565e', '#1f6fb8', '#b0233b', '#7a5a12', '#d9d4c8'), font=SANS,
+         label='FAZ-TUDO / KABUKICHO', radius=4, nav='left', deck='top', queue='offset', menu='list', header='stamp', cover='card', texture='tatami', party='row'),
+    dict(id='inuyasha', display="'Cinzel',Georgia,serif", category=A, name='Inuyasha / Era Feudal', desc='Japao feudal: colar de contas, menu a direita e fila em fichas.', icon='ph-torii-gate',
+         pal=('#1a0f0f', '#261616', '#fbefe6', '#d0b1a4', '#e8504a', '#e9e2c9', '#9ac0e6', '#4a2a26'), font=SERIF,
+         label='ERA FEUDAL / POCO ANTIGO', radius=6, nav='right', deck='side-left', queue='ticket', menu='numbered', header='ribbon', cover='arch', texture='beads', party='row'),
+    dict(id='parasyte', category=A, name='Parasyte / Hospedeiro', desc='Celulas sob o microscopio, dock no rodape e player lateral.', icon='ph-dna',
+         pal=('#0f1214', '#181c1f', '#eef2f4', '#a6b0b6', '#ff5c5c', '#9fe3ff', '#d0d6da', '#2f363b'), font=SANS,
+         label='AMOSTRA / HOSPEDEIRO', radius=12, nav='dock-bottom', deck='side-right', queue='rows', menu='rail', header='line', cover='blob', texture='cells', party='row-reverse'),
+    dict(id='neverland', category=A, name='The Promised Neverland / Orfanato', desc='Casa no campo cercada por muros, trilho de icones e placar numerado.', icon='ph-house-line',
+         pal=('#eef1ea', '#fbfcf8', '#1e2a22', '#4f5e54', '#2c6b45', '#a8322a', '#5a4fa0', '#cdd6c9'), font=SERIF,
+         label='CASA / TESTE DIARIO', radius=6, nav='rail-left', deck='side-right', queue='score', menu='rail', header='line', cover='arch', texture='fence', party='row'),
+    dict(id='kakegurui', category=A, name='Kakegurui / Mesa de Aposta', desc='Clube de apostas em vermelho e dourado, fichas e cartas em mosaico.', icon='ph-poker-chip',
+         pal=('#1a0b0f', '#260f16', '#fff0f2', '#d6aab3', '#ff3d5e', '#f5d76e', '#e5e5e5', '#4a1c27'), font=SERIF,
+         label='CONSELHO / APOSTA', radius=6, nav='left', deck='bottom', queue='tiles3', menu='boxed', header='outline', cover='diamond', texture='chips', party='column'),
+    dict(id='dungeonmeshi', category=A, name='Dungeon Meshi / Receitas', desc='Caderno de receitas do calabouco: papel pautado e player flutuante.', icon='ph-cooking-pot',
+         pal=('#f2e8d5', '#fbf5e8', '#2b2014', '#61523e', '#a2431b', '#2f6c3a', '#3b5ea8', '#dccbaa'), font=SERIF,
+         label='RECEITAS / ANDAR 5', radius=8, nav='right', deck='float', queue='striped', menu='tiles', header='ribbon', cover='circle', texture='ruled', party='row'),
+    dict(id='cardcaptor', category=A, name='Cardcaptor Sakura / Cartas', desc='Cartas magicas e petalas, dock no topo e fila em mosaico.', icon='ph-cards',
+         pal=('#fff0f6', '#fffafc', '#3a1530', '#6f4864', '#c2185b', '#6a3fb5', '#8a6212', '#f2c7dc'), font=SANS,
+         label='CARTAS / SELO', radius=14, nav='dock-top', deck='bottom', queue='tiles3', menu='pills', header='banner', cover='star', texture='petals', party='column'),
+    dict(id='yugioh', display="'Cinzel',Georgia,serif", category=A, name='Yu-Gi-Oh / Duelo', desc='Campo de duelo: cartas em mosaico, menu no topo e player lateral.', icon='ph-pyramid',
+         pal=('#151020', '#201831', '#f8f2e4', '#bcb0c9', '#e8b84a', '#b06cff', '#5ec0ff', '#3e3058'), font=SERIF,
+         label='CAMPO DE DUELO / 4000 LP', radius=4, nav='top', deck='side-left', queue='tiles3', menu='tiles', header='chamfer', cover='card', texture='pyramid', party='row'),
+]
+
+
+def main_eight():
+    check(THEMES + REWORKED + VOLUME_EIGHT)
+    blocks = []
+    for t in VOLUME_EIGHT:
+        T = f"body.theme-{t['id']}"
+        css = css_for(t)
+        if t.get('display'):
+            css += f"\n{T} .brand, {T} #panelTitle, {T} .np-title, {T} .modal-title {{ font-family:{t['display']}; letter-spacing:.04em; }}"
+        blocks.append(css + ('\n' + t['extra'].format(T=T) if t.get('extra') else ''))
+    header = HEADER.split('*/', 1)[1].replace('body.volume-seven-theme', 'body.volume-eight-theme')
+    css = ('/* Volume Eight (3.9.41): fifteen game and fifteen anime layouts, generated by tools/anime-themes.py\n'
+           '   from the VOLUME_EIGHT table. Only palettes, shapes and composition. */' + header + '\n' + '\n\n'.join(blocks) + '\n')
+    (ROOT / 'themes-volume-eight.css').write_text(css, encoding='utf-8')
+    entries = ',\n'.join(
+        f"    {{ id: '{t['id']}', name: '{t['name']}', desc: '{t['desc']}', icon: '{t['icon']}', category: '{t['category']}', colors: ['{t['pal'][1]}', '{t['pal'][4]}', '{t['pal'][5]}'], tags: [{', '.join(repr(tag) for tag in layout_tags(t))}] }}"
+        for t in VOLUME_EIGHT)
+    block = f"const VOLUME_EIGHT_THEMES = [\n{entries}\n];\n"
+    script = (ROOT / 'themes-registry.js').read_text(encoding='utf-8')
+    pattern = re.compile(r"const VOLUME_EIGHT_THEMES = \[\n.*?\n\];\n", re.S)
+    if pattern.search(script):
+        script = pattern.sub(lambda _: block, script)
+    else:
+        script = script.replace('const REWORKED_THEMES = [', block + 'const REWORKED_THEMES = [', 1)
+    (ROOT / 'themes-registry.js').write_text(script, encoding='utf-8')
+    print(f'{len(VOLUME_EIGHT)} volume eight themes written')
+
+
 if __name__ == '__main__':
     main()
     main_rework()
+    main_eight()
