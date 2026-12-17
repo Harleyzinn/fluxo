@@ -60,6 +60,7 @@ public class PlaybackService extends MediaSessionService {
     private final AudioMeter meter = new AudioMeter();
     private AudioFocusController audioFocus;
     private boolean ticking;
+    private boolean pausedByFocus;
     private final PlaybackWatchdog watchdog = new PlaybackWatchdog();
     private float userVolume = 1;
     private boolean ducking;
@@ -68,10 +69,18 @@ public class PlaybackService extends MediaSessionService {
         super.onCreate();
         AudioDiagnostics.init(this); AudioDiagnostics.record("service", "created");
         audioFocus = new AudioFocusController(this, handler, () -> {
-            playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; bufferingSince = 0;
+            pausedByFocus = false; playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; bufferingSince = 0;
             player.pause(); player.stop(); error = "Audio pausado pelo sistema. Toque para continuar.";
             handler.removeCallbacks(tick); ticking = false; persist(); publish();
-        }, active -> { ducking = active; if (player != null) player.setVolume(userVolume * (active ? .2f : 1)); });
+        }, active -> { ducking = active; if (player != null) player.setVolume(userVolume * (active ? .2f : 1)); },
+        () -> player != null && player.getPlayWhenReady(),
+        () -> { pausedByFocus = true; player.pause(); persist(); publish(); },
+        () -> {
+            if (!pausedByFocus) return;
+            pausedByFocus = false;
+            if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { sleepAt = 0; audioFocus.release("timer_expired"); persist(); publish(); return; }
+            watchdog.resetStall(); player.play();
+        });
         var http = new DefaultHttpDataSource.Factory().setUserAgent(StreamResolver.AGENT)
             .setConnectTimeoutMs(10000).setReadTimeoutMs(15000).setAllowCrossProtocolRedirects(false);
         var source = new ResolvingDataSource.Factory(new DefaultDataSource.Factory(this, http), spec -> {
@@ -129,7 +138,8 @@ public class PlaybackService extends MediaSessionService {
         player.addListener(new Player.Listener() {
             @Override public void onPlayWhenReadyChanged(boolean play, int reason) {
                 AudioDiagnostics.record("player", "play_intent", "playWhenReady", play, "reason", reason);
-                if (!play) { watchdog.resetStall(); audioFocus.release("player_paused"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; handler.removeCallbacks(tick); ticking = false; persist(); }
+                if (!play && pausedByFocus) { watchdog.resetStall(); handler.removeCallbacks(tick); ticking = false; persist(); }
+                else if (!play) { watchdog.resetStall(); audioFocus.release("player_paused"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; handler.removeCallbacks(tick); ticking = false; persist(); }
                 else if (!ticking) { ticking = true; handler.post(tick); }
                 if (!play && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
                     sleepEnd = false; player.setPauseAtEndOfMediaItems(false); publish();
@@ -214,7 +224,7 @@ public class PlaybackService extends MediaSessionService {
             handler.postDelayed(this, FluxoAudioPlugin.visible ? 750 : 4000);
         }
     };
-    private final Runnable sleepTask = () -> { if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { sleepAt = 0; AudioDiagnostics.record("timer", "expired"); player.pause(); persist(); publish(); } };
+    private final Runnable sleepTask = () -> { if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { cancelHold(); sleepAt = 0; AudioDiagnostics.record("timer", "expired"); player.pause(); persist(); publish(); } };
 
     private void recoverPlayback() {
         MediaItem item = player.getCurrentMediaItem();
@@ -485,8 +495,10 @@ public class PlaybackService extends MediaSessionService {
         return data;
     }
 
+    private void cancelHold() { pausedByFocus = false; if (audioFocus != null) audioFocus.cancelHold(); }
+
     private void requestPlayback(String source) {
-        playbackGeneration++; recovering = false; error = ""; watchdog.clear();
+        cancelHold(); playbackGeneration++; recovering = false; error = ""; watchdog.clear();
         if (player.getMediaItemCount() == 0) return;
         if (player.getPlaybackState() == Player.STATE_ENDED) player.seekTo(player.getCurrentMediaItemIndex(), 0);
         if (!audioFocus.acquire(source)) { error = "Nao foi possivel obter foco de audio. Abra o app e tente novamente."; player.pause(); publish(); return; }
@@ -498,14 +510,14 @@ public class PlaybackService extends MediaSessionService {
         switch (action) {
             case "refresh": publish(); return;
             case "play": retries = 0; requestPlayback("play_user"); break;
-            case "pause": audioFocus.release("pause_user"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; player.pause(); break;
+            case "pause": cancelHold(); audioFocus.release("pause_user"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; player.pause(); break;
             case "next": player.seekToNextMediaItem(); if (radio) { radioRetryAt = 0; refillRadio(); } break;
             case "previous": player.seekToPrevious(); break;
             case "seek": if (Double.isFinite(value)) { long duration = player.getDuration(); long position = (long)(Math.max(0, value) * 1000); player.seekTo(duration > 0 ? Math.min(duration, position) : position); } break;
             case "jump": if (index >= 0 && index < player.getMediaItemCount()) { player.seekTo(index, 0); requestPlayback("jump_user"); } break;
             case "remove": if (index >= 0 && index < player.getMediaItemCount()) { player.removeMediaItem(index); if (player.getMediaItemCount() == 0) { command("clear", 0, 0); return; } } break;
             case "move": if (index >= 0 && index < player.getMediaItemCount() && value >= 0 && value < player.getMediaItemCount()) player.moveMediaItem(index, (int)value); break;
-            case "clear": audioFocus.release("clear_user"); stopRadio(); playbackGeneration++; recovering = false; retries = 0; error = ""; player.pause(); player.clearMediaItems(); sleepAt = 0; sleepEnd = false; player.setPauseAtEndOfMediaItems(false); break;
+            case "clear": cancelHold(); audioFocus.release("clear_user"); stopRadio(); playbackGeneration++; recovering = false; retries = 0; error = ""; player.pause(); player.clearMediaItems(); sleepAt = 0; sleepEnd = false; player.setPauseAtEndOfMediaItems(false); break;
             case "remove-played": player.removeMediaItems(0, player.getCurrentMediaItemIndex()); break;
             case "clear-upcoming": stopRadio(); if (player.getMediaItemCount() > 0) player.removeMediaItems(player.getCurrentMediaItemIndex() + 1, player.getMediaItemCount()); break;
             case "deduplicate-upcoming": {

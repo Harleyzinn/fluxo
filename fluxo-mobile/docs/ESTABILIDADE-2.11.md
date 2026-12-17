@@ -21,10 +21,18 @@ Observado e mantido de proposito: politica de foco da 2.8 (nao retomar foco sem 
 - `PlaybackService`: no `tick` valida congelamento e player ocioso com foco ativo; ao esgotar tentativas, **pula a faixa** (so com rede validada ou arquivo local, no maximo 3 seguidas; sem rede mantem pausa com mensagem). Acoes do usuario zeram o controle. Fila so e reenviada quando a timeline muda.
 - `AudioDiagnostics`: nome do codigo de erro (somente `[A-Z0-9_]`), indice, troca de faixa, rede perdida/disponivel, recuperacoes (`stalled`, `idle_with_intent`, `buffering_timeout`, `skipped_track`) e motivo das saidas anteriores do processo (API 30+, cada uma uma vez). Continua opcional e sem titulos, URLs ou contas.
 
+## Interrupcoes de audio (ligacao, assistente de voz)
+
+Problema 6: uma perda **temporaria** de foco (`AUDIOFOCUS_LOSS_TRANSIENT`) era tratada como perda definitiva: o Fluxo parava o player, soltava o foco e nunca voltava. Depois de uma ligacao a musica ficava muda ate o usuario tocar Play.
+
+**Mudanca de decisao em relacao a 2.8** (`docs/RELATORIO-2.8.md` dizia "nao retomam automaticamente"): a 2.8 corrigiu o app que retomava foco por conta propria. Agora o Fluxo nunca pede foco sozinho; ele pausa, **mantem o pedido ja existente** e so retoma quando o proprio Android devolve `GAIN`, em ate 10 minutos. Fora da janela, libera o foco sem tocar. Perda permanente, pausa/limpar/novo play do usuario e timer de sono cancelam a retomada. Regras em `FocusPolicy` (Java puro).
+
+Risco: o teste `test:android:focus` (player externo com foco transitorio) precisa ser repetido. O criterio da 2.8 (player externo continua tocando, `losses=0`) deve continuar valendo, pois o Fluxo nao disputa foco; a expectativa antiga de que o Fluxo fique `playWhenReady=false` ate toque manual muda para "retoma quando o outro app termina".
+
 ## Testes
 
-- Executados aqui: 54 testes de dados (`npm test`), 8 verificacoes de autorizacao e 186 do novo `PlaybackWatchdogTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
-- `AudioDiagnostics.java` compila contra o Android 14; `PlaybackService.java` passou sem erro de sintaxe, mas **nao foi compilado por completo** (Media3 inacessivel neste ambiente).
+- Executados aqui: 54 testes de dados (`npm test`), 8 verificacoes de autorizacao 186 do `PlaybackWatchdogTest` e 17 do `FocusPolicyTest` (`scripts/test-audio-policy.ps1` agora roda os dois).
+- `AudioDiagnostics.java` e `AudioFocusController.java` compilam contra o Android 14; `PlaybackService.java` passou sem erro de sintaxe, mas **nao foi compilado por completo** (Media3 inacessivel neste ambiente).
 - **Nao executados:** suites `test:android:*` e UI (exigem emulador/Edge). O JavaScript nao foi alterado.
 
 ## Pendente / recomendado
