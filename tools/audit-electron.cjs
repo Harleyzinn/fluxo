@@ -599,6 +599,8 @@ async function main() {
             await row().scrollIntoViewIfNeeded();
             const before = await row().boundingBox();
             await row().locator('.theme-select-button').click();
+            // Where the row settles once the theme's fonts have loaded.
+            await page.evaluate(() => document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
             const after = await row().boundingBox();
             assert.ok(Math.abs(before.y - after.y) < 4, `list jumped from ${before.y} to ${after.y}`);
             await page.locator('#themeCategory').selectOption('new');

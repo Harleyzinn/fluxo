@@ -8,7 +8,7 @@ new entries stay legible and genuinely different. Run:
 
     python3 tools/anime-themes.py
 
-It rewrites themes-volume-seven.css and the VOLUME_SEVEN_THEMES block in script.js.
+It rewrites themes-volume-seven.css and the VOLUME_SEVEN_THEMES block in themes-registry.js.
 """
 import json
 import re
@@ -387,13 +387,13 @@ def main():
         f"    {{ id: '{t['id']}', name: '{t['name']}', desc: '{t['desc']}', icon: '{t['icon']}', category: 'anime', colors: ['{t['pal'][1]}', '{t['pal'][4]}', '{t['pal'][5]}'], tags: [{', '.join(repr(tag) for tag in layout_tags(t))}] }}"
         for t in THEMES)
     block = f"const VOLUME_SEVEN_THEMES = [\n{entries}\n];\n"
-    script = (ROOT / 'script.js').read_text(encoding='utf-8')
+    script = (ROOT / 'themes-registry.js').read_text(encoding='utf-8')
     pattern = re.compile(r"const VOLUME_SEVEN_THEMES = \[\n.*?\n\];\n", re.S)
     if pattern.search(script):
         script = pattern.sub(lambda _: block, script)
     else:
         script = script.replace('const VOLUME_SIX_THEMES = [', block + 'const VOLUME_SIX_THEMES = [', 1)
-    (ROOT / 'script.js').write_text(script, encoding='utf-8')
+    (ROOT / 'themes-registry.js').write_text(script, encoding='utf-8')
     print(f'{len(THEMES)} themes written')
 
 

@@ -16,7 +16,8 @@
     "test:themes": "node tools/themes-smoke.cjs",
     "prepare:media": "node tools/prepare-extractor.cjs",
     "prebuild": "npm test && npm run prepare:media",
-    "build": "electron-builder --win --x64"
+    "build": "electron-builder --win --x64",
+    "test:rules": "firebase emulators:exec --only database --project fluxo-music \"node tools/firebase-rules.test.mjs\""
   },
   "dependencies": {
     "@phosphor-icons/web": "2.1.2",
@@ -29,9 +30,12 @@
     "yt-search": "^2.10.4"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
     "electron": "^30.0.0",
     "electron-builder": "^24.13.3",
     "extract-zip": "2.0.1",
+    "firebase": "^10.14.1",
+    "firebase-tools": "^13.35.1",
     "playwright": "1.63.0"
   },
   "build": {
@@ -47,6 +51,7 @@
       "main.js",
       "preload.js",
       "script.js",
+      "themes-registry.js",
       "index.html",
       "style.css",
       "themes-collection.css",
@@ -56,6 +61,7 @@
       "themes-volume-five.css",
       "themes-volume-six.css",
       "themes-volume-seven.css",
+      "fonts/**/*",
       "icon.ico",
       "README.md",
       "node_modules/**/*",

@@ -1,0 +1,74 @@
+name: Fluxo Desktop - testes e instalador
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    tags: ['v*']
+    paths-ignore:
+      - 'fluxo-mobile/**'
+      - '.github/workflows/mobile-android.yml'
+  pull_request:
+    paths-ignore:
+      - 'fluxo-mobile/**'
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
+      - run: npm ci
+      - name: Testes de unidade
+        run: npm test
+      - name: Regras do Firebase (emulador)
+        run: npm run test:rules
+      - name: Auditoria da interface (132 temas)
+        env:
+          ELECTRON_DISABLE_SANDBOX: '1'
+        run: xvfb-run -a npm run test:ui
+      - name: Smoke dos temas
+        env:
+          ELECTRON_DISABLE_SANDBOX: '1'
+        run: xvfb-run -a npm run test:themes
+
+  windows-installer:
+    # Builds the installer on version tags or by hand. Signs it when the
+    # repository has the WINDOWS_CERTIFICATE secrets (see docs/ASSINATURA.md).
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Gerar instalador
+        env:
+          CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: npm run build
+      - run: node tools/verify-package.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fluxo-Music-Windows
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+          if-no-files-found: error

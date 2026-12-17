@@ -52,7 +52,7 @@ test('the window keeps a script policy and no inline event handlers', () => {
     assert.doesNotMatch(scriptSrc, /'unsafe-inline'|'unsafe-eval'|\*(?!\.)/);
     assert.match(policy, /object-src 'none'/);
     // An inline handler would need 'unsafe-inline' and silently stop working under this policy.
-    for (const file of ['index.html', 'script.js']) {
+    for (const file of ['index.html', 'script.js', 'themes-registry.js']) {
         assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /\son(click|change|input|load|error|submit)="/, file);
     }
 });
