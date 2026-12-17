@@ -1094,7 +1094,12 @@ function sanitizeThemeId(themeId) {
 }
 
 function applyThemeClass(rawThemeId) {
-    const themeId = sanitizeThemeId(rawThemeId);
+    let themeId = sanitizeThemeId(rawThemeId);
+    // A theme of your own borrows the layout of a built-in theme and adds its colors.
+    const customTheme = window.FluxoCustomThemes?.find(themeId) || null;
+    if (/^custom/.test(themeId) && !customTheme) themeId = 'default';
+    const layoutId = customTheme ? sanitizeThemeId(customTheme.base) : themeId;
+    window.FluxoCustomThemes?.applyVars(customTheme);
     // Layout themes move the nav and player; without this the old layout animates into the new one.
     document.body.classList.add('fx-theme-switching');
     cancelAnimationFrame(themeSwitchFrame);
@@ -1105,16 +1110,16 @@ function applyThemeClass(rawThemeId) {
         .filter(className => className.startsWith('theme-'))
         .forEach(className => document.body.classList.remove(className));
 
-    if (themeId && themeId !== 'default') {
-        document.body.classList.add(`theme-${themeId}`);
+    if (layoutId && layoutId !== 'default') {
+        document.body.classList.add(`theme-${layoutId}`);
     }
-    document.body.classList.toggle('collection-theme', COLLECTION_THEMES.some(theme => theme.id === themeId));
-    document.body.classList.toggle('volume-two-theme', VOLUME_TWO_THEMES.some(theme => theme.id === themeId));
-    document.body.classList.toggle('volume-three-theme', VOLUME_THREE_THEMES.some(theme => theme.id === themeId));
-    document.body.classList.toggle('volume-four-theme', VOLUME_FOUR_THEMES.some(theme => theme.id === themeId));
-    document.body.classList.toggle('volume-five-theme', VOLUME_FIVE_THEMES.some(theme => theme.id === themeId));
-    document.body.classList.toggle('volume-six-theme', VOLUME_SIX_THEMES.some(theme => theme.id === themeId));
-    document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === themeId));
+    document.body.classList.toggle('collection-theme', COLLECTION_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-two-theme', VOLUME_TWO_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-three-theme', VOLUME_THREE_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-four-theme', VOLUME_FOUR_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-five-theme', VOLUME_FIVE_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-six-theme', VOLUME_SIX_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-seven-theme', VOLUME_SEVEN_THEMES.some(theme => theme.id === layoutId));
     return themeId;
 }
 
@@ -1950,6 +1955,7 @@ function renderThemes() {
             <select id="themeCategory" class="inline-input" aria-label="Filtrar temas">
                 <option value="all">Todos os temas</option>
                 <option value="favorites">Favoritos</option>
+                <option value="custom">Meus temas</option>
                 <option value="new">Novos na ${FLUXO_THEMES_NEW_IN}</option>
                 <option value="games">Jogos</option>
                 <option value="anime">Animes e mangas</option>
@@ -1959,10 +1965,16 @@ function renderThemes() {
                 <option value="mood">Atmosferas</option>
             </select>
             <button class="btn-action theme-random-button" id="btnRandomTheme" title="Aplicar um tema aleatorio da lista filtrada" aria-label="Tema aleatorio"><i class="ph ph-shuffle"></i></button>
+            <button class="btn-action theme-create-button" id="btnCreateTheme" title="Criar um tema com suas cores ou importar o codigo de um amigo" aria-label="Criar tema"><i class="ph ph-paint-brush"></i><span class="theme-create-label"> Criar tema</span></button>
         </li>
     `;
 
-    const themes = ALL_THEMES;
+    const customThemes = window.FluxoCustomThemes;
+    // Older themes have no written layout tags; the measured layout fills them in.
+    const themes = [...(customThemes?.pickerEntries() || []), ...ALL_THEMES.map(theme => theme.tags?.length || !customThemes
+        ? theme
+        : { ...theme, tags: customThemes.layoutTagsFor(theme.id) })];
+    document.getElementById('btnCreateTheme')?.addEventListener('click', () => customThemes?.openEditor(null, renderThemes));
 
     const normalizeThemeFilter = (value) => String(value || '')
         .normalize('NFD')
@@ -2091,6 +2103,7 @@ function renderThemes() {
             const isActive = activeTheme === theme.id;
             li.innerHTML = `
                 <button class="theme-select-button" aria-pressed="${isActive}" aria-label="Aplicar ${escapeHtml(theme.name)}">
+                    ${customThemes ? customThemes.thumbnail(theme.id) : ''}
                     <span class="theme-emblem"><i class="ph ${isActive ? 'ph-check-circle' : (theme.icon || 'ph-palette')}"></i></span>
                     <span class="result-info">
                         <span class="result-title">${escapeHtml(theme.name)}</span>
@@ -2099,6 +2112,7 @@ function renderThemes() {
                         ${theme.colors ? `<span class="theme-palette" aria-hidden="true">${theme.colors.map(color => `<span style="background:${color}"></span>`).join('')}</span>` : ''}
                     </span>
                 </button>
+                ${theme.custom ? `<button class="btn theme-edit-button" title="Editar ou compartilhar este tema" aria-label="Editar ${escapeHtml(theme.name)}"><i class="ph ph-pencil-simple"></i></button>` : ''}
                 <button class="btn theme-favorite-button ${favorites.has(theme.id) ? 'active' : ''}" title="${favorites.has(theme.id) ? 'Remover tema dos favoritos' : 'Favoritar tema'}" aria-label="${favorites.has(theme.id) ? 'Remover' : 'Favoritar'} ${escapeHtml(theme.name)}" aria-pressed="${favorites.has(theme.id)}"><i class="ph ph-star"></i></button>
             `;
             li.querySelector('.theme-select-button').addEventListener('click', () => {
@@ -2110,6 +2124,7 @@ function renderThemes() {
                 renderThemeResults();
                 restoreThemeAnchor(anchor);
             });
+            li.querySelector('.theme-edit-button')?.addEventListener('click', () => customThemes.openEditor(customThemes.find(theme.id), renderThemes));
             li.querySelector('.theme-favorite-button').addEventListener('click', () => {
                 const anchor = captureThemeAnchor(theme.id);
                 if (favorites.has(theme.id)) favorites.delete(theme.id);
@@ -3821,6 +3836,7 @@ function renderMultiplayerPanel() {
                     <span>CODIGO DA SALA</span>
                     <strong>${escapeHtml(currentRoom)}</strong>
                     <small>${memberCount} membro${memberCount === 1 ? '' : 's'} conectado${memberCount === 1 ? '' : 's'}</small>
+                    <button id="btnCopyInvite" class="btn-action mp-invite-btn" title="Copia um link que abre o Fluxo direto nesta sala"><i class="ph ph-link"></i> Copiar convite</button>
                 </div>
                 <div class="mp-now-card">
                     <span class="mp-kicker">${isHost ? 'Voce controla a sessao' : 'Sincronizado com o host'}</span>
@@ -3971,6 +3987,16 @@ function renderMultiplayerPanel() {
         };
 
         document.getElementById('btnLeaveRoom').onclick = disconnectFromRoom;
+        document.getElementById('btnCopyInvite')?.addEventListener('click', async (event) => {
+            const button = event.currentTarget;
+            const text = `Entra na minha sessao no Fluxo Music: fluxo://sala/${currentRoom} (ou use o codigo ${currentRoom} em Sessao Compart.)`;
+            try {
+                await navigator.clipboard.writeText(text);
+                button.innerHTML = '<i class="ph ph-check"></i> Copiado';
+            } catch {
+                button.innerHTML = '<i class="ph ph-warning"></i> Nao copiou';
+            }
+        });
         document.getElementById('btnSendChat').onclick = sendChatMessage;
         document.getElementById('chatInput').onkeypress = (e) => { if(e.key === 'Enter') sendChatMessage(); };
         document.getElementById('btnVoteSkip').onclick = requestSessionSkipVote;
@@ -4286,6 +4312,7 @@ function setupRoomListeners() {
 
         roomRef.child('musicRequests').on('value', snap => {
             const reqs = snap.val() || {};
+            window.__fluxoSessionRequests = reqs;
             const list = document.getElementById('requestsList');
             if(!list) return;
             list.innerHTML = '';
@@ -7941,7 +7968,7 @@ const FLUXO_LIBRARY_BACKUP_KEYS = [
     'fluxo_compressor_threshold', 'fluxo_compressor_ratio', 'fluxo_compressor_attack',
     'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter', 'fluxo_theme_auto',
     'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant',
-    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
+    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
 ];
 
 function getFluxoLibraryBackupSnapshot() {
@@ -8692,6 +8719,54 @@ function handleRemoteControlAction(message = {}) {
 }
 
 window.electronAPI?.onRemoteControlAction?.((event, message) => handleRemoteControlAction(message));
+
+// fluxo://sala/CODE: open the shared session panel with the code filled in and ask to join.
+function handleInviteLink(room) {
+    const code = String(room || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    if (!code) return;
+    if (currentRoom) {
+        if (currentRoom !== code) alert(`Voce ja esta na sala ${currentRoom}. Saia dela para entrar na sala ${code}.`);
+        document.getElementById('btnMultiplayer')?.click();
+        return;
+    }
+    document.getElementById('btnMultiplayer')?.click();
+    const input = document.getElementById('roomCodeInput');
+    if (!input) return;
+    input.value = code;
+    document.getElementById('btnJoinRoom')?.click();
+}
+window.electronAPI?.onInviteLink?.((event, message) => handleInviteLink(message?.room));
+
+// Taskbar thumbnail buttons and the tray menu follow what is playing.
+(() => {
+    let lastState = '';
+    const sendState = () => {
+        const track = queue[currentIndex] ? normalizeTrack(queue[currentIndex]) : null;
+        const label = item => {
+            const next = normalizeTrack(item);
+            return next ? `${next.title} - ${next.artist}` : '';
+        };
+        const requests = Object.values(window.__fluxoSessionRequests || {})
+            .filter(request => request && request.status === 'pending')
+            .map(request => `${request.track?.title || 'Pedido'}${request.sender ? ` (por ${request.sender})` : ''}`);
+        const state = {
+            playing: !audioPlayer.paused,
+            title: track ? `${track.title} - ${track.artist}` : '',
+            trackTitle: track?.title || '',
+            artist: track?.artist || '',
+            thumbnail: track?.thumbnail || '',
+            upNext: queue.slice(currentIndex + 1, currentIndex + 9).map(label).filter(Boolean),
+            requests
+        };
+        const key = JSON.stringify(state);
+        if (key === lastState) return;
+        lastState = key;
+        window.electronAPI?.sendPlaybackState?.(state);
+    };
+    ['play', 'pause', 'ended', 'loadedmetadata'].forEach(type => audioPlayer.addEventListener(type, sendState));
+    setInterval(sendState, 3000);
+    window.electronAPI?.setDesktopSettings?.({ closeToTray: localStorage.getItem('fluxo_close_to_tray') === 'on' });
+})();
 
 document.getElementById('btnCancelRequestModal')?.addEventListener('click', () => {
     document.getElementById('requestModal').style.display = 'none';

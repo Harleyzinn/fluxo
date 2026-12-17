@@ -51,6 +51,16 @@
         }
     });
 
+    addRow({
+        id: 'prefCloseToTray',
+        title: 'Fechar para a bandeja',
+        hint: 'O X esconde o Fluxo perto do relogio e a musica continua. Clique no icone para voltar; Sair fica no menu do icone.',
+        control: toggle('fluxo_close_to_tray', {
+            defaultOn: false,
+            onChange: on => window.electronAPI?.setDesktopSettings?.({ closeToTray: on })
+        })
+    });
+
     function render() {
         panelTitle.innerText = 'PREFERENCIAS';
         queueCounter.innerText = 'reproducao e app';

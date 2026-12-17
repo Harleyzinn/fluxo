@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, globalShortcut, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, globalShortcut, shell, nativeImage, Tray, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -1235,6 +1235,119 @@ function setStreamProxyCorsHeaders(res) {
 }
 
 // ========================================================
+// Theme colors from the album cover. The page cannot read pixels of a cover served
+// without CORS, so the main process downloads it, shrinks it and picks a palette.
+// ========================================================
+const COVER_PALETTE_MAX_BYTES = 6 * 1024 * 1024;
+
+function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(value => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, '0')).join('');
+}
+
+function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (max === min) return [0, 0, l];
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, s, l];
+}
+
+function hslToRgb(h, s, l) {
+    const k = n => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return [f(0) * 255, f(8) * 255, f(4) * 255];
+}
+
+function relativeLuminance([r, g, b]) {
+    const channel = value => {
+        const v = value / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function contrastRatio(a, b) {
+    const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+}
+
+// pixels: raw BGRA bytes (what nativeImage.toBitmap returns).
+function computeCoverPalette(pixels) {
+    const buckets = new Map();
+    for (let i = 0; i + 3 < pixels.length; i += 4) {
+        if (pixels[i + 3] < 128) continue;
+        const r = pixels[i + 2], g = pixels[i + 1], b = pixels[i];
+        const key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
+        const bucket = buckets.get(key) || { r: 0, g: 0, b: 0, n: 0 };
+        bucket.r += r; bucket.g += g; bucket.b += b; bucket.n += 1;
+        buckets.set(key, bucket);
+    }
+    const colors = [...buckets.values()].map(bucket => {
+        const rgb = [bucket.r / bucket.n, bucket.g / bucket.n, bucket.b / bucket.n];
+        const [h, s, l] = rgbToHsl(...rgb);
+        return { rgb, h, s, l, n: bucket.n };
+    });
+    if (!colors.length) throw new Error('Capa sem cores legiveis.');
+    const dominant = [...colors].sort((a, b) => b.n - a.n)[0];
+    const vivid = colors.filter(color => color.s > 0.25 && color.l > 0.18 && color.l < 0.85)
+        .sort((a, b) => b.n * (0.4 + b.s) - a.n * (0.4 + a.s));
+    const hueGap = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
+    const first = vivid[0] || { h: dominant.h, s: Math.max(0.55, dominant.s) };
+    const second = vivid.find(color => hueGap(color.h, first.h) > 40) || { h: (first.h + 150) % 360, s: first.s };
+
+    const bgHue = dominant.s > 0.12 ? dominant.h : first.h;
+    const bgSat = Math.min(0.45, Math.max(0.12, dominant.s * 0.6));
+    const bg = hslToRgb(bgHue, bgSat, 0.06);
+    const panel = hslToRgb(bgHue, bgSat, 0.1);
+    const text = hslToRgb(bgHue, 0.12, 0.93);
+    const muted = hslToRgb(bgHue, 0.12, 0.68);
+    // Accents get lighter until they read on the panel.
+    const readable = ({ h, s }) => {
+        let l = 0.55;
+        let rgb = hslToRgb(h, Math.min(0.95, Math.max(0.5, s)), l);
+        while (contrastRatio(rgb, panel) < 4.5 && l < 0.9) {
+            l += 0.04;
+            rgb = hslToRgb(h, Math.min(0.95, Math.max(0.5, s)), l);
+        }
+        return rgb;
+    };
+    return {
+        bg: rgbToHex(...bg), panel: rgbToHex(...panel), text: rgbToHex(...text), muted: rgbToHex(...muted),
+        accent: rgbToHex(...readable(first)), second: rgbToHex(...readable(second))
+    };
+}
+
+function isPublicImageUrl(rawUrl) {
+    try {
+        const url = new URL(String(rawUrl || ''));
+        if (url.protocol !== 'https:' || url.username || url.password) return false;
+        const host = url.hostname.toLowerCase();
+        if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local')) return false;
+        if (/^[\d.]+$/.test(host) || host.includes(':') || host.startsWith('[')) return false;
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+async function getCoverPalette(rawUrl) {
+    if (!isPublicImageUrl(rawUrl)) throw new Error('Essa faixa nao tem capa online para tirar as cores.');
+    const res = await fetch(rawUrl, { signal: AbortSignal.timeout(10000), redirect: 'follow' });
+    if (!res.ok) throw new Error(`Capa indisponivel (HTTP ${res.status}).`);
+    if (!isPublicImageUrl(res.url || rawUrl)) throw new Error('A capa redirecionou para um endereco nao permitido.');
+    if (Number(res.headers.get('content-length')) > COVER_PALETTE_MAX_BYTES) throw new Error('Capa grande demais.');
+    const buffer = Buffer.from(await res.arrayBuffer());
+    if (buffer.length > COVER_PALETTE_MAX_BYTES) throw new Error('Capa grande demais.');
+    const image = nativeImage.createFromBuffer(buffer);
+    if (image.isEmpty()) throw new Error('Nao foi possivel ler a imagem da capa.');
+    return computeCoverPalette(image.resize({ width: 32, height: 32, quality: 'good' }).toBitmap());
+}
+
+// ========================================================
 // Offline library: audio files already saved in Downloads/Fluxo Music.
 // Tracks carry a "local:<relative path>" id; the main process alone maps it
 // back to a file inside the library folder and serves it by a random token.
@@ -1986,6 +2099,14 @@ function startControlServer(port = 38995, attempts = 8) {
         res.json(await scanFluxoPlugins());
     });
 
+    // OBS browser source: add http://127.0.0.1:<port>/obs as a Browser source.
+    remoteApp.get('/obs', (req, res) => sendRemotePage(res, 'html', remotePages.OBS_HTML));
+    remoteApp.get('/obs.js', (req, res) => sendRemotePage(res, 'application/javascript', remotePages.OBS_JS));
+    remoteApp.get('/obs/state', (req, res) => {
+        res.set('Cache-Control', 'no-store');
+        res.json(getPublicPlayerState());
+    });
+
     remoteApp.get('/streamdeck', (req, res) => {
         const base = controlServerInfo.url || `http://127.0.0.1:${port}`;
         res.type('html').send(`<!doctype html>
@@ -2565,6 +2686,7 @@ function createWindow() {
     });
 
     bindRoundedWindowShape(mainWindow);
+    bindDesktopIntegration(mainWindow);
     mainWindow.loadFile(path.join(__dirname, 'index.html'));
 }
 
@@ -2596,7 +2718,408 @@ app.on('web-contents-created', (event, contents) => {
     });
 });
 
+// ========================================================
+// Local error log. Nothing leaves the PC: the user copies a report only if they want
+// to send it to someone. User folder paths are masked before anything is stored.
+// ========================================================
+const ERROR_LOG_MAX = 200;
+const errorLogEntries = [];
+let errorLogFile = '';
+
+function maskUserPaths(text) {
+    let value = String(text || '');
+    const home = require('os').homedir();
+    if (home) value = value.split(home).join('~');
+    return value.replace(/([A-Za-z]:\\Users\\)[^\\\s]+/g, '$1~').replace(/(\/(?:home|Users)\/)[^/\s]+/g, '$1~');
+}
+
+function recordAppError(source, message, stack = '') {
+    const entry = {
+        at: new Date().toISOString(),
+        source: String(source || 'app').slice(0, 40),
+        message: maskUserPaths(message).slice(0, 600),
+        stack: maskUserPaths(stack).split('\n').slice(0, 8).join('\n').slice(0, 1600)
+    };
+    const last = errorLogEntries[errorLogEntries.length - 1];
+    if (last && last.message === entry.message && last.source === entry.source) {
+        last.count = (last.count || 1) + 1;
+        last.at = entry.at;
+    } else {
+        errorLogEntries.push(entry);
+        if (errorLogEntries.length > ERROR_LOG_MAX) errorLogEntries.splice(0, errorLogEntries.length - ERROR_LOG_MAX);
+    }
+    try {
+        if (!errorLogFile) {
+            const dir = path.join(app.getPath('userData'), 'logs');
+            fs.mkdirSync(dir, { recursive: true });
+            errorLogFile = path.join(dir, 'fluxo-erros.log');
+            const stat = fs.existsSync(errorLogFile) ? fs.statSync(errorLogFile) : null;
+            if (stat && stat.size > 512 * 1024) fs.renameSync(errorLogFile, `${errorLogFile}.1`);
+        }
+        fs.appendFileSync(errorLogFile, `${entry.at} [${entry.source}] ${entry.message}${entry.stack ? `\n${entry.stack}` : ''}\n`);
+    } catch {}
+}
+
+function buildErrorReport() {
+    const lines = [
+        `Fluxo Music ${app.getVersion()}`,
+        `Sistema: ${process.platform} ${require('os').release()} (${process.arch})`,
+        `Electron ${process.versions.electron} / Chrome ${process.versions.chrome}`,
+        `Gerado em: ${new Date().toISOString()}`,
+        ''
+    ];
+    if (!errorLogEntries.length) lines.push('Nenhum erro registrado desde que o app abriu.');
+    errorLogEntries.slice(-40).forEach(entry => {
+        lines.push(`${entry.at} [${entry.source}]${entry.count ? ` (x${entry.count})` : ''} ${entry.message}`);
+        if (entry.stack) lines.push(entry.stack.split('\n').map(line => `    ${line.trim()}`).join('\n'));
+    });
+    return lines.join('\n');
+}
+
+// Only inside Electron: the unit tests load this file in a plain Node process.
+if (process.versions.electron) {
+    process.on('uncaughtException', error => {
+        console.error('Erro nao tratado:', error);
+        recordAppError('main', error?.message || error, error?.stack);
+    });
+    process.on('unhandledRejection', reason => {
+        console.error('Promessa rejeitada:', reason);
+        recordAppError('main', reason?.message || reason, reason?.stack);
+    });
+}
+app.on('render-process-gone', (event, contents, details) => recordAppError('janela', `A janela fechou sozinha: ${details?.reason || 'motivo desconhecido'}`));
+
+ipcMain.on('error-report-record', (event, entry) => {
+    recordAppError('pagina', entry?.message, entry?.stack);
+});
+ipcMain.handle('error-report-get', () => buildErrorReport());
+ipcMain.handle('error-report-open-folder', () => {
+    const dir = path.join(app.getPath('userData'), 'logs');
+    fs.mkdirSync(dir, { recursive: true });
+    return shell.openPath(dir);
+});
+
+// ========================================================
+// Public "now playing" state for the OBS overlay and the phone remote.
+// ========================================================
+const remotePages = require('./desktop/remote-pages.js');
+const publicPlayerState = { title: '', artist: '', thumbnail: '', playing: false, upNext: [], requests: [] };
+
+function cleanStateList(list, max) {
+    return (Array.isArray(list) ? list : []).slice(0, max).map(item => String(item || '').slice(0, 140)).filter(Boolean);
+}
+
+function getPublicPlayerState() {
+    return {
+        ...publicPlayerState,
+        progressPercent: Number(lastNowPlayingPayload?.progressPercent) || 0
+    };
+}
+
+function sendRemotePage(res, type, body) {
+    res.set({ 'Content-Security-Policy': remotePages.PAGE_CSP, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
+    res.type(type).send(body);
+}
+
+// ========================================================
+// Phone remote: an opt-in second server on the local network. Every API call needs
+// the pairing key shown in the QR code; the key survives restarts until renewed.
+// ========================================================
+const PHONE_REMOTE_PORT = 38990;
+const PHONE_ACTIONS = new Set(['play-pause', 'next', 'prev', 'vol-up', 'vol-down']);
+const phoneRemote = { server: null, key: '', url: '', error: '', failures: new Map() };
+
+function phoneRemoteConfigPath() {
+    return path.join(app.getPath('userData'), 'phone-remote.json');
+}
+
+function loadPhoneRemoteKey(renew = false) {
+    if (!renew) {
+        try {
+            const stored = JSON.parse(fs.readFileSync(phoneRemoteConfigPath(), 'utf8'));
+            if (/^[a-f0-9]{48}$/.test(stored?.key || '')) return stored.key;
+        } catch {}
+    }
+    const key = crypto.randomBytes(24).toString('hex');
+    try { fs.writeFileSync(phoneRemoteConfigPath(), JSON.stringify({ key })); } catch {}
+    return key;
+}
+
+function getLanAddress() {
+    const candidates = [];
+    for (const list of Object.values(require('os').networkInterfaces())) {
+        for (const item of list || []) {
+            if (item.family === 'IPv4' && !item.internal) candidates.push(item.address);
+        }
+    }
+    // Prefer home-network ranges over VPN or virtual adapters.
+    return candidates.find(ip => /^192\.168\./.test(ip)) || candidates.find(ip => /^10\./.test(ip))
+        || candidates.find(ip => /^172\.(1[6-9]|2\d|3[01])\./.test(ip)) || candidates[0] || '';
+}
+
+function isPhoneKeyValid(req) {
+    const given = Buffer.from(String(req.get('x-fluxo-key') || ''));
+    const expected = Buffer.from(phoneRemote.key);
+    return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+}
+
+function createPhoneRemoteApp() {
+    const remote = express();
+    remote.disable('x-powered-by');
+    remote.get('/', (req, res) => sendRemotePage(res, 'html', remotePages.REMOTE_HTML));
+    remote.get('/remote.js', (req, res) => sendRemotePage(res, 'application/javascript', remotePages.REMOTE_JS));
+    remote.use('/api', (req, res, next) => {
+        const ip = req.socket.remoteAddress || '';
+        const failures = phoneRemote.failures.get(ip) || { count: 0, until: 0 };
+        if (failures.until > Date.now()) {
+            res.status(429).json({ ok: false });
+            return;
+        }
+        if (!isPhoneKeyValid(req)) {
+            failures.count += 1;
+            if (failures.count >= 10) { failures.until = Date.now() + 60000; failures.count = 0; }
+            phoneRemote.failures.set(ip, failures);
+            res.status(401).json({ ok: false });
+            return;
+        }
+        res.set('Cache-Control', 'no-store');
+        next();
+    });
+    remote.get('/api/state', (req, res) => res.json(getPublicPlayerState()));
+    remote.post('/api/action/:action', (req, res) => {
+        const action = String(req.params.action || '');
+        if (!PHONE_ACTIONS.has(action)) {
+            res.status(400).json({ ok: false });
+            return;
+        }
+        res.json({ ok: sendRemoteControlAction(action) });
+    });
+    remote.use((req, res) => res.status(404).end());
+    return remote;
+}
+
+function getPhoneRemoteInfo() {
+    return { enabled: Boolean(phoneRemote.server), url: phoneRemote.url, error: phoneRemote.error, address: getLanAddress() };
+}
+
+async function startPhoneRemote({ renew = false } = {}) {
+    await stopPhoneRemote();
+    phoneRemote.key = loadPhoneRemoteKey(renew);
+    phoneRemote.error = '';
+    const address = getLanAddress();
+    if (!address) {
+        phoneRemote.error = 'O PC nao esta em nenhuma rede local. Conecte no Wi-Fi ou no cabo e tente de novo.';
+        return getPhoneRemoteInfo();
+    }
+    const remote = createPhoneRemoteApp();
+    await new Promise(resolve => {
+        const tryListen = (port, remaining) => {
+            const server = remote.listen(port, '0.0.0.0', () => {
+                phoneRemote.server = server;
+                phoneRemote.url = `http://${address}:${server.address().port}/?k=${phoneRemote.key}`;
+                resolve();
+            });
+            server.on('error', error => {
+                if (error.code === 'EADDRINUSE' && remaining > 0) return tryListen(port + 1, remaining - 1);
+                phoneRemote.error = `Nao foi possivel abrir o controle remoto: ${error.message}`;
+                resolve();
+            });
+        };
+        tryListen(PHONE_REMOTE_PORT, 4);
+    });
+    return getPhoneRemoteInfo();
+}
+
+function stopPhoneRemote() {
+    const server = phoneRemote.server;
+    phoneRemote.server = null;
+    phoneRemote.url = '';
+    if (!server) return Promise.resolve();
+    return new Promise(resolve => {
+        server.close(() => resolve());
+        server.closeAllConnections?.();
+    });
+}
+
+async function phoneRemoteInfoWithQr() {
+    const info = getPhoneRemoteInfo();
+    if (info.enabled && info.url) {
+        try {
+            info.qrSvg = await require('qrcode').toString(info.url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
+        } catch (error) {
+            info.error = `QR indisponivel: ${error.message}`;
+        }
+    }
+    return info;
+}
+
+ipcMain.handle('phone-remote-get', () => phoneRemoteInfoWithQr());
+ipcMain.handle('phone-remote-set', async (event, options) => {
+    if (options?.enabled) await startPhoneRemote({ renew: options.renew === true });
+    else await stopPhoneRemote();
+    return phoneRemoteInfoWithQr();
+});
+
+// ========================================================
+// Desktop integration: invite links (fluxo://sala/CODE), tray with close-to-tray,
+// and play/pause/next buttons on the Windows taskbar thumbnail.
+// ========================================================
+const desktopState = { closeToTray: false, playing: false, title: '', quitting: false, pendingInvite: '' };
+let appTray = null;
+
+function parseInviteLink(raw) {
+    try {
+        const url = new URL(String(raw || ''));
+        if (url.protocol !== 'fluxo:') return '';
+        const kind = url.hostname.toLowerCase();
+        const code = url.pathname.replace(/^\/+|\/+$/g, '').toUpperCase();
+        return (kind === 'sala' || kind === 'join') && /^[A-Z0-9]{4,8}$/.test(code) ? code : '';
+    } catch {
+        return '';
+    }
+}
+
+function findInviteInArgs(args) {
+    for (const arg of args || []) {
+        const code = parseInviteLink(arg);
+        if (code) return code;
+    }
+    return '';
+}
+
+function deliverInvite(code) {
+    if (!code) return;
+    if (!mainWindow || mainWindow.isDestroyed() || mainWindow.webContents.isLoading()) {
+        desktopState.pendingInvite = code;
+        return;
+    }
+    showMainWindow();
+    mainWindow.webContents.send('invite-link', { room: code });
+}
+
+function showMainWindow() {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+}
+
+// Small monochrome glyphs drawn in code, so no extra image files ship with the app.
+function drawGlyph(kind, size = 16) {
+    const pixels = Buffer.alloc(size * size * 4);
+    const set = (x, y) => {
+        if (x < 0 || y < 0 || x >= size || y >= size) return;
+        const i = (y * size + x) * 4;
+        pixels[i] = 255; pixels[i + 1] = 255; pixels[i + 2] = 255; pixels[i + 3] = 255;
+    };
+    const s = size / 16;
+    const triangle = (x0, width, flip = false) => {
+        for (let y = 3 * s; y < 13 * s; y++) {
+            const half = Math.min(y - 3 * s, 13 * s - 1 - y) * (width / (5 * s));
+            for (let x = 0; x <= half; x++) set(Math.round(flip ? x0 - x : x0 + x), Math.round(y));
+        }
+    };
+    const bar = (x0, x1) => { for (let y = 3 * s; y < 13 * s; y++) for (let x = x0; x < x1; x++) set(Math.round(x), Math.round(y)); };
+    if (kind === 'play') triangle(5 * s, 8 * s);
+    else if (kind === 'pause') { bar(4 * s, 7 * s); bar(9 * s, 12 * s); }
+    else if (kind === 'next') { triangle(3 * s, 7 * s); bar(11 * s, 13 * s); }
+    else if (kind === 'prev') { triangle(12 * s, 7 * s, true); bar(3 * s, 5 * s); }
+    else if (kind === 'logo') { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const d = Math.hypot(x - size / 2 + 0.5, y - size / 2 + 0.5); if (d < size / 2 - 0.5 && d > size / 2 - 3 * s) set(x, y); } triangle(6 * s, 6 * s); }
+    return nativeImage.createFromBitmap(pixels, { width: size, height: size });
+}
+
+function updateThumbarButtons() {
+    if (process.platform !== 'win32' || !mainWindow || mainWindow.isDestroyed()) return;
+    const send = action => () => sendRemoteControlAction(action);
+    mainWindow.setThumbarButtons([
+        { tooltip: 'Anterior', icon: drawGlyph('prev'), click: send('prev') },
+        { tooltip: desktopState.playing ? 'Pausar' : 'Tocar', icon: drawGlyph(desktopState.playing ? 'pause' : 'play'), click: send('play-pause') },
+        { tooltip: 'Proxima', icon: drawGlyph('next'), click: send('next') }
+    ]);
+}
+
+function buildTrayMenu() {
+    return Menu.buildFromTemplate([
+        { label: desktopState.title ? desktopState.title.slice(0, 60) : 'Fluxo Music', enabled: false },
+        { type: 'separator' },
+        { label: desktopState.playing ? 'Pausar' : 'Tocar', click: () => sendRemoteControlAction('play-pause') },
+        { label: 'Proxima', click: () => sendRemoteControlAction('next') },
+        { label: 'Anterior', click: () => sendRemoteControlAction('prev') },
+        { type: 'separator' },
+        { label: 'Mostrar Fluxo', click: showMainWindow },
+        { label: 'Sair', click: () => { desktopState.quitting = true; app.quit(); } }
+    ]);
+}
+
+function syncTray() {
+    if (!desktopState.closeToTray) {
+        if (appTray) { appTray.destroy(); appTray = null; }
+        return;
+    }
+    if (!appTray) {
+        let icon = nativeImage.createFromPath(path.join(__dirname, 'icon.ico'));
+        if (icon.isEmpty()) icon = drawGlyph('logo', 32);
+        appTray = new Tray(icon.resize({ width: 16, height: 16 }));
+        appTray.on('click', showMainWindow);
+    }
+    appTray.setToolTip(desktopState.title ? `Fluxo Music - ${desktopState.title}`.slice(0, 120) : 'Fluxo Music');
+    appTray.setContextMenu(buildTrayMenu());
+}
+
+function bindDesktopIntegration(win) {
+    win.on('close', event => {
+        if (desktopState.closeToTray && !desktopState.quitting) {
+            event.preventDefault();
+            win.hide();
+        }
+    });
+    win.webContents.on('did-finish-load', () => {
+        updateThumbarButtons();
+        const code = desktopState.pendingInvite;
+        desktopState.pendingInvite = '';
+        if (code) setTimeout(() => deliverInvite(code), 400);
+    });
+}
+
+if (typeof app.requestSingleInstanceLock === 'function' && !app.requestSingleInstanceLock()) {
+    app.quit();
+} else {
+    app.on('second-instance', (event, argv) => {
+        showMainWindow();
+        deliverInvite(findInviteInArgs(argv));
+    });
+}
+app.on('open-url', (event, url) => {
+    event.preventDefault();
+    deliverInvite(parseInviteLink(url));
+});
+app.on('before-quit', () => { desktopState.quitting = true; });
+desktopState.pendingInvite = findInviteInArgs(process.argv);
+
+ipcMain.on('playback-state', (event, state) => {
+    const playing = state?.playing === true;
+    const title = String(state?.title || '').slice(0, 120);
+    publicPlayerState.playing = playing;
+    publicPlayerState.title = String(state?.trackTitle || '').slice(0, 160);
+    publicPlayerState.artist = String(state?.artist || '').slice(0, 120);
+    publicPlayerState.thumbnail = /^https:\/\//.test(String(state?.thumbnail || '')) ? String(state.thumbnail).slice(0, 600) : '';
+    publicPlayerState.upNext = cleanStateList(state?.upNext, 8);
+    publicPlayerState.requests = cleanStateList(state?.requests, 8);
+    if (playing === desktopState.playing && title === desktopState.title) return;
+    desktopState.playing = playing;
+    desktopState.title = title;
+    updateThumbarButtons();
+    if (appTray) syncTray();
+});
+
+ipcMain.on('desktop-settings', (event, settings) => {
+    desktopState.closeToTray = settings?.closeToTray === true;
+    syncTray();
+});
+
 app.whenReady().then(async () => {
+    // fluxo://sala/CODE opens the app on an invite. Only the installed app registers itself.
+    if (app.isPackaged && !app.isDefaultProtocolClient('fluxo')) app.setAsDefaultProtocolClient('fluxo');
     await startControlServer();
     warmupYtDlp();
     createWindow();
@@ -2679,6 +3202,13 @@ ipcMain.handle('app-info-get', () => ({
     pluginsPath: getPluginsDir()
 }));
 
+ipcMain.handle('cover-palette', async (event, url) => {
+    try {
+        return await getCoverPalette(url);
+    } catch (error) {
+        return { error: error.message || 'Nao foi possivel tirar as cores da capa.' };
+    }
+});
 ipcMain.handle('local-library-list', () => scanLocalLibrary());
 ipcMain.handle('local-library-open-folder', async () => {
     const root = getLocalLibraryRoot();

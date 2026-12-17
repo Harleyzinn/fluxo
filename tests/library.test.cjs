@@ -58,3 +58,29 @@ test('offline library lists audio files and never resolves paths outside its fol
         fs.rmSync(root, { recursive: true, force: true });
     }
 });
+
+test('cover palette keeps accents readable on its dark panel and refuses local addresses', () => {
+    const { run } = loadMain();
+    // 4x4 BGRA image: mostly deep red with some yellow.
+    const pixels = [];
+    for (let i = 0; i < 16; i++) pixels.push(...(i < 11 ? [30, 20, 200, 255] : [20, 210, 240, 255]));
+    const palette = run(`computeCoverPalette(Buffer.from(${JSON.stringify(pixels)}))`);
+    for (const key of ['bg', 'panel', 'text', 'muted', 'accent', 'second']) assert.match(palette[key], /^#[0-9a-f]{6}$/);
+    const hex = value => [1, 3, 5].map(i => parseInt(value.slice(i, i + 2), 16));
+    assert.ok(run(`contrastRatio(${JSON.stringify(hex(palette.accent))}, ${JSON.stringify(hex(palette.panel))})`) >= 4.5);
+    assert.ok(run(`contrastRatio(${JSON.stringify(hex(palette.text))}, ${JSON.stringify(hex(palette.panel))})`) >= 7);
+    for (const url of ['http://i.ytimg.com/a.jpg', 'https://127.0.0.1/a.jpg', 'https://localhost/a.jpg', 'https://[::1]/a.jpg', 'file:///etc/passwd']) {
+        assert.equal(run(`isPublicImageUrl(${JSON.stringify(url)})`), false, url);
+    }
+    assert.equal(run("isPublicImageUrl('https://i.ytimg.com/vi/x/hqdefault.jpg')"), true);
+});
+
+test('invite links only accept fluxo://sala/CODE and fluxo://join/CODE', () => {
+    const { run } = loadMain();
+    assert.equal(run("parseInviteLink('fluxo://sala/abcd')"), 'ABCD');
+    assert.equal(run("parseInviteLink('fluxo://join/X9Z1/')"), 'X9Z1');
+    for (const bad of ['https://sala/ABCD', 'fluxo://sala/AB', 'fluxo://sala/ABCD/extra', 'fluxo://theme/ABCD', 'fluxo://sala/<img>', 'nada']) {
+        assert.equal(run(`parseInviteLink(${JSON.stringify(bad)})`), '', bad);
+    }
+    assert.equal(run("findInviteInArgs(['app.exe', '--flag', 'fluxo://sala/QWER'])"), 'QWER');
+});

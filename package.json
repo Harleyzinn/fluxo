@@ -26,6 +26,7 @@
     "electron-updater": "^6.1.1",
     "express": "^4.19.2",
     "hls.js": "^1.6.16",
+    "qrcode": "^1.5.4",
     "yt-dlp-exec": "^1.0.2",
     "yt-search": "^2.10.4"
   },
@@ -52,6 +53,8 @@
       "preload.js",
       "script.js",
       "themes-registry.js",
+      "themes-meta.js",
+      "desktop/**/*",
       "index.html",
       "style.css",
       "themes-collection.css",
@@ -95,6 +98,14 @@
     "publish": {
       "provider": "generic",
       "url": "https://github.com/Harleyzinn/fluxo/releases/latest/download/"
-    }
+    },
+    "protocols": [
+      {
+        "name": "Fluxo Music",
+        "schemes": [
+          "fluxo"
+        ]
+      }
+    ]
   }
 }
