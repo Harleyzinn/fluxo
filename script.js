@@ -353,6 +353,20 @@ function isQueueViewActive() {
     return document.getElementById('btnQueueView')?.classList.contains('active');
 }
 
+// Builds a CSS url() for covers. Imported backups, shared rooms and providers
+// supply these strings, so only image-capable schemes pass and quotes are escaped.
+function cssImageUrl(value) {
+    let raw = String(value ?? '').trim();
+    if (raw.startsWith('//')) raw = `https:${raw}`;
+    if (!raw || !/^(https?:|data:image\/|blob:|file:)/i.test(raw)) return '';
+    return `url("${raw.replace(/["\\\n\r\f]/g, char => `\\${char.charCodeAt(0).toString(16)} `)}")`;
+}
+
+function cssImageStyle(value) {
+    const url = cssImageUrl(value);
+    return url ? escapeHtml(`background-image:${url};`) : '';
+}
+
 function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;',
@@ -858,7 +872,7 @@ function renderSessionQueueList(sharedQueue = queue, played = sessionPlayedTrack
         queueBox.innerHTML = normalizedQueue.length ? normalizedQueue.map((track, index) => `
             <div class="mp-track-row ${index === currentIndex ? 'active' : ''} ${getSessionTrackKey(track) === sessionPinnedTrackKey ? 'pinned' : ''}">
                 <span class="mp-track-index">${index + 1}</span>
-                <div class="mp-track-thumb" style="background-image:url('${escapeHtml(track.thumbnail || '')}')"></div>
+                <div class="mp-track-thumb" style="${cssImageStyle(track.thumbnail || '')}"></div>
                 <div class="mp-track-copy">
                     <strong>${escapeHtml(track.title || 'Faixa')}</strong>
                     <span>${escapeHtml(track.artist || 'Desconhecido')}${track.requestedBy ? ` - por ${escapeHtml(track.requestedBy)}` : ''}</span>
@@ -1044,6 +1058,19 @@ menuButtons.forEach(btn => {
 // ========================================================
 // SISTEMA DE TEMAS
 // ========================================================
+const FLUXO_THEMES_NEW_IN = '3.9.36';
+const VOLUME_FIVE_THEMES = [
+    { id: 'vinyl', name: 'Lado B / Listening Lounge', desc: 'Gabinete de nogueira, capa em forma de disco e luz quente de bar.', icon: 'ph-vinyl-record', category: 'music', colors: ['#30241d', '#f1e6d2', '#e3a857'] },
+    { id: 'aurora', name: 'Aurora Boreal / Polar Night', desc: 'Faixa de horizonte no topo e costura de aurora sobre o player.', icon: 'ph-mountains', category: 'mood', colors: ['#121d2e', '#5fe0b0', '#b590f0'] },
+    { id: 'vaporwave', name: 'Plaza 1995 / Vaporwave', desc: 'Diretorio de shopping no rodape, xadrez e sombras pastel.', icon: 'ph-storefront', category: 'design', colors: ['#fdf1f7', '#167f86', '#c2367a'] },
+    { id: 'zen', name: 'Jardim Zen / Karesansui', desc: 'Areia rastelada, indice centralizado e linhas largas e calmas.', icon: 'ph-leaf', category: 'mood', colors: ['#f2ede2', '#4d6b45', '#a04f37'] },
+    { id: 'drafting', name: 'Planta Tecnica / Folha A1', desc: 'Grade de desenho tecnico, folhas numeradas e cotas tracejadas.', icon: 'ph-ruler', category: 'design', colors: ['#16467a', '#ffffff', '#ffd36b'] },
+    { id: 'noir', name: 'Noir / Chuva de Neon', desc: 'Asfalto molhado, letreiro ambar e chuva sobre o deck.', icon: 'ph-cloud-rain', category: 'cinema', colors: ['#17181e', '#ffb347', '#ff5f7a'] },
+    { id: 'riso', name: 'Zine Press / Risografia', desc: 'Impressao em duas cores, registro desalinhado e indice em blocos.', icon: 'ph-printer', category: 'design', colors: ['#fbf8f1', '#c4246c', '#1d5fae'] },
+    { id: 'amber', name: 'Phosphor 84 / Terminal Ambar', desc: 'Monitor monocromatico ambar com linhas de varredura suaves.', icon: 'ph-terminal-window', category: 'design', colors: ['#1b1104', '#ffb000', '#ff7a1a'] },
+    { id: 'abyss', name: 'Oceano Abissal / Bioluminescencia', desc: 'Aguas profundas, capsulas arredondadas e bordas que brilham.', icon: 'ph-drop', category: 'mood', colors: ['#08182a', '#3ef0e1', '#f26bd3'] },
+    { id: 'tropicalia', name: 'Tropicalia / Verao 68', desc: 'Cartaz tropicalista: faixas verde, amarelo, laranja e azul.', icon: 'ph-sun-horizon', category: 'music', colors: ['#fffaea', '#1f7a3d', '#d2541c'] }
+];
 const VOLUME_FOUR_THEMES = [
     { id: 'megaman', name: 'Mega Man / Stage Select', desc: 'Laboratorio Light. Selecione sua proxima fase.', icon: 'ph-cpu', category: 'games', colors: ['#e1edf3', '#155e9a', '#a72e42'] },
     { id: 'silenthill', name: 'Silent Hill / Missing Signal', desc: 'Uma frequencia perdida na neblina.', icon: 'ph-radio', category: 'games', colors: ['#d4d9d4', '#303a36', '#7f353a'] },
@@ -1085,7 +1112,8 @@ const COLLECTION_THEMES = [
     { id: 'bauhaus', name: 'Bauhaus / Form & Sound', desc: 'Dessau, 1926. Estudos de forma e ritmo.', icon: 'ph-shapes' },
     ...VOLUME_TWO_THEMES,
     ...VOLUME_THREE_THEMES,
-    ...VOLUME_FOUR_THEMES
+    ...VOLUME_FOUR_THEMES,
+    ...VOLUME_FIVE_THEMES
 ];
 
 function applyThemeClass(themeId) {
@@ -1100,6 +1128,7 @@ function applyThemeClass(themeId) {
     document.body.classList.toggle('volume-two-theme', VOLUME_TWO_THEMES.some(theme => theme.id === themeId));
     document.body.classList.toggle('volume-three-theme', VOLUME_THREE_THEMES.some(theme => theme.id === themeId));
     document.body.classList.toggle('volume-four-theme', VOLUME_FOUR_THEMES.some(theme => theme.id === themeId));
+    document.body.classList.toggle('volume-five-theme', VOLUME_FIVE_THEMES.some(theme => theme.id === themeId));
 }
 
 const savedTheme = localStorage.getItem('fluxo_theme') || 'default';
@@ -1117,7 +1146,17 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '3.9.35', date: '17/10/2026', title: 'Novas identidades e importacao Spotify revisada', badge: 'Atual',
+        version: '3.9.36', date: '17/12/2026', title: 'Dez temas originais, tema aleatorio e correcoes de seguranca', badge: 'Atual',
+        items: [
+            'Dez novos temas: Lado B, Aurora Boreal, Plaza 1995, Jardim Zen, Planta Tecnica, Noir, Zine Press, Phosphor 84, Oceano Abissal e Tropicalia. Sao 92 temas desktop.',
+            'Novas composicoes: gabinete lateral direito, horizonte no topo, diretorio no rodape, folhas numeradas e indice em blocos, com festa, equalizador, mini-player, widget e OBS.',
+            'Pagina de temas ganha botao de tema aleatorio e filtros Musica e Atmosferas; escolher um tema ou favoritar nao faz mais a lista pular para outro ponto.',
+            'Seguranca: nomes, titulos e mensagens de convidados da sala e capas de backups importados deixam de ser interpretados como codigo.',
+            'Capas da biblioteca param de alternar depois que a lista e redesenhada e voltam ao icone quando a playlist nao tem capa.'
+        ]
+    },
+    {
+        version: '3.9.35', date: '17/10/2026', title: 'Novas identidades e importacao Spotify revisada', badge: 'Anterior',
         items: [
             'Sete novos temas: Mega Man, Silent Hill, Sailor Moon, Akira, Dune, Airband e Swiss Studio. Sao 82 temas desktop.',
             'Novos layouts de navegacao, listas e player, com skins para festa, equalizador, mini-player, widget e OBS.',
@@ -1588,6 +1627,7 @@ const FLUXO_CHANGELOG = [
         ]
     }
 ];
+const FLUXO_VERSION = FLUXO_CHANGELOG[0].version;
 
 function flattenChangelogText() {
     return FLUXO_CHANGELOG.map(entry => {
@@ -1758,14 +1798,14 @@ function renderDonationsPanel() {
 
 function renderChangelog() {
     panelTitle.innerText = 'CHANGELOG DO FLUXO';
-    queueCounter.innerText = 'v3.9.35';
+    queueCounter.innerText = `v${FLUXO_VERSION}`;
     resultsList.innerHTML = `
         <li class="changelog-root">
             <section class="changelog-hero">
                 <div class="changelog-hero-icon"><i class="ph ph-scroll"></i></div>
                 <div>
                     <span class="changelog-kicker">Historico de mudancas</span>
-                    <h2>Fluxo Music 3.9.35</h2>
+                    <h2>Fluxo Music ${FLUXO_VERSION}</h2>
                     <p>Resumo das mudancas recentes do player, interface, updater, Discord RPC, busca, temas e recursos principais.</p>
                 </div>
                 <button class="btn-confirm changelog-copy" id="btnCopyChangelog"><i class="ph ph-copy"></i> COPIAR</button>
@@ -1842,12 +1882,15 @@ function renderThemes() {
             <select id="themeCategory" class="inline-input" aria-label="Filtrar temas">
                 <option value="all">Todos os temas</option>
                 <option value="favorites">Favoritos</option>
-                <option value="new">Novos na 3.9.35</option>
+                <option value="new">Novos na ${FLUXO_THEMES_NEW_IN}</option>
                 <option value="games">Jogos</option>
                 <option value="anime">Animes e mangas</option>
                 <option value="cinema">Cinema</option>
-                <option value="design">Design e musica</option>
+                <option value="design">Design</option>
+                <option value="music">Musica</option>
+                <option value="mood">Atmosferas</option>
             </select>
+            <button class="btn-action theme-random-button" id="btnRandomTheme" title="Aplicar um tema aleatorio da lista filtrada" aria-label="Tema aleatorio"><i class="ph ph-shuffle"></i></button>
         </li>
     `;
 
@@ -1915,17 +1958,38 @@ function renderThemes() {
     const themeCategory = document.getElementById('themeCategory');
     if ([...themeCategory.options].some(option => option.value === previousCategory)) themeCategory.value = previousCategory;
 
+    // Theme switches change row heights and the list is rebuilt, so the
+    // clicked row is pinned to the same spot on screen instead of a scrollTop.
+    const findThemeScroller = () => {
+        for (let el = resultsList; el && el !== document.body; el = el.parentElement) {
+            if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el;
+        }
+        return null;
+    };
+    const captureThemeAnchor = (themeId) => {
+        const row = resultsList.querySelector(`[data-theme-id="${CSS.escape(themeId)}"]`);
+        return row ? { themeId, top: row.getBoundingClientRect().top } : null;
+    };
+    const restoreThemeAnchor = (anchor) => {
+        const scroller = findThemeScroller();
+        const row = anchor && resultsList.querySelector(`[data-theme-id="${CSS.escape(anchor.themeId)}"]`);
+        if (scroller && row) scroller.scrollTop += row.getBoundingClientRect().top - anchor.top;
+    };
+
     const renderThemeResults = () => {
         const query = normalizeThemeFilter(document.getElementById('themeSearchInput')?.value || '');
         const activeTheme = localStorage.getItem('fluxo_theme') || 'default';
         const favorites = new Set(readStoredArray('fluxo_theme_favorites').filter(id => typeof id === 'string'));
         const category = themeCategory.value;
 
+        // Rebuilding empties the list for a moment, which clamps the scroll to zero.
+        const scroller = findThemeScroller();
+        const previousScrollTop = scroller?.scrollTop || 0;
         resultsList.querySelectorAll('.theme-result-item, .theme-empty-result').forEach(item => item.remove());
         const filteredThemes = themes.filter(theme => {
             const haystack = normalizeThemeFilter(`${theme.id} ${theme.name} ${theme.desc}`);
             const group = theme.category || (gameThemes.has(theme.id) ? 'games' : animeThemes.has(theme.id) ? 'anime' : theme.id === 'tron' ? 'cinema' : 'design');
-            const inCategory = category === 'all' || (category === 'favorites' ? favorites.has(theme.id) : category === 'new' ? VOLUME_FOUR_THEMES.some(item => item.id === theme.id) : group === category);
+            const inCategory = category === 'all' || (category === 'favorites' ? favorites.has(theme.id) : category === 'new' ? VOLUME_FIVE_THEMES.some(item => item.id === theme.id) : group === category);
             return inCategory && (!query || haystack.includes(query));
         });
 
@@ -1957,20 +2021,27 @@ function renderThemes() {
                 <button class="btn theme-favorite-button ${favorites.has(theme.id) ? 'active' : ''}" title="${favorites.has(theme.id) ? 'Remover tema dos favoritos' : 'Favoritar tema'}" aria-label="${favorites.has(theme.id) ? 'Remover' : 'Favoritar'} ${escapeHtml(theme.name)}" aria-pressed="${favorites.has(theme.id)}"><i class="ph ph-star"></i></button>
             `;
             li.querySelector('.theme-select-button').addEventListener('click', () => {
+                const anchor = captureThemeAnchor(theme.id);
                 applyThemeClass(theme.id);
                 localStorage.setItem('fluxo_theme', theme.id);
                 updateNowPlayingWidget();
                 renderThemeResults();
+                restoreThemeAnchor(anchor);
             });
             li.querySelector('.theme-favorite-button').addEventListener('click', () => {
+                const anchor = captureThemeAnchor(theme.id);
                 if (favorites.has(theme.id)) favorites.delete(theme.id);
                 else favorites.add(theme.id);
                 localStorage.setItem('fluxo_theme_favorites', JSON.stringify([...favorites]));
                 renderThemeResults();
+                restoreThemeAnchor(anchor);
             });
             resultsList.appendChild(li);
         });
+        if (scroller) scroller.scrollTop = previousScrollTop;
+        lastFilteredThemes = filteredThemes;
     };
+    let lastFilteredThemes = [];
 
     const themeSearchInput = document.getElementById('themeSearchInput');
     themeSearchInput?.addEventListener('input', renderThemeResults);
@@ -1979,6 +2050,17 @@ function renderThemes() {
         localStorage.setItem('fluxo_theme_filter', themeCategory.value);
         renderThemeResults();
     });
+    document.getElementById('btnRandomTheme').onclick = () => {
+        const activeTheme = localStorage.getItem('fluxo_theme') || 'default';
+        const pool = lastFilteredThemes.filter(theme => theme.id !== activeTheme);
+        if (!pool.length) return;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        applyThemeClass(picked.id);
+        localStorage.setItem('fluxo_theme', picked.id);
+        updateNowPlayingWidget();
+        renderThemeResults();
+        resultsList.querySelector(`[data-theme-id="${CSS.escape(picked.id)}"]`)?.scrollIntoView({ block: 'nearest' });
+    };
     document.getElementById('btnClearThemeSearch').onclick = () => {
         themeSearchInput.value = '';
         renderThemeResults();
@@ -3981,7 +4063,7 @@ async function applyRemoteSessionPlayback(data) {
         if (!isCurrent()) return;
         titleEl.innerText = `SINCRO: ${track.title}`;
         artistEl.innerText = track.artist;
-        coverEl.style.backgroundImage = track.thumbnail ? `url('${track.thumbnail}')` : '';
+        coverEl.style.backgroundImage = track.thumbnail ? cssImageUrl(track.thumbnail) : '';
         coverIcon.style.display = track.thumbnail ? 'none' : 'block';
         setVideoUiState(mode !== 'audio');
         try {
@@ -4054,7 +4136,10 @@ function setupRoomListeners() {
                     const item = document.createElement('div');
                     item.className = "result-item";
                     item.style.padding = "12px";
-                    item.innerHTML = `<div><i class="ph ph-user-plus"></i> ${reqs[uid].name}</div><div style="display:flex; gap:10px;"><button class="btn-confirm" onclick="acceptEntry('${uid}')">ACEITAR</button><button class="btn-abort" onclick="rejectEntry('${uid}')">RECUSAR</button></div>`;
+                    // Guest-controlled values: escape text and bind ids in JS, never inline handlers.
+                    item.innerHTML = `<div><i class="ph ph-user-plus"></i> ${escapeHtml(reqs[uid].name || 'Convidado')}</div><div style="display:flex; gap:10px;"><button class="btn-confirm">ACEITAR</button><button class="btn-abort">RECUSAR</button></div>`;
+                    item.querySelector('.btn-confirm').addEventListener('click', () => acceptEntry(uid));
+                    item.querySelector('.btn-abort').addEventListener('click', () => rejectEntry(uid));
                     list.appendChild(item);
                     if(!document.querySelector('.mp-tab[data-target="mp-entry"]').classList.contains('active')) document.getElementById('entryBadge').style.display = 'inline';
                 }
@@ -4072,7 +4157,11 @@ function setupRoomListeners() {
                     pendingCount++;
                     const item = document.createElement('div');
                     item.className = "result-item";
-                    item.innerHTML = `<div class="result-info"><span>${reqs[rid].track.title}</span><br><small>Por: ${reqs[rid].sender} - "${reqs[rid].message}"</small></div><div style="display:flex; gap:10px;"><button class="btn-confirm" onclick="acceptMusic('${rid}')">ADD</button><button class="btn-abort" onclick="rejectMusic('${rid}')">X</button></div>`;
+                    const request = reqs[rid];
+                    const message = request.message ? ` - "${escapeHtml(request.message)}"` : '';
+                    item.innerHTML = `<div class="result-info"><span>${escapeHtml(normalizeTrack(request.track)?.title || 'Faixa sem titulo')}</span><br><small>Por: ${escapeHtml(request.sender || 'Convidado')}${message}</small></div><div style="display:flex; gap:10px;"><button class="btn-confirm">ADD</button><button class="btn-abort">X</button></div>`;
+                    item.querySelector('.btn-confirm').addEventListener('click', () => acceptMusic(rid));
+                    item.querySelector('.btn-abort').addEventListener('click', () => rejectMusic(rid));
                     list.appendChild(item);
                 }
             });
@@ -4104,9 +4193,10 @@ function setupRoomListeners() {
             list.innerHTML = userEntries.length ? userEntries.map(([uid, user]) => `
                 <li class="mp-user-row">
                     <div><i class="ph ${user.isHost ? 'ph-crown-simple' : 'ph-user'}"></i><span>${escapeHtml(user.name || 'USER')}</span>${user.isHost ? '<small>HOST</small>' : ''}</div>
-                    ${isHost && uid !== myUid ? `<button class="btn-abort" onclick="kickUser('${uid}')">KICK</button>` : ''}
+                    ${isHost && uid !== myUid ? `<button class="btn-abort mp-kick-btn" data-uid="${escapeHtml(uid)}">KICK</button>` : ''}
                 </li>
             `).join('') : '<li class="mp-empty">Nenhum membro listado.</li>';
+            list.querySelectorAll('.mp-kick-btn').forEach(button => button.addEventListener('click', () => kickUser(button.dataset.uid)));
         }
     }, error => handleMultiplayerFirebaseError(error, 'ler membros da sala'));
 
@@ -4521,14 +4611,14 @@ async function executeSearch() {
                 const li = document.createElement('li'); li.className = 'result-item';
                 
                 li.innerHTML = `
-                    <div class="result-thumb" style="background-image:url('${t.thumbnail}'); position: relative; cursor: pointer;">
+                    <div class="result-thumb" style="${cssImageStyle(t.thumbnail)} position: relative; cursor: pointer;">
                         <div class="preview-overlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.6); opacity:0; transition:0.2s; border-radius:inherit;">
                             <i class="ph ph-play-circle btn-preview" style="font-size:2rem; color:var(--neon-cyan);"></i>
                         </div>
                     </div>
                     <div class="result-info" style="cursor:pointer; flex:1;">
-                        <span class="result-title">${t.title}</span><br>
-                        <span class="result-artist" style="font-size:0.8rem; color:var(--text-muted);">${t.artist || 'Desconhecido'}</span>
+                        <span class="result-title">${escapeHtml(t.title)}</span><br>
+                        <span class="result-artist" style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(t.artist || 'Desconhecido')}</span>
                     </div>
                     
                     ${getFavoriteButtonHtml(t)}
@@ -5030,7 +5120,7 @@ async function loadAndPlayTrack(index, options = {}) {
     
     titleEl.innerText = t.title;
     artistEl.innerText = 'Resolvendo stream...';
-    coverEl.style.backgroundImage = t.thumbnail ? `url('${t.thumbnail}')` : '';
+    coverEl.style.backgroundImage = t.thumbnail ? cssImageUrl(t.thumbnail) : '';
     coverIcon.style.display = t.thumbnail ? 'none' : 'block';
     audioPlayer.dataset.id = t.id; 
 
@@ -5085,7 +5175,7 @@ async function loadAndPlayTrack(index, options = {}) {
     // Renderiza a Capa no Disco Giratório do Modo Festa
     if (document.body.classList.contains('party-mode')) {
         const maskedCover = document.getElementById('maskedCover');
-        if(maskedCover) maskedCover.style.backgroundImage = `url('${t.thumbnail}')`;
+        if(maskedCover) maskedCover.style.backgroundImage = cssImageUrl(t.thumbnail);
     }
 
     const targetVolume = getTargetVolume();
@@ -5381,10 +5471,10 @@ document.getElementById('btnHistory').onclick = () => {
     playHistory.forEach((t, i) => {
         const li = document.createElement('li'); li.className = 'result-item';
         li.innerHTML = `
-            <div class="result-thumb" style="background-image:url('${t.thumbnail}'); position: relative;"></div>
+            <div class="result-thumb" style="${cssImageStyle(t.thumbnail)} position: relative;"></div>
             <div class="result-info" style="flex:1;">
-                <span class="result-title">${t.title}</span><br>
-                <span class="result-artist" style="font-size:0.8rem; color:var(--text-muted);">${t.artist}</span>
+                <span class="result-title">${escapeHtml(t.title)}</span><br>
+                <span class="result-artist" style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(t.artist)}</span>
             </div>
             <button class="btn-action btn-download" title="Descarregar Áudio" style="margin-left: 10px; padding: 10px;"><i class="ph ph-download-simple"></i></button>
             <button class="btn-action btn-radio-seed" title="Criar radio desta musica" style="margin-left: 10px; padding: 10px;"><i class="ph ph-broadcast"></i></button>
@@ -5495,7 +5585,7 @@ function renderHistoryCalendarPanel(selectedDate = '') {
         const li = document.createElement('li');
         li.className = 'result-item';
         li.innerHTML = `
-            <div class="result-thumb" style="background-image:url('${t.thumbnail || ''}'); position: relative;"></div>
+            <div class="result-thumb" style="${cssImageStyle(t.thumbnail || '')} position: relative;"></div>
             <div class="result-info" style="flex:1;">
                 <span class="result-title">${escapeHtml(t.title)}</span>
                 <span class="result-artist">${escapeHtml(t.artist)} - ${new Date(track.playedAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
@@ -5543,7 +5633,7 @@ function renderFavoritesPanel() {
         const li = document.createElement('li');
         li.className = 'result-item';
         li.innerHTML = `
-            <div class="result-thumb" style="background-image:url('${t.thumbnail || ''}')"></div>
+            <div class="result-thumb" style="${cssImageStyle(t.thumbnail || '')}"></div>
             <div class="result-info">
                 <span class="result-title">${escapeHtml(t.title)}</span>
                 <span class="result-artist">${escapeHtml(t.artist)}</span>
@@ -5644,7 +5734,8 @@ async function refreshDiagnosticsPanel() {
 
 function getReleaseAssistantText() {
     const selected = [
-        'Fluxo Music 3.9.35 traz sete novos temas e importacao revisada do Spotify com selecao de faixas, capas e artistas.',
+        `Fluxo Music ${FLUXO_VERSION} traz dez temas originais, tema aleatorio e correcoes de seguranca na sala compartilhada e em backups importados.`,
+        'Importacao Spotify de musica, album e playlist publica com selecao de faixas, capas e artistas.',
         'Busca cancelavel e diagnostico real dos servicos, sem apagar suas playlists ao limpar o cache.',
         'Importacao seletiva para playlists do YouTube com marcar tudo, limpar, inverter, importar selecionadas, importar tudo e salvar selecionadas.',
         'Playlists do YouTube deixaram de ter limite artificial de 200 musicas e agora usam yt-dlp completo antes do fallback parcial.',
@@ -5735,7 +5826,7 @@ function getReleaseAssistantText() {
         'Tocar a seguir, playlist por duracao, modo foco, modo DJ experimental e transicao por BPM estimado.',
         'Discord RPC revisado com teste manual e estado de conexao.'
     ];
-    return `Fluxo Music 3.9.35\n\nNovidades:\n${selected.map(item => `- ${item}`).join('\n')}\n\nChangelog base:\n${flattenChangelogText()}`;
+    return `Fluxo Music ${FLUXO_VERSION}\n\nNovidades:\n${selected.map(item => `- ${item}`).join('\n')}\n\nChangelog base:\n${flattenChangelogText()}`;
 }
 
 function renderPlaylistTrashPanel() {
@@ -5807,13 +5898,13 @@ function renderDjPanel() {
         <li class="dj-shell">
             <section class="dj-deck">
                 <span class="changelog-kicker">Deck A - principal</span>
-                <div class="dj-cover" style="background-image:url('${current?.thumbnail || ''}')"></div>
+                <div class="dj-cover" style="${cssImageStyle(current?.thumbnail || '')}"></div>
                 <h3>${escapeHtml(current?.title || 'Nada tocando')}</h3>
                 <p>${escapeHtml(current?.artist || 'Fluxo')}</p>
             </section>
             <section class="dj-deck">
                 <span class="changelog-kicker">Deck B - independente</span>
-                <div class="dj-cover" style="background-image:url('${next?.thumbnail || ''}')"></div>
+                <div class="dj-cover" style="${cssImageStyle(next?.thumbnail || '')}"></div>
                 <h3>${escapeHtml(next?.title || 'Sem proxima faixa')}</h3>
                 <p>${escapeHtml(next?.artist || 'Adicione musicas na fila')}</p>
                 <select class="inline-input dj-deck-select" id="djDeckBSelect">${deckBOptions || '<option>Sem fila</option>'}</select>
@@ -6014,7 +6105,7 @@ function renderMusicInboxPanel() {
         li.className = 'result-item inbox-item';
         li.dataset.key = getTrackKey(normalized);
         li.innerHTML = `
-            <div class="result-thumb" style="background-image:url('${escapeHtml(normalized.thumbnail || '')}')"></div>
+            <div class="result-thumb" style="${cssImageStyle(normalized.thumbnail || '')}"></div>
             <div class="result-info">
                 <span class="result-title">${escapeHtml(normalized.title)}</span><br>
                 <span class="result-artist">${escapeHtml(normalized.artist || 'Desconhecido')} - ${escapeHtml(track.inboxSource || 'inbox')} - ${formatDateTime(track.inboxAddedAt)}</span>
@@ -6062,7 +6153,7 @@ function renderMusicAnalysisPanel() {
                 <div class="lab-card-head"><i class="ph ph-metronome"></i><h3>Faixa atual</h3></div>
                 ${current ? `
                     <div class="analysis-current">
-                        <div class="result-thumb" style="background-image:url('${escapeHtml(current.thumbnail || '')}')"></div>
+                        <div class="result-thumb" style="${cssImageStyle(current.thumbnail || '')}"></div>
                         <div>
                             <strong>${escapeHtml(current.title)}</strong>
                             <span>${escapeHtml(current.artist || 'Desconhecido')}</span>
@@ -7851,7 +7942,7 @@ document.getElementById('btnLibrary').onclick = () => {
         const li = document.createElement('li'); li.className = `result-item ${isLibraryCompact ? 'library-compact-item' : ''}`;
         
         const firstCover = pl.cover || (pl.tracks.length > 0 ? pl.tracks[0].thumbnail : '');
-        const bgStyle = firstCover ? `background-image:url('${firstCover}'); background-size: cover;` : '';
+        const bgStyle = firstCover ? `${cssImageStyle(firstCover)} background-size: cover;` : '';
         
         li.innerHTML = `
             <div class="result-thumb" style="${bgStyle}; transition: 0.3s;">
@@ -7871,13 +7962,18 @@ document.getElementById('btnLibrary').onclick = () => {
         let hoverInterval;
         let coverIndex = 0;
 
+        // The list is re-rendered while hovering (deletes, imports), which
+        // removes the node without a mouseleave: stop the cycle once detached.
+        const coverTracks = pl.tracks.filter(track => cssImageUrl(track?.thumbnail));
         thumb.onmouseenter = () => {
-            if(pl.tracks.length > 1) {
+            clearInterval(hoverInterval);
+            if (coverTracks.length > 1) {
                 hoverInterval = setInterval(() => {
-                    coverIndex = (coverIndex + 1) % pl.tracks.length;
-                    thumb.style.backgroundImage = `url('${pl.tracks[coverIndex].thumbnail}')`;
-                    thumb.innerHTML = ''; 
-                }, 800); 
+                    if (!thumb.isConnected) { clearInterval(hoverInterval); return; }
+                    coverIndex = (coverIndex + 1) % coverTracks.length;
+                    thumb.style.backgroundImage = cssImageUrl(coverTracks[coverIndex].thumbnail);
+                    thumb.innerHTML = '';
+                }, 800);
             }
         };
 
@@ -7885,7 +7981,10 @@ document.getElementById('btnLibrary').onclick = () => {
             clearInterval(hoverInterval);
             coverIndex = 0;
             if(firstCover) {
-                thumb.style.backgroundImage = `url('${firstCover}')`;
+                thumb.style.backgroundImage = cssImageUrl(firstCover);
+            } else {
+                thumb.style.backgroundImage = '';
+                thumb.innerHTML = '<i class="ph ph-folder-music"></i>';
             }
         };
 
@@ -8036,10 +8135,10 @@ function renderPlaylistPreview(playlist) {
         const item = document.createElement('li'); item.className = 'result-item';
         item.innerHTML = `
             <div style="width:30px; color:var(--text-muted); font-weight:bold;">${i+1}.</div>
-            <div class="result-thumb" style="background-image:url('${t.thumbnail}'); width: 40px; height: 40px; margin-right: 15px; border-radius: var(--item-radius);"></div>
+            <div class="result-thumb" style="${cssImageStyle(t.thumbnail)} width: 40px; height: 40px; margin-right: 15px; border-radius: var(--item-radius);"></div>
             <div class="result-info">
-                <span class="result-title">${t.title}</span><br>
-                <span class="result-artist" style="font-size:0.8rem; color:var(--text-muted);">${t.artist}</span>
+                <span class="result-title">${escapeHtml(t.title)}</span><br>
+                <span class="result-artist" style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(t.artist)}</span>
             </div>
             ${getFavoriteButtonHtml(t)}
             <button class="btn-action btn-play-next-single" title="Tocar a seguir" style="padding: 8px 15px;"><i class="ph ph-arrow-bend-down-right"></i></button>
@@ -8287,7 +8386,7 @@ document.getElementById('btnQueueView').onclick = () => {
         li.innerHTML = `
             <div class="drag-handle" title="Segure para arrastar"><i class="ph ph-dots-six-vertical"></i></div>
             <div style="width:30px; margin-left: 5px;">${i+1}.</div>
-            <div class="result-info"><span style="color: ${i === currentIndex ? 'var(--neon-cyan)' : 'inherit'}">${t.title}</span></div>
+            <div class="result-info"><span style="color: ${i === currentIndex ? 'var(--neon-cyan)' : 'inherit'}">${escapeHtml(t.title)}</span></div>
             ${getFavoriteButtonHtml(t)}
             <button class="btn-action btn-radio-seed" title="Criar radio desta musica"><i class="ph ph-broadcast"></i></button>
             <button class="btn-abort">X</button>

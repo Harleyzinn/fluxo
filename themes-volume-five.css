@@ -1,0 +1,235 @@
+/* Volume Five: original moods and print/hardware studies. Each theme keeps the
+   shared collection base and only changes composition, palette and texture. */
+/* Theme picker: the shuffle button sits beside the category filter. */
+.theme-search-row { grid-template-columns:minmax(0,1fr) 190px 44px; }
+.theme-random-button { width:44px; min-width:0; padding:0; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+@media (max-width:950px) { .theme-search-row { grid-template-columns:minmax(0,1fr) 44px; } .theme-search-row .theme-search-box { grid-column:1/-1; } }
+
+body.volume-five-theme .sidebar-donate { background:transparent; box-shadow:none; border-radius:var(--item-radius); }
+body.volume-five-theme .btn:hover { text-shadow:none; }
+body.volume-five-theme .eq-band-value { font-variant-numeric:tabular-nums; }
+
+/* Lado B: walnut cabinet on the right, the cover becomes a record label. */
+body.theme-vinyl { --bg-base:#231a15; --bg-panel:#30241d; --text-main:#f1e6d2; --text-muted:#c2ae93; --neon-cyan:#e3a857; --neon-pink:#d9705a; --neon-purple:#9fb38a; --theme-line:#5c4636; --global-font:Georgia,serif; --collection-label:'LADO B / LISTENING LOUNGE'; --item-radius:2px; }
+body.theme-vinyl .sidebar { order:2; width:196px; border-right:0; border-left:10px solid #4a3527; background:repeating-linear-gradient(90deg,#30241d 0 6px,#2b2019 6px 7px); }
+body.theme-vinyl .brand { font-style:italic; border-bottom:1px solid #5c4636; }
+body.theme-vinyl .sidebar-btn { border:0; border-bottom:1px solid #5c4636; font-size:.8rem; }
+body.theme-vinyl .sidebar-btn.active { color:#231a15; background:#e3a857; }
+body.theme-vinyl .panel-header { font-style:italic; border-bottom:3px double #5c4636; }
+body.theme-vinyl .result-item { border-bottom:1px solid #5c4636; }
+body.theme-vinyl .player-deck { border-top:10px solid #4a3527; background:#30241d; }
+body.theme-vinyl .np-cover:not(.video-active) { border-radius:50%; border:6px solid #120d0a; box-shadow:0 0 0 2px #5c4636, inset 0 0 0 18px rgba(0,0,0,.35); }
+body.theme-vinyl .deck-media-center { border-radius:40px; border:1px solid #5c4636; background:#231a15; }
+body.theme-vinyl .eq-band { border:0; border-radius:40px 40px 2px 2px; border-top:5px solid #e3a857; }
+body.theme-vinyl .eq-card { border:0; border-left:4px solid #d9705a; }
+
+/* Polar Night: a horizon strip on top and a thin aurora seam over the deck. */
+body.theme-aurora { --bg-base:#0b1320; --bg-panel:#121d2e; --text-main:#e5eef6; --text-muted:#9fb3c6; --neon-cyan:#5fe0b0; --neon-pink:#b590f0; --neon-purple:#6bb8ef; --theme-line:#2b3d55; --global-font:'Outfit',Arial,sans-serif; --collection-label:'AURORA BOREAL / POLAR NIGHT'; --item-radius:10px; }
+body.theme-aurora:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
+body.theme-aurora .sidebar { width:100%; height:146px; flex-direction:row; border-right:0; border-bottom:3px solid transparent; border-image:linear-gradient(90deg,#5fe0b0,#6bb8ef,#b590f0) 1; }
+body.theme-aurora .brand { width:174px; flex-shrink:0; align-self:center; font-weight:300; letter-spacing:.06em; }
+body.theme-aurora .sidebar-menu { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-content:start; gap:4px; padding:8px; }
+body.theme-aurora .sidebar-btn { min-height:34px; padding:6px; border:0; border-radius:10px; font-size:.67rem; }
+body.theme-aurora .sidebar-btn.active { background:linear-gradient(120deg,#5fe0b0,#6bb8ef); color:#0b1320; }
+body.theme-aurora .sidebar-donate { margin:0; width:100%; }
+body.theme-aurora .sidebar-bottom { width:138px; flex-shrink:0; padding:10px; border:0; align-self:center; }
+body.theme-aurora .sidebar-bottom button { font-size:.65rem; }
+body.theme-aurora .results-area { border-radius:14px; }
+body.theme-aurora .result-item { border-bottom:1px solid #2b3d55; }
+body.theme-aurora .player-deck { border-top:3px solid transparent; border-image:linear-gradient(90deg,#b590f0,#6bb8ef,#5fe0b0) 1; }
+body.theme-aurora .np-cover:not(.video-active) { border-radius:14px; box-shadow:0 0 24px rgba(95,224,176,.25); }
+body.theme-aurora .deck-media-center { border-radius:30px; background:#0b1320; border:1px solid #2b3d55; }
+body.theme-aurora .eq-band { border:1px solid #2b3d55; border-radius:16px; background:linear-gradient(180deg,rgba(95,224,176,.12),transparent 60%), #0b1320; }
+body.theme-aurora .eq-card { border:1px solid #2b3d55; }
+
+/* Plaza 1995: mall-directory dock along the bottom with a checkered seam. */
+body.theme-vaporwave { --bg-base:#f6e3ef; --bg-panel:#fdf1f7; --text-main:#3b2453; --text-muted:#6f5684; --neon-cyan:#167f86; --neon-pink:#c2367a; --neon-purple:#6a3fb0; --theme-line:#d7a9c6; --global-font:'Space Mono',monospace; --collection-label:'PLAZA 1995 / FLOOR DIRECTORY'; --item-radius:0px; }
+body.theme-vaporwave:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
+body.theme-vaporwave .sidebar { width:100%; height:138px; flex-direction:row; border-right:0; border-top:10px solid transparent; border-image:repeating-linear-gradient(90deg,#3b2453 0 10px,#fdf1f7 10px 20px) 10; }
+body.theme-vaporwave .brand { width:166px; flex-shrink:0; align-self:center; font-size:1.2rem; color:#c2367a; font-style:italic; }
+body.theme-vaporwave .sidebar-menu { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-content:start; gap:4px; padding:6px; }
+body.theme-vaporwave .sidebar-btn { min-height:34px; padding:6px; font-size:.63rem; border:1px solid #d7a9c6; background:#fdf1f7; }
+body.theme-vaporwave .sidebar-btn.active { background:#167f86; color:#fdf1f7; border-color:#167f86; }
+body.theme-vaporwave .sidebar-donate { margin:0; width:100%; }
+body.theme-vaporwave .sidebar-bottom { width:142px; flex-shrink:0; align-self:center; padding:10px; border:0; }
+body.theme-vaporwave .sidebar-bottom button { font-size:.64rem; }
+body.theme-vaporwave .panel-header { background:linear-gradient(90deg,#c2367a,#6a3fb0); color:#fdf1f7; }
+body.theme-vaporwave .result-item { border-bottom:1px dashed #d7a9c6; }
+body.theme-vaporwave .player-deck { background:linear-gradient(180deg,#fdf1f7,#f6e3ef); border-bottom:4px solid #167f86; }
+body.theme-vaporwave .np-cover:not(.video-active) { box-shadow:6px 6px 0 #167f86, 12px 12px 0 #c2367a; }
+body.theme-vaporwave .deck-media-center { background:#3b2453; border-radius:0; }
+body.theme-vaporwave .deck-media-center .btn { color:#fdf1f7; }
+body.theme-vaporwave .eq-band { border:2px solid #3b2453; border-top:8px solid #167f86; }
+body.theme-vaporwave .eq-band:nth-child(2n) { border-top-color:#c2367a; }
+body.theme-vaporwave .eq-card { border:2px solid #3b2453; }
+
+/* Karesansui: raked-sand panels, a quiet centred index and wide rows. */
+body.theme-zen { --bg-base:#e8e2d4; --bg-panel:#f2ede2; --text-main:#2f3a2f; --text-muted:#5f6a5c; --neon-cyan:#4d6b45; --neon-pink:#a04f37; --neon-purple:#5d6779; --theme-line:#c2b9a3; --global-font:Georgia,serif; --collection-label:'JARDIM ZEN / KARESANSUI'; --item-radius:0px; }
+body.theme-zen .sidebar { width:176px; border-right:1px solid #c2b9a3; background:repeating-linear-gradient(0deg,#f2ede2 0 7px,#ebe5d8 7px 8px); }
+body.theme-zen .brand { text-align:center; font-weight:400; padding-block:30px; }
+body.theme-zen .sidebar-btn { justify-content:center; text-align:center; border:0; font-size:.8rem; }
+body.theme-zen .sidebar-btn.active { color:#f2ede2; background:#4d6b45; border-radius:40px; }
+body.theme-zen .results-area { border:0; border-top:1px solid #c2b9a3; }
+body.theme-zen .panel-header { text-align:center; font-weight:400; letter-spacing:.2em; border-bottom:1px solid #c2b9a3; }
+body.theme-zen .result-item { padding-block:22px; border-bottom:1px solid #d9d1bd; }
+body.theme-zen .player-deck { border-top:1px solid #c2b9a3; background:repeating-linear-gradient(0deg,#f2ede2 0 7px,#ebe5d8 7px 8px); }
+body.theme-zen .np-cover:not(.video-active) { border-radius:50%; border:1px solid #c2b9a3; box-shadow:0 0 0 8px #f2ede2, 0 0 0 9px #c2b9a3; }
+body.theme-zen .deck-media-center { background:transparent; border-radius:0; border-block:1px solid #c2b9a3; }
+body.theme-zen .eq-band { background:transparent; border:0; border-bottom:2px solid #4d6b45; }
+body.theme-zen .eq-card { border:0; border-top:1px solid #c2b9a3; background:transparent; }
+
+/* Planta Tecnica: drafting grid, numbered sheets and dashed dimension lines. */
+body.theme-drafting { --bg-base:#123a63; --bg-panel:#16467a; --text-main:#eef5ff; --text-muted:#b4cbe6; --neon-cyan:#ffffff; --neon-pink:#ffd36b; --neon-purple:#9fd3ff; --theme-line:#5d86b4; --global-font:'Space Mono',monospace; --collection-label:'PLANTA TECNICA / FOLHA A1'; --item-radius:0px; }
+body.theme-drafting, body.theme-drafting .results-area { background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px); background-size:24px 24px; }
+body.theme-drafting .sidebar { width:184px; border-right:2px dashed #9fd3ff; }
+body.theme-drafting .brand { border-bottom:2px dashed #9fd3ff; }
+body.theme-drafting .sidebar-menu { counter-reset:sheet; }
+body.theme-drafting .sidebar-btn { counter-increment:sheet; border:0; border-bottom:1px dashed #5d86b4; font-size:.72rem; }
+body.theme-drafting .sidebar-btn::after { content:'A-' counter(sheet,decimal-leading-zero); margin-left:auto; font-size:.62rem; opacity:.7; }
+body.theme-drafting .sidebar-btn.active { color:#123a63; background:#ffffff; }
+body.theme-drafting .results-area { border:2px solid #9fd3ff; }
+body.theme-drafting .panel-header { border-bottom:2px dashed #9fd3ff; text-transform:uppercase; }
+body.theme-drafting .result-item { border-bottom:1px dashed #5d86b4; }
+body.theme-drafting .player-deck { border-top:2px dashed #9fd3ff; background:#16467a; }
+body.theme-drafting .np-cover:not(.video-active) { border:2px solid #fff; outline:1px dashed #9fd3ff; outline-offset:6px; border-radius:0; }
+body.theme-drafting .deck-media-center { border:2px solid #9fd3ff; border-radius:0; background:transparent; }
+body.theme-drafting .eq-band { background:transparent; border:1px dashed #9fd3ff; border-radius:0; }
+body.theme-drafting .eq-card { border:2px solid #9fd3ff; background:transparent; }
+
+/* Chuva de Neon: wet asphalt, a lit marquee header and rain on the deck. */
+body.theme-noir { --bg-base:#0e0f13; --bg-panel:#17181e; --text-main:#ece6da; --text-muted:#a39d92; --neon-cyan:#ffb347; --neon-pink:#ff5f7a; --neon-purple:#7fb6c9; --theme-line:#34363f; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'NOIR / CHUVA DE NEON'; --item-radius:2px; }
+body.theme-noir .sidebar { width:190px; border-right:1px solid #34363f; }
+body.theme-noir .brand { color:#ffb347; text-shadow:0 0 10px rgba(255,179,71,.55); border-bottom:1px solid #34363f; }
+body.theme-noir .sidebar-btn { border:0; border-left:3px solid transparent; font-size:.8rem; }
+body.theme-noir .sidebar-btn.active { color:#ffb347; background:#1f2027; border-left-color:#ff5f7a; }
+body.theme-noir .panel-header { color:#ff5f7a; text-shadow:0 0 8px rgba(255,95,122,.5); border-bottom:1px solid #34363f; }
+body.theme-noir .result-item { border-bottom:1px solid #22242b; }
+body.theme-noir .player-deck { background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(127,182,201,.06) 14px 15px), #17181e; border-top:2px solid #ffb347; box-shadow:0 -6px 22px rgba(255,179,71,.12); }
+body.theme-noir .np-cover:not(.video-active) { filter:contrast(1.1) saturate(.75); box-shadow:0 0 0 1px #ff5f7a, 0 0 18px rgba(255,95,122,.3); }
+body.theme-noir .deck-media-center { background:#0e0f13; border-radius:2px; border:1px solid #34363f; }
+body.theme-noir .eq-band { border:1px solid #34363f; border-bottom:3px solid #ff5f7a; background:#0e0f13; }
+body.theme-noir .eq-card { border:1px solid #34363f; border-top:3px solid #ffb347; }
+
+/* Zine Press: two-ink risograph, misregistered shadows and a tile index. */
+body.theme-riso { --bg-base:#f4efe4; --bg-panel:#fbf8f1; --text-main:#1e2a52; --text-muted:#4f5778; --neon-cyan:#c4246c; --neon-pink:#1d5fae; --neon-purple:#2b6b4f; --theme-line:#cfc6b4; --global-font:'Outfit',Arial,sans-serif; --collection-label:'ZINE PRESS / TIRAGEM 2 CORES'; --item-radius:0px; }
+body.theme-riso .sidebar { width:192px; border-right:3px solid #1e2a52; }
+body.theme-riso .brand { font-weight:900; text-shadow:2px 2px 0 rgba(196,36,108,.55); border-bottom:3px solid #1e2a52; }
+body.theme-riso .sidebar-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:4px; padding:6px; }
+body.theme-riso .sidebar-btn { flex-direction:column; min-height:66px; padding:8px 4px; text-align:center; font-size:.64rem; border:2px solid #1e2a52; background:#fbf8f1; }
+body.theme-riso .sidebar-btn.active { background:#c4246c; color:#fbf8f1; box-shadow:3px 3px 0 #1d5fae; }
+body.theme-riso .panel-header { font-weight:900; text-shadow:2px 1px 0 rgba(29,95,174,.45); border-bottom:3px solid #1e2a52; }
+body.theme-riso .result-item { border-bottom:2px solid #cfc6b4; }
+body.theme-riso .result-title { font-weight:800; }
+body.theme-riso .player-deck { border-top:3px solid #1e2a52; background:radial-gradient(rgba(30,42,82,.08) 1px,transparent 1px) 0 0/6px 6px, #fbf8f1; }
+body.theme-riso .np-cover:not(.video-active) { border-radius:0; border:3px solid #1e2a52; box-shadow:6px 4px 0 rgba(196,36,108,.7); }
+body.theme-riso .deck-media-center { background:#1d5fae; border-radius:0; box-shadow:4px 3px 0 #c4246c; }
+body.theme-riso .deck-media-center .btn { color:#fbf8f1; }
+body.theme-riso .eq-band { border:2px solid #1e2a52; box-shadow:4px 3px 0 rgba(196,36,108,.45); }
+body.theme-riso .eq-card { border:2px solid #1e2a52; }
+
+/* Phosphor 84: amber monochrome terminal with soft scanlines. */
+body.theme-amber { --bg-base:#120b02; --bg-panel:#1b1104; --text-main:#ffc66b; --text-muted:#c48f3d; --neon-cyan:#ffb000; --neon-pink:#ff7a1a; --neon-purple:#e0c080; --theme-line:#5a3b0e; --global-font:'VT323','Space Mono',monospace; --collection-label:'PHOSPHOR 84 / AMBER TERMINAL'; --item-radius:0px; }
+body.theme-amber * { text-shadow:0 0 4px rgba(255,176,0,.35); }
+body.theme-amber .sidebar, body.theme-amber .player-deck, body.theme-amber .results-area { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px); }
+body.theme-amber .sidebar { width:186px; border-right:2px solid #5a3b0e; }
+body.theme-amber .brand { font-size:1.9rem; border-bottom:2px solid #5a3b0e; }
+body.theme-amber .sidebar-btn { border:0; font-size:1rem; }
+body.theme-amber .sidebar-btn::before { content:'>'; opacity:0; }
+body.theme-amber .sidebar-btn.active { color:#120b02; background:#ffb000; text-shadow:none; }
+body.theme-amber .sidebar-btn.active::before { opacity:1; }
+body.theme-amber .panel-header { font-size:1rem; border-bottom:2px solid #5a3b0e; }
+body.theme-amber .result-item { border-bottom:1px dashed #5a3b0e; }
+body.theme-amber .result-title { font-size:1.15rem; }
+body.theme-amber .player-deck { border-top:2px solid #ffb000; }
+body.theme-amber .np-cover:not(.video-active) { filter:sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(.9); border:2px solid #ffb000; border-radius:0; }
+body.theme-amber .deck-media-center { border:2px solid #5a3b0e; border-radius:0; background:#120b02; }
+body.theme-amber .eq-band { border:1px solid #5a3b0e; border-radius:0; background:#120b02; }
+body.theme-amber .eq-card { border:2px solid #5a3b0e; }
+
+/* Bioluminescencia: deep water, rounded pods and glowing edges. */
+body.theme-abyss { --bg-base:#030b14; --bg-panel:#08182a; --text-main:#dff6ff; --text-muted:#8fb6c9; --neon-cyan:#3ef0e1; --neon-pink:#f26bd3; --neon-purple:#7d8cff; --theme-line:#173550; --global-font:'Outfit',Arial,sans-serif; --collection-label:'OCEANO ABISSAL / BIOLUMINESCENCIA'; --item-radius:16px; }
+body.theme-abyss .sidebar { width:190px; border-right:0; background:radial-gradient(circle at 30% 110%,rgba(62,240,225,.14),transparent 55%), #08182a; }
+body.theme-abyss .sidebar-btn { border:0; border-radius:16px; margin:2px 8px; font-size:.8rem; }
+body.theme-abyss .sidebar-btn.active { color:#030b14; background:#3ef0e1; box-shadow:0 0 16px rgba(62,240,225,.45); }
+body.theme-abyss .results-area { border-radius:22px; border:1px solid #173550; }
+body.theme-abyss .panel-header { border-bottom:1px solid #173550; border-radius:22px 22px 0 0; }
+body.theme-abyss .result-item { border-bottom:1px solid #102a42; border-radius:14px; }
+body.theme-abyss .player-deck { background:radial-gradient(ellipse at 50% 140%,rgba(242,107,211,.16),transparent 60%), #08182a; border-top:1px solid #173550; }
+body.theme-abyss .np-cover:not(.video-active) { border-radius:50% 50% 46% 46%; border:0; box-shadow:0 0 22px rgba(62,240,225,.35); }
+body.theme-abyss .deck-media-center { border-radius:40px; background:#030b14; border:1px solid #173550; box-shadow:0 0 14px rgba(125,140,255,.18); }
+body.theme-abyss .eq-band { border-radius:30px; border:1px solid #173550; box-shadow:inset 0 -12px 22px rgba(62,240,225,.1); }
+body.theme-abyss .eq-card { border-radius:18px; border:1px solid #173550; }
+
+/* Verao 68: tropicalist poster stripes across a top marquee. */
+body.theme-tropicalia { --bg-base:#fff4d6; --bg-panel:#fffaea; --text-main:#203b22; --text-muted:#55684c; --neon-cyan:#1f7a3d; --neon-pink:#d2541c; --neon-purple:#2756a3; --theme-line:#e2c98a; --global-font:'Outfit',Arial,sans-serif; --collection-label:'TROPICALIA / VERAO 68'; --item-radius:20px; }
+body.theme-tropicalia:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
+body.theme-tropicalia .sidebar { width:100%; height:146px; flex-direction:row; border-right:0; border-bottom:12px solid transparent; border-image:linear-gradient(90deg,#1f7a3d 0 25%,#f2c12e 25% 50%,#d2541c 50% 75%,#2756a3 75%) 12; }
+body.theme-tropicalia .brand { width:174px; flex-shrink:0; align-self:center; font-weight:900; color:#d2541c; }
+body.theme-tropicalia .sidebar-menu { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-content:start; gap:4px; padding:8px; }
+body.theme-tropicalia .sidebar-btn { min-height:34px; padding:6px; border:0; border-radius:20px; font-size:.67rem; }
+body.theme-tropicalia .sidebar-btn.active { background:#1f7a3d; color:#fffaea; }
+body.theme-tropicalia .sidebar-donate { margin:0; width:100%; }
+body.theme-tropicalia .sidebar-bottom { width:138px; flex-shrink:0; padding:10px; border:0; align-self:center; }
+body.theme-tropicalia .sidebar-bottom button { font-size:.65rem; }
+body.theme-tropicalia .panel-header { background:#f2c12e; color:#203b22; font-weight:900; }
+body.theme-tropicalia .result-item { border-bottom:2px solid #e2c98a; }
+body.theme-tropicalia .result-item:nth-child(4n+1) { border-left:6px solid #1f7a3d; }
+body.theme-tropicalia .result-item:nth-child(4n+3) { border-left:6px solid #d2541c; }
+body.theme-tropicalia .player-deck { border-top:6px solid #2756a3; background:#fffaea; }
+body.theme-tropicalia .np-cover:not(.video-active) { border-radius:50%; border:6px solid #f2c12e; }
+body.theme-tropicalia .deck-media-center { background:#1f7a3d; border-radius:40px; }
+body.theme-tropicalia .deck-media-center .btn { color:#fffaea; }
+body.theme-tropicalia .eq-band { border:0; border-radius:20px; border-top:8px solid #d2541c; }
+body.theme-tropicalia .eq-band:nth-child(3n) { border-top-color:#2756a3; }
+body.theme-tropicalia .eq-band:nth-child(3n+1) { border-top-color:#1f7a3d; }
+body.theme-tropicalia .eq-card { border:0; border-left:6px solid #f2c12e; }
+
+/* Horizontal-index themes share the compact rules of the earlier top/bottom docks. */
+@media (max-width:1100px) {
+    body:is(.theme-aurora,.theme-vaporwave,.theme-tropicalia) .brand { width:124px; font-size:1rem; }
+    body:is(.theme-aurora,.theme-vaporwave,.theme-tropicalia) .sidebar-menu { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    body:is(.theme-aurora,.theme-vaporwave,.theme-tropicalia) .sidebar-btn { min-height:30px; font-size:.60rem; }
+    body:is(.theme-aurora,.theme-vaporwave,.theme-tropicalia) .sidebar-bottom { width:120px; padding:8px; }
+}
+
+/* Party scenes reuse the real cover/video element. */
+body.theme-vinyl.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:16px solid #120d0a !important; box-shadow:0 0 0 3px #5c4636 !important; animation:fluxoVinylSpin 6s linear infinite !important; }
+body.theme-vinyl.party-mode .np-title { font-style:italic; font-weight:400; }
+body.theme-aurora.party-mode .np-cover:not(.video-active) { border-radius:24px !important; box-shadow:0 0 60px rgba(95,224,176,.35), 0 0 120px rgba(181,144,240,.2) !important; }
+body.theme-aurora.party-mode .np-info { border-bottom:3px solid #6bb8ef; padding-bottom:14px; }
+body.theme-vaporwave.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; }
+body.theme-vaporwave.party-mode .np-cover:not(.video-active) { border-radius:0 !important; box-shadow:12px 12px 0 #167f86, 24px 24px 0 #c2367a !important; }
+body.theme-vaporwave.party-mode .np-info { align-items:flex-start !important; border-top:10px solid #3b2453; padding-top:18px; }
+body.theme-zen.party-mode .np-cover:not(.video-active) { border-radius:50% !important; box-shadow:0 0 0 10px #f2ede2, 0 0 0 11px #c2b9a3 !important; margin-bottom:14px !important; }
+body.theme-zen.party-mode .np-title { font-family:Georgia,serif; font-weight:400; letter-spacing:.08em; }
+body.theme-drafting.party-mode .np-cover:not(.video-active) { border:3px solid #fff !important; border-radius:0 !important; outline:2px dashed #9fd3ff; outline-offset:14px; }
+body.theme-drafting.party-mode .np-info { border:2px dashed #9fd3ff; padding:16px; }
+body.theme-noir.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; }
+body.theme-noir.party-mode .np-cover:not(.video-active) { border-radius:2px !important; box-shadow:0 0 0 2px #ff5f7a, 0 0 50px rgba(255,95,122,.35) !important; }
+body.theme-noir.party-mode .np-title { color:#ffb347; text-shadow:0 0 14px rgba(255,179,71,.6); }
+body.theme-riso.party-mode .np-cover:not(.video-active) { border:4px solid #1e2a52 !important; border-radius:0 !important; box-shadow:14px 9px 0 rgba(196,36,108,.7) !important; }
+body.theme-riso.party-mode .np-title { text-shadow:3px 2px 0 rgba(29,95,174,.5); }
+body.theme-amber.party-mode .np-cover:not(.video-active) { border:3px solid #ffb000 !important; border-radius:0 !important; }
+body.theme-amber.party-mode .np-title { font-size:2.4rem; }
+body.theme-abyss.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 46% 46% !important; box-shadow:0 0 70px rgba(62,240,225,.4), 0 0 140px rgba(242,107,211,.18) !important; animation:fluxoAbyssFloat 5s ease-in-out infinite !important; }
+body.theme-tropicalia.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; }
+body.theme-tropicalia.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:14px solid #f2c12e !important; box-shadow:0 0 0 10px #1f7a3d, 0 0 0 20px #d2541c !important; }
+body.theme-tropicalia.party-mode .np-info { align-items:flex-start !important; }
+body.volume-five-theme.party-mode .now-playing:has(.video-active) { flex-direction:column !important; }
+body.volume-five-theme.party-mode .now-playing:has(.video-active) .np-info { border:0; padding:0; background:none; align-items:center !important; }
+@media (max-width:850px) {
+    body.volume-five-theme.party-mode .np-title { font-size:1.4rem !important; }
+    body.volume-five-theme.party-mode .now-playing { gap:22px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+    body.volume-five-theme.party-mode .np-cover:not(.video-active) { animation:none !important; }
+}
+@keyframes fluxoVinylSpin { to { transform:rotate(360deg); } }
+@keyframes fluxoAbyssFloat { 50% { transform:translateY(-10px); } }
+
+/* Mini player keeps controls legible and drops heavy textures. */
+body.volume-five-theme.mini-mode .np-cover { filter:none; animation:none; }
+body.theme-vinyl.mini-mode .np-cover, body.theme-zen.mini-mode .np-cover, body.theme-tropicalia.mini-mode .np-cover { border-radius:50% !important; }
+body.theme-amber.mini-mode * { text-shadow:none; }
+body.theme-noir.mini-mode .player-deck { border-left:4px solid #ffb347 !important; }
+body.theme-tropicalia.mini-mode .player-deck { border-top:6px solid #f2c12e !important; }

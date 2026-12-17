@@ -2,9 +2,9 @@
 
 Seu player, do seu jeito. O Fluxo Music para Windows e o Fluxo Mobile para Android compartilham a identidade do projeto, com aplicativos independentes para cada plataforma.
 
-**Versao 3.9.35** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
+**Versao 3.9.36** | [Baixar o Fluxo](https://github.com/Harleyzinn/fluxo/releases/latest) | [Todas as releases](https://github.com/Harleyzinn/fluxo/releases) | [Apoiar no LivePix](https://livepix.gg/devpotato)
 
-Windows: [release 3.9.35](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.35), com 82 temas e importacao Spotify revisada.
+Windows: [release 3.9.36](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.36), com 92 temas, tema aleatorio e correcoes de seguranca.
 
 ## Fluxo Mobile para Android
 
@@ -62,6 +62,13 @@ O aplicativo e destinado a **Windows 10/11 de 64 bits**. Se o Windows mostrar um
 O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiver pronta, o aplicativo avisa e reinicia para concluir a instalacao.
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
+
+## Novidades da 3.9.36
+
+- Dez temas originais: **Lado B, Aurora Boreal, Plaza 1995, Jardim Zen, Planta Tecnica, Noir, Zine Press, Phosphor 84, Oceano Abissal e Tropicalia**, totalizando **92 temas desktop**, cada um com layout, festa, equalizador e mini-player proprios.
+- Botao de **tema aleatorio** e novos filtros **Musica** e **Atmosferas**. Escolher ou favoritar um tema nao faz mais a lista pular.
+- Correcoes de seguranca: dados enviados por convidados da sala compartilhada e capas de backups importados nao sao mais interpretados como codigo.
+- Capas animadas da biblioteca nao deixam temporizadores rodando apos a lista ser redesenhada.
 
 ## Novidades da 3.9.35
 

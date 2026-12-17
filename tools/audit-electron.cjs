@@ -378,7 +378,7 @@ async function main() {
             assert.equal(await page.locator('.theme-result-item').count(), 0);
             await page.locator('#themeCategory').selectOption('new');
             await page.locator('#btnClearThemeSearch').click();
-            assert.equal(await page.locator('.theme-result-item').count(), 7);
+            assert.equal(await page.locator('.theme-result-item').count(), await page.evaluate(() => VOLUME_FIVE_THEMES.length));
             await page.locator('#themeCategory').selectOption('games');
             assert.equal(await page.locator('[data-theme-id="default"]').count(), 0);
             await page.locator('#themeCategory').selectOption('all');
@@ -558,6 +558,57 @@ async function main() {
                 return { count: loaded.length, glyph, local: [...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href.includes('node_modules/@phosphor-icons/web/')) };
             });
             assert.ok(fonts.count > 0 && fonts.local && !['none', 'normal', '""'].includes(fonts.glyph));
+        });
+        await test('imported titles and covers render as text, never markup', async () => {
+            const result = await page.evaluate(() => {
+                window.__fluxoInjected = 0;
+                const evil = '<img src=x onerror="window.__fluxoInjected++">';
+                const evilCover = `data:image/gif;base64,R0lGODlhAQABAAAAACw='); background:red; x:url('" onmouseover="window.__fluxoInjected++`;
+                queue = [{ id: 'xss-1', title: evil, artist: evil, thumbnail: evilCover }];
+                originalQueue = [...queue];
+                savedPlaylists.unshift({ title: 'XSS', cover: evilCover, locked: false, tracks: [{ id: 'xss-2', title: evil, thumbnail: 'javascript:alert(1)' }] });
+                return { evil, evilCover };
+            });
+            await page.locator('#btnQueueView').click();
+            await page.locator('#btnLibrary').click();
+            await page.waitForTimeout(300);
+            const state = await page.evaluate(() => ({
+                injected: window.__fluxoInjected,
+                imgs: document.querySelectorAll('#resultsList img[src="x"]').length,
+                handlers: document.querySelectorAll('#resultsList [onmouseover]').length,
+                cssUrl: cssImageUrl('javascript:alert(1)'),
+                quoted: cssImageUrl(`https://a.test/x.jpg") ; color:red`)
+            }));
+            await page.evaluate(() => { savedPlaylists.shift(); queue = []; originalQueue = []; });
+            assert.equal(state.injected, 0);
+            assert.equal(state.imgs, 0);
+            assert.equal(state.handlers, 0);
+            assert.equal(state.cssUrl, '');
+            assert.ok(!state.quoted.slice(5, -2).includes('"'), state.quoted);
+        });
+        await test('theme picker keeps scroll position, filters new themes and shuffles', async () => {
+            await page.locator('#btnThemes').click();
+            await page.locator('#themeCategory').selectOption('all');
+            await page.locator('#btnClearThemeSearch').click();
+            // A mid-list row: the last one may be clamped by the end of the list.
+            const rowId = await page.locator('.theme-result-item').nth(45).getAttribute('data-theme-id');
+            const row = () => page.locator(`[data-theme-id="${rowId}"]`);
+            await row().scrollIntoViewIfNeeded();
+            const before = await row().boundingBox();
+            await row().locator('.theme-select-button').click();
+            const after = await row().boundingBox();
+            assert.ok(Math.abs(before.y - after.y) < 4, `list jumped from ${before.y} to ${after.y}`);
+            await page.locator('#themeCategory').selectOption('new');
+            const fresh = await page.locator('.theme-result-item').evaluateAll(items => items.map(item => item.dataset.themeId));
+            assert.deepEqual(fresh, await page.evaluate(() => VOLUME_FIVE_THEMES.map(theme => theme.id)));
+            const previous = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
+            await page.locator('#btnRandomTheme').click();
+            const picked = await page.evaluate(() => localStorage.getItem('fluxo_theme'));
+            assert.notEqual(picked, previous);
+            assert.ok(fresh.includes(picked));
+            assert.ok(await page.evaluate(id => document.body.classList.contains(`theme-${id}`) && document.body.classList.contains('volume-five-theme'), picked));
+            await page.locator('#themeCategory').selectOption('all');
+            await page.evaluate(() => { applyThemeClass('default'); localStorage.setItem('fluxo_theme', 'default'); });
         });
         await test('no uncaught renderer exceptions', () => assert.deepEqual(errors, []));
         await page.screenshot({ path: path.join(profile, 'audit.png') });
