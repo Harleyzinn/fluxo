@@ -407,6 +407,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--t-accent); 
                     $('launchBtn').hidden = true;
                 }
                 setTimeout(() => go('done'), 350);
+                if (init.auto && !uninstallMode) setTimeout(() => send('launch'), 1600);
             } else if (event.type === 'error') {
                 clearInterval(tipTimer);
                 $('failText').textContent = event.message || 'Algo deu errado.';
@@ -449,6 +450,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--t-accent); 
 
     go(uninstallMode ? 'uninstall' : 'welcome');
     send('ready');
+    if (init.auto && !uninstallMode) {
+        start('install');
+        $('progressTitle').textContent = 'Atualizando o Fluxo';
+    }
 })();
 </script>
 </body>

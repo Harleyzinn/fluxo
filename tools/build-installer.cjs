@@ -67,5 +67,21 @@ const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 const setup = path.join(dist, `Fluxo-Music-Setup-${version}.exe`);
 fs.copyFileSync(path.join(instOut, 'fluxo-setup.exe'), setup);
-const mb = (fs.statSync(setup).size / 1048576).toFixed(1);
-console.log(`\ninstalador pronto: ${path.relative(root, setup)} (${mb} MB)`);
+// latest.yml: the 3.9 apps (electron-updater, generic provider on releases/latest/download)
+// read it, download this setup and run it with --updated, which installs without asking.
+const bytes = fs.readFileSync(setup);
+const sha512 = require('crypto').createHash('sha512').update(bytes).digest('base64');
+const name = path.basename(setup);
+fs.writeFileSync(path.join(dist, 'latest.yml'), [
+    `version: ${version}`,
+    'files:',
+    `  - url: ${name}`,
+    `    sha512: ${sha512}`,
+    `    size: ${bytes.length}`,
+    `path: ${name}`,
+    `sha512: ${sha512}`,
+    `releaseDate: '${new Date().toISOString()}'`,
+    ''
+].join('\n'));
+const mb = (bytes.length / 1048576).toFixed(1);
+console.log(`\ninstalador pronto: ${path.relative(root, setup)} (${mb} MB) e dist/latest.yml`);

@@ -140,7 +140,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Fluxo-Music-Setup
-          path: dist/Fluxo-Music-Setup-*.exe
+          path: |
+            dist/Fluxo-Music-Setup-*.exe
+            dist/latest.yml
           if-no-files-found: error
 
   windows-installer:

@@ -69,6 +69,9 @@ pub fn run(mode: Mode, payload: &'static [u8]) {
         "defaultDir": install_dir.to_string_lossy(),
         "version": ops::VERSION,
         "payloadSize": payload_size,
+        // The 3.9 auto-updater (electron-updater) runs the new setup with --updated (and /S
+        // when silent): then it installs straight away with the defaults and reopens the app.
+        "auto": mode == Mode::Install && std::env::args().skip(1).any(|a| a == "--updated" || a.eq_ignore_ascii_case("/S")),
         "oldVersion": old.as_ref().map(|o| if o.version.is_empty() { "antigo".to_string() } else { o.version.clone() }),
     });
 
