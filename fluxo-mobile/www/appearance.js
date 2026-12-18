@@ -1,11 +1,11 @@
 import { normalizeRuntime } from './runtime.js';
 import { normalizePlaybackPreferences } from './player-state.js';
 export const appearanceDefaults = Object.freeze({
-  theme: 'fluxobug', accent: '#a5f060', secondary: '#fa84ad', background: '#0e1110',
+  theme: 'fluxo-noite', accent: '#ffb454', secondary: '#4cc3d9', background: '#0c0f14',
   customAccent: false, customSecondary: false, customBackground: false,
   density: 'comfortable', textSize: 'normal', font: 'system', radius: 8,
   artworkShape: 'square', playlistView: 'grid', playerLayout: 'cover',
-  visualizer: 'bars', reducedMotion: false, colorMode: 'theme'
+  visualizer: 'bars', reducedMotion: false, colorMode: 'theme', designVersion: 2
 });
 const choices = {
   density: ['comfortable', 'compact'], textSize: ['normal', 'large'], font: ['system', 'mono', 'serif'],
@@ -24,6 +24,9 @@ export function normalizeAppearance(value = {}) {
     else if (typeof result[key] === 'boolean' && typeof value[key] === 'boolean') result[key] = value[key];
     else if (key === 'theme' && typeof value.theme === 'string' && /^[a-z0-9-]{1,60}$/.test(value.theme)) result.theme = value.theme;
   }
+  // Design 2: quem ainda estava no padrao antigo (Fluxo Bug) passa uma unica vez para o novo padrao.
+  if (value.designVersion !== 2 && value.theme === 'fluxobug') result.theme = 'fluxo-noite';
+  result.designVersion = 2;
   return result;
 }
 export function normalizeSettings(value = {}) {

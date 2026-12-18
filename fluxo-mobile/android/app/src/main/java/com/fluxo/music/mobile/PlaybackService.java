@@ -60,6 +60,11 @@ public class PlaybackService extends MediaSessionService {
     private final AudioMeter meter = new AudioMeter();
     private AudioFocusController audioFocus;
     private boolean ticking;
+    private boolean pausedByFocus;
+    private long persistedAt;
+    private String notice = "";
+    private long noticeAt;
+    private final PlaybackWatchdog watchdog = new PlaybackWatchdog();
     private float userVolume = 1;
     private boolean ducking;
 
@@ -67,10 +72,18 @@ public class PlaybackService extends MediaSessionService {
         super.onCreate();
         AudioDiagnostics.init(this); AudioDiagnostics.record("service", "created");
         audioFocus = new AudioFocusController(this, handler, () -> {
-            playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; bufferingSince = 0;
+            pausedByFocus = false; playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; bufferingSince = 0;
             player.pause(); player.stop(); error = "Audio pausado pelo sistema. Toque para continuar.";
             handler.removeCallbacks(tick); ticking = false; persist(); publish();
-        }, active -> { ducking = active; if (player != null) player.setVolume(userVolume * (active ? .2f : 1)); });
+        }, active -> { ducking = active; if (player != null) player.setVolume(userVolume * (active ? .2f : 1)); },
+        () -> player != null && player.getPlayWhenReady(),
+        () -> { pausedByFocus = true; player.pause(); persist(); publish(); },
+        () -> {
+            if (!pausedByFocus) return;
+            pausedByFocus = false;
+            if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { sleepAt = 0; audioFocus.release("timer_expired"); persist(); publish(); return; }
+            watchdog.resetStall(); player.play();
+        });
         var http = new DefaultHttpDataSource.Factory().setUserAgent(StreamResolver.AGENT)
             .setConnectTimeoutMs(10000).setReadTimeoutMs(15000).setAllowCrossProtocolRedirects(false);
         var source = new ResolvingDataSource.Factory(new DefaultDataSource.Factory(this, http), spec -> {
@@ -115,7 +128,9 @@ public class PlaybackService extends MediaSessionService {
         addSession(session);
         connectivity = (android.net.ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);
         networkCallback = new android.net.ConnectivityManager.NetworkCallback() {
+            @Override public void onLost(android.net.Network network) { AudioDiagnostics.record("network", "lost"); }
             @Override public void onAvailable(android.net.Network network) {
+                AudioDiagnostics.record("network", "available");
                 handler.post(() -> {
                     if (recovering && player.getPlayWhenReady()) retryPlayback(playbackGeneration);
                     if (radio && !radioOffline) { radioRetryAt = 0; refillRadio(); }
@@ -126,7 +141,8 @@ public class PlaybackService extends MediaSessionService {
         player.addListener(new Player.Listener() {
             @Override public void onPlayWhenReadyChanged(boolean play, int reason) {
                 AudioDiagnostics.record("player", "play_intent", "playWhenReady", play, "reason", reason);
-                if (!play) { audioFocus.release("player_paused"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; handler.removeCallbacks(tick); ticking = false; persist(); }
+                if (!play && pausedByFocus) { watchdog.resetStall(); handler.removeCallbacks(tick); ticking = false; persist(); }
+                else if (!play) { watchdog.resetStall(); audioFocus.release("player_paused"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; handler.removeCallbacks(tick); ticking = false; persist(); }
                 else if (!ticking) { ticking = true; handler.post(tick); }
                 if (!play && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
                     sleepEnd = false; player.setPauseAtEndOfMediaItems(false); publish();
@@ -141,9 +157,13 @@ public class PlaybackService extends MediaSessionService {
                 if (player.getPlaybackState() == Player.STATE_READY && audioFocus.allowed()) { error = ""; recovering = false; }
                 if (!player.getPlayWhenReady()) recovering = false;
                 refillRadio();
-                publish();
+                // The queue is rebuilt (one JSON parse per item) only when it really changed;
+                // the page keeps the last queue it received and merges the lighter state.
+                publish(events.contains(Player.EVENT_TIMELINE_CHANGED));
             }
             @Override public void onMediaItemTransition(@Nullable MediaItem item, int reason) {
+                AudioDiagnostics.record("player", "track_change", "reason", reason, "index", player.getCurrentMediaItemIndex());
+                watchdog.resetStall();
                 error = "";
                 retries = 0;
                 playbackGeneration++;
@@ -163,8 +183,8 @@ public class PlaybackService extends MediaSessionService {
                 }
             }
             @Override public void onPlayerError(PlaybackException failure) {
-                MediaItem item = player.getCurrentMediaItem();
-                AudioDiagnostics.record("player", "error", "reason", failure.errorCode);
+                AudioDiagnostics.record("player", "error", "reason", failure.errorCode, "name", failure.getErrorCodeName(),
+                    "index", player.getCurrentMediaItemIndex(), "state", player.getPlaybackState());
                 recoverPlayback();
             }
         });
@@ -191,15 +211,25 @@ public class PlaybackService extends MediaSessionService {
             if (!audioFocus.allowed() || !player.getPlayWhenReady()) { ticking = false; return; }
             if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { AudioDiagnostics.record("timer", "expired"); player.pause(); sleepAt = 0; }
             if (sleepEnd && player.getPlaybackState() == Player.STATE_ENDED) { player.pause(); sleepEnd = false; }
-            if (player.getPlayWhenReady() && bufferingSince > 0 && !recovering
-                && android.os.SystemClock.elapsedRealtime() - bufferingSince > 45000) recoverPlayback();
+            long now = android.os.SystemClock.elapsedRealtime(), position = player.getCurrentPosition();
+            if (watchdog.progressed(player.isPlaying(), position)) retries = 0;
+            if (player.getPlayWhenReady() && bufferingSince > 0 && !recovering && now - bufferingSince > 45000) {
+                AudioDiagnostics.record("recovery", "buffering_timeout", "milliseconds", now - bufferingSince); recoverPlayback();
+            } else if (!recovering && watchdog.stalled(now, player.isPlaying(), position)) {
+                AudioDiagnostics.record("recovery", "stalled", "milliseconds", PlaybackWatchdog.STALL_MS, "index", player.getCurrentMediaItemIndex()); recoverPlayback();
+            } else if (!recovering && player.getPlaybackState() == Player.STATE_IDLE && player.getCurrentMediaItem() != null) {
+                // The user wants audio and focus is held, yet the player is idle: the track never started.
+                AudioDiagnostics.record("recovery", "idle_with_intent", "index", player.getCurrentMediaItemIndex()); recoverPlayback();
+            }
             if (radio && ticks % 20 == 0) refillRadio();
             publish(false);
-            if (++ticks % 10 == 0) persist(false);
+            ticks++;
+            // Time based: background ticks are 4 s apart, so a count would risk losing ~40 s of position.
+            if (now - persistedAt >= 10000) { persistedAt = now; persist(false); }
             handler.postDelayed(this, FluxoAudioPlugin.visible ? 750 : 4000);
         }
     };
-    private final Runnable sleepTask = () -> { if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { sleepAt = 0; AudioDiagnostics.record("timer", "expired"); player.pause(); persist(); publish(); } };
+    private final Runnable sleepTask = () -> { if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) { cancelHold(); sleepAt = 0; AudioDiagnostics.record("timer", "expired"); player.pause(); persist(); publish(); } };
 
     private void recoverPlayback() {
         MediaItem item = player.getCurrentMediaItem();
@@ -208,6 +238,7 @@ public class PlaybackService extends MediaSessionService {
         boolean local = !track(item).optString("localUri").isEmpty();
         if (local || retries >= 3) {
             recovering = false;
+            if (skipUnplayable(local)) return;
             error = local ? "O arquivo baixado esta indisponivel. Baixe ou importe novamente."
                 : "Nao foi possivel retomar o audio. Verifique a conexao e tente novamente.";
             audioFocus.release("recovery_failed"); player.pause(); publish(); return;
@@ -215,12 +246,39 @@ public class PlaybackService extends MediaSessionService {
         retries++;
         recovering = true;
         error = "";
+        watchdog.attempt(player.getCurrentPosition());
         int token = playbackGeneration;
         // Keep the foreground media session in BUFFERING while a URL is renewed.
         StreamResolver.invalidate(track(item).optString("url"));
         player.prepare();
         handler.postDelayed(() -> retryPlayback(token), retries * 1500L);
         publish();
+    }
+
+    /** True while the active network can really reach the internet; unknown counts as offline. */
+    private boolean online() {
+        try {
+            android.net.Network network = connectivity.getActiveNetwork();
+            android.net.NetworkCapabilities caps = network == null ? null : connectivity.getNetworkCapabilities(network);
+            return caps != null && caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        } catch (RuntimeException failure) { return false; }
+    }
+
+    /**
+     * A track that cannot play after its retries must not silence the rest of the queue. Skip it, but
+     * only while the network is fine (an outage would only burn through the queue) and only a few
+     * times in a row; real progress on a later track refills that allowance.
+     */
+    private boolean skipUnplayable(boolean local) {
+        if (!player.hasNextMediaItem() || !(local || online()) || !watchdog.takeSkip()) return false;
+        AudioDiagnostics.record("recovery", "skipped_track", "count", watchdog.skips(), "index", player.getCurrentMediaItemIndex());
+        String title = track(player.getCurrentMediaItem()).optString("title", "");
+        notice = title.isEmpty() ? "Faixa indisponivel. Pulei para a proxima." : "Nao consegui tocar \"" + (title.length() > 60 ? title.substring(0, 60) : title) + "\". Pulei para a proxima.";
+        noticeAt = android.os.SystemClock.elapsedRealtime();
+        watchdog.attempt(0); retries = 0; error = "";
+        player.seekToNextMediaItem(); player.prepare();
+        publish(); return true;
     }
 
     private void retryPlayback(int token) {
@@ -408,7 +466,7 @@ public class PlaybackService extends MediaSessionService {
     }
 
     void setQueue(JSONArray queue, int index, boolean play) throws Exception {
-        stopRadio(); playbackGeneration++; recovering = false; retries = 0;
+        stopRadio(); playbackGeneration++; recovering = false; retries = 0; watchdog.clear();
         if (queue.length() == 0) { player.pause(); player.clearMediaItems(); persist(); return; }
         ArrayList<MediaItem> items = new ArrayList<>();
         for (int i = 0; i < queue.length(); i++) items.add(item(queue.getJSONObject(i)));
@@ -433,7 +491,8 @@ public class PlaybackService extends MediaSessionService {
             data.put("canNext", player.hasNextMediaItem() || radio);
             data.put("speed", player.getPlaybackParameters().speed).put("sleepAt", sleepAt).put("error", error);
             data.put("volume", userVolume).put("ducking", ducking);
-            data.put("focusState", audioFocus.allowed() ? "held" : "none");
+            data.put("focusState", audioFocus.allowed() ? "held" : "none").put("focusHold", pausedByFocus);
+            data.put("notice", android.os.SystemClock.elapsedRealtime() - noticeAt < 8000 ? notice : "");
             data.put("sleepEnd", sleepEnd).put("recovering", recovering).put("retries", retries);
             data.put("radio", radio).put("radioOffline", radioOffline).put("radioLoading", radioLoading)
                 .put("radioError", radioError).put("radioSeed", radioSeed);
@@ -445,8 +504,10 @@ public class PlaybackService extends MediaSessionService {
         return data;
     }
 
+    private void cancelHold() { pausedByFocus = false; if (audioFocus != null) audioFocus.cancelHold(); }
+
     private void requestPlayback(String source) {
-        playbackGeneration++; recovering = false; error = "";
+        cancelHold(); playbackGeneration++; recovering = false; error = ""; watchdog.clear();
         if (player.getMediaItemCount() == 0) return;
         if (player.getPlaybackState() == Player.STATE_ENDED) player.seekTo(player.getCurrentMediaItemIndex(), 0);
         if (!audioFocus.acquire(source)) { error = "Nao foi possivel obter foco de audio. Abra o app e tente novamente."; player.pause(); publish(); return; }
@@ -458,14 +519,14 @@ public class PlaybackService extends MediaSessionService {
         switch (action) {
             case "refresh": publish(); return;
             case "play": retries = 0; requestPlayback("play_user"); break;
-            case "pause": audioFocus.release("pause_user"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; player.pause(); break;
+            case "pause": cancelHold(); audioFocus.release("pause_user"); playbackGeneration++; radioGeneration++; radioLoading = false; recovering = false; player.pause(); break;
             case "next": player.seekToNextMediaItem(); if (radio) { radioRetryAt = 0; refillRadio(); } break;
             case "previous": player.seekToPrevious(); break;
             case "seek": if (Double.isFinite(value)) { long duration = player.getDuration(); long position = (long)(Math.max(0, value) * 1000); player.seekTo(duration > 0 ? Math.min(duration, position) : position); } break;
             case "jump": if (index >= 0 && index < player.getMediaItemCount()) { player.seekTo(index, 0); requestPlayback("jump_user"); } break;
             case "remove": if (index >= 0 && index < player.getMediaItemCount()) { player.removeMediaItem(index); if (player.getMediaItemCount() == 0) { command("clear", 0, 0); return; } } break;
             case "move": if (index >= 0 && index < player.getMediaItemCount() && value >= 0 && value < player.getMediaItemCount()) player.moveMediaItem(index, (int)value); break;
-            case "clear": audioFocus.release("clear_user"); stopRadio(); playbackGeneration++; recovering = false; retries = 0; error = ""; player.pause(); player.clearMediaItems(); sleepAt = 0; sleepEnd = false; player.setPauseAtEndOfMediaItems(false); break;
+            case "clear": cancelHold(); audioFocus.release("clear_user"); stopRadio(); playbackGeneration++; recovering = false; retries = 0; error = ""; player.pause(); player.clearMediaItems(); sleepAt = 0; sleepEnd = false; player.setPauseAtEndOfMediaItems(false); break;
             case "remove-played": player.removeMediaItems(0, player.getCurrentMediaItemIndex()); break;
             case "clear-upcoming": stopRadio(); if (player.getMediaItemCount() > 0) player.removeMediaItems(player.getCurrentMediaItemIndex() + 1, player.getMediaItemCount()); break;
             case "deduplicate-upcoming": {
@@ -507,7 +568,7 @@ public class PlaybackService extends MediaSessionService {
     void publish() { publish(true); }
     void publish(boolean includeQueue) { if (FluxoAudioPlugin.visible) FluxoAudioPlugin.emit("state", state(includeQueue)); }
     @Nullable @Override public MediaSession onGetSession(MediaSession.ControllerInfo controller) { return session; }
-    @Override public void onTaskRemoved(Intent rootIntent) { if (player.getMediaItemCount() == 0 || (!isPlaybackOngoing() && !player.getPlayWhenReady())) stopSelf(); }
+    @Override public void onTaskRemoved(Intent rootIntent) { if (player.getMediaItemCount() == 0 || (!isPlaybackOngoing() && !player.getPlayWhenReady() && !pausedByFocus)) stopSelf(); }
     @Override public void onDestroy() {
         AudioDiagnostics.record("service", "destroyed"); audioFocus.release("service_destroyed");
         persist(); handler.removeCallbacksAndMessages(null); instance = null;
