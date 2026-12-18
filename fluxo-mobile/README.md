@@ -4,9 +4,9 @@ App independente para **Android 7 ou superior**, reconstruido na pasta `fluxo-mo
 
 ## Instalar e usar
 
-Versao pessoal de teste 2.10.0: [baixar o APK Android](https://github.com/Harleyzinn/fluxo/releases/download/mobile-v2.10.0/Fluxo-Mobile-2.10.0.apk), [notas e codigo da release](https://github.com/Harleyzinn/fluxo/releases/tag/mobile-v2.10.0). Inclui as correcoes locais de 2.8/2.9, antes nao publicadas. E uma pre-release: POCO/HyperOS, Spotify real e Bluetooth fisicos continuam pendentes de validacao.
+Versao pessoal de teste 2.11.0: [baixar o APK Android](https://github.com/Harleyzinn/fluxo/releases/download/mobile-v2.11.0/Fluxo-Mobile-2.11.0.apk), [notas e codigo da release](https://github.com/Harleyzinn/fluxo/releases/tag/mobile-v2.11.0). E uma pre-release: POCO/HyperOS, Spotify real e Bluetooth fisicos continuam pendentes de validacao.
 
-1. Baixe `Fluxo-Mobile-2.10.0.apk` no celular ou envie `dist/Fluxo-Mobile-2.10.0.apk` por USB. Atualize a instalacao existente, sem desinstalar.
+1. Baixe `Fluxo-Mobile-2.11.0.apk` no celular ou envie `dist/Fluxo-Mobile-2.11.0.apk` por USB. Se o Android recusar a atualizacao por assinatura diferente da 2.10.0, exporte um backup em Ajustes, desinstale a versao anterior e instale esta.
 2. Abra o APK no celular. Quando o Android pedir, permita instalar apps dessa origem. Depois da instalacao, voce pode desativar essa permissao novamente.
 3. Abra o Fluxo. Procure uma musica na aba **Buscar** ou use o botao de pasta para importar seus arquivos.
 4. Ao iniciar a primeira reproducao ou download, o app pede notificacoes no Android 13 ou superior. Negar nao impede tocar. O seletor de arquivos concede acesso somente aos arquivos escolhidos, sem pedir acesso geral ao armazenamento.
@@ -16,6 +16,13 @@ Versao pessoal de teste 2.10.0: [baixar o APK Android](https://github.com/Harley
 **Nao precisa upar um site para usar o aplicativo.** O APK ja contem o app. O endereco de pre-visualizacao no computador e apenas uma ferramenta de desenvolvimento, nao e o app Android.
 
 Este APK e uma compilacao de desenvolvimento assinada para instalacao pessoal. Para publicar na Play Store ou distribuir atualizacoes permanentes, gere uma chave de assinatura de producao no Android Studio em **Build > Generate Signed App Bundle / APK**. Guarde essa chave: uma atualizacao precisa da mesma assinatura. Nao envie senhas nem a chave ao GitHub. Uma assinatura diferente exige desinstalar o app anterior, apagando seus arquivos privados; exporte os dados antes e preserve os audios originais.
+
+## Novidades da 2.11.0
+
+- Novo visual: tokens de design, fontes embutidas (Bricolage Grotesque e Figtree), capa gerada para faixas sem imagem e luz ambiente no player. Ver [DESIGN-2.11](docs/DESIGN-2.11.md).
+- Nove temas Fluxo (Noite e o novo padrao), com teste automatico de contraste. Os 68 temas anteriores continuam disponiveis. Quem usava o tema antigo "Fluxo Bug" passa uma unica vez para o Fluxo Noite.
+- Reproducao mais resistente: vigia de travamentos, pulo de faixa indisponivel com aviso, retomada apos perda temporaria de foco de audio e diagnostico sem dados pessoais. Ver [ESTABILIDADE-2.11](docs/ESTABILIDADE-2.11.md).
+- Nao validado em aparelho fisico: Bluetooth, ligacoes reais e reproducao longa em POCO/HyperOS.
 
 ## Novidades da 2.10.0
 

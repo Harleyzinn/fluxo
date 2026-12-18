@@ -1,8 +1,8 @@
 # Instalar o Fluxo no Android
 
-Esta entrega e o **Fluxo Mobile 2.10.0**. [Baixe o APK Android no GitHub](https://github.com/Harleyzinn/fluxo/releases/download/mobile-v2.10.0/Fluxo-Mobile-2.10.0.apk). E uma pre-release pessoal: nao e uma versao homologada de loja, e os testes fisicos no POCO continuam pendentes.
+Esta entrega e o **Fluxo Mobile 2.11.0**. [Baixe o APK Android no GitHub](https://github.com/Harleyzinn/fluxo/releases/download/mobile-v2.11.0/Fluxo-Mobile-2.11.0.apk). E uma pre-release pessoal: nao e uma versao homologada de loja, e os testes fisicos no POCO continuam pendentes.
 
-1. Baixe **Fluxo-Mobile-2.10.0.apk** diretamente no celular ou envie o arquivo da pasta `dist` por USB. Nao precisa hospedar um site ou manter o PC ligado. Instale como atualizacao, sem desinstalar.
+1. Baixe **Fluxo-Mobile-2.11.0.apk** diretamente no celular ou envie o arquivo da pasta `dist` por USB. Nao precisa hospedar um site ou manter o PC ligado. Tente instalar como atualizacao; se o Android recusar por assinatura diferente, exporte um backup em Ajustes e desinstale a versao anterior antes.
 2. No celular, abra o arquivo APK em Downloads ou no gerenciador de arquivos.
 3. Se aparecer o aviso de instalacao bloqueada, toque em Configuracoes e permita instalar apps dessa origem. Volte e toque em Instalar.
 4. Abra **Fluxo Mobile**. A busca fica na aba Buscar; seus arquivos e playlists ficam em Biblioteca.
