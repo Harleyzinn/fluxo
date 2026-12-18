@@ -8,38 +8,39 @@ Windows: [release 3.9.35](https://github.com/Harleyzinn/fluxo/releases/tag/v3.9.
 
 ## Fluxo Mobile para Android
 
-**Versao mobile 2.10.0** | [Baixar o APK Android](https://github.com/Harleyzinn/fluxo/releases/download/mobile-v2.10.0/Fluxo-Mobile-2.10.0.apk) | [Release mobile](https://github.com/Harleyzinn/fluxo/releases/tag/mobile-v2.10.0) | [Guia de instalacao](fluxo-mobile/INSTALAR-NO-CELULAR.md)
+**Ultima versao publicada: 2.10.0** | [Baixar o APK Android](https://github.com/Harleyzinn/fluxo/releases/download/mobile-v2.10.0/Fluxo-Mobile-2.10.0.apk) | [Release mobile](https://github.com/Harleyzinn/fluxo/releases/tag/mobile-v2.10.0) | [Guia de instalacao](fluxo-mobile/INSTALAR-NO-CELULAR.md)
 
 App independente para **Android 7 ou superior**. Nao e um controle remoto: toca no proprio celular e nao precisa do computador ligado nem de um site hospedado.
 
-- Interface compacta com Biblioteca, Buscar, Fila e Ajustes, capas, miniplayer e player expandido com visualizador.
-- Busca de audio no YouTube, importacao de arquivos, downloads automaticos da biblioteca e playlists offline.
-- Infinite Radio opcional online/offline; tocar uma musica nao enfileira toda a lista.
-- Servico de audio em primeiro plano, tela apagada e central de midia com controles na notificacao.
-- Central de downloads, recuperacao de conexao, timer ao fim da faixa e ajustes de bateria/notificacoes para HyperOS.
-- Downloads filtrados por estado, agendamento manual persistente e downloads por playlist sem ativar a biblioteca inteira.
-- Radio sem reiniciar a faixa, preferencias de recomendacao, selecao em lote e fila salva como playlist.
-- Ajustes por categoria, busca local, busca de playlists, fila organizada, volume persistente e temporizador personalizado.
-- Player usa o arquivo offline atual, identifica arquivos ausentes e permite desfazer remocoes de playlists.
-- Selecao em lote, playlists fixadas, historico completo pesquisavel, retorno a rolagem anterior e atalhos de dez segundos.
-- Limpeza parcial da fila sem interromper a musica e reparacao de downloads truncados na migracao antiga, preservando a copia anterior.
-- Colecoes por artista, reproducao/criacao de playlists do artista e informacoes de origem, tamanho e disponibilidade das faixas.
-- Busca com filtros e cache recente, menus recolhiveis, contagem regressiva no player e protecao contra acoes duplicadas ou menus desatualizados.
-- Visual revisado para telas pequenas/texto ampliado, biblioteca com consultas mais leves e correcao de Tocar a seguir em fila vazia.
-- Edicao de nome/artista sem reiniciar o audio, descricao de playlists, ordem permanente com desfazer e reproducao a partir de uma faixa escolhida.
-- Importacao/exportacao individual de playlists, compartilhamento nativo de links e downloads automaticos por playlist mesmo com o ajuste geral desligado.
-- Downloads deduplicados por URL, cancelamento dos identificadores equivalentes, espaco livre e mensagens de espera/falha mais precisas.
-- 68 paletas adaptadas do desktop, favoritos, historico, fila editavel, temporizador, velocidade e equalizador.
-- Player com barra estavel, protecao contra comandos atrasados, controles durante carregamento e layout em paisagem. Atalhos de 5/10/15/30 segundos e tempo restante persistente.
-- Velocidades rapidas, extensao de cinco minutos do timer e preferencias de audio preservadas em atualizacoes parciais.
-- Correcao da retomada indevida de foco apos falha de stream; diagnostico opcional, interface silenciosa, modo economico e central de ajustes dividida em cinco categorias.
-- Permissao de notificacoes quando necessaria; importacao pelo seletor de arquivos, sem acesso geral ao armazenamento.
+<p>
+  <img src="fluxo-mobile/docs/design/biblioteca-fluxo-noite.png" alt="Biblioteca no tema Fluxo Noite" width="30%">
+  <img src="fluxo-mobile/docs/design/player-fluxo-noite.png" alt="Player no tema Fluxo Noite" width="30%">
+  <img src="fluxo-mobile/docs/design/player-fluxo-nevoa.png" alt="Player no tema claro Fluxo Nevoa" width="30%">
+</p>
 
-**Novidades da 2.1.0:** area de Aparencia dividida em Visual, Player e Estilos salvos; cores principal, secundaria e fundo; fontes e tamanho do texto; espacamento, cantos e formato das capas; temas favoritos; ate 12 estilos pessoais; capas de playlists com icones e cores; visualizadores em barras/onda e player compacto. Playlists alternam entre grade/lista e a fila mostra a ordem das faixas. A personalizacao acompanha o backup.
+### Em desenvolvimento na `main` (ainda sem APK publicado)
+
+O codigo da `main` ja inclui o trabalho abaixo. O APK acima e o da 2.10.0 e **nao contem** estas mudancas; elas chegam em uma proxima release.
+
+- **Novo visual:** sistema de design com fontes embutidas (Bricolage Grotesque e Figtree), capa gerada para faixas sem imagem e luz ambiente no player. Detalhes em [DESIGN-2.11](fluxo-mobile/docs/DESIGN-2.11.md).
+- **Colecao de temas Fluxo:** 9 temas curados (Noite como padrao, Vinil, Floresta, Aurora, Oceano, Grafite, Preto, Nevoa e Porcelana), com checagem automatica de contraste. Somam 77 temas, e os 68 antigos continuam disponiveis. Quem usava o tema antigo "Fluxo Bug" passa uma unica vez para o Fluxo Noite.
+- **Reproducao mais resistente:** vigia de travamentos com recuperacao, pulo de faixa indisponivel com aviso na tela, retomada apos interrupcao temporaria de audio (ligacao, outro app) e diagnostico sem dados pessoais. Detalhes e limites em [ESTABILIDADE-2.11](fluxo-mobile/docs/ESTABILIDADE-2.11.md).
+- **Verificacao:** testes de logica em Java (incluindo teste de estresse), testes de interface em navegador e build automatico no GitHub Actions. Ainda **nao** foi validado em aparelho fisico: Bluetooth, ligacoes reais e reproducao longa em HyperOS/POCO dependem de teste no celular.
+
+### O que o app faz (2.10.0)
+
+- Biblioteca, Buscar, Fila e Ajustes, com miniplayer, player expandido e visualizador.
+- Busca de audio no YouTube, importacao de arquivos, downloads automaticos e playlists offline.
+- Infinite Radio opcional, online ou offline.
+- Servico de audio em primeiro plano: toca com a tela apagada e tem controles na notificacao e na central de midia.
+- Central de downloads, recuperacao de conexao, timer de sono e ajustes de bateria/notificacoes para HyperOS.
+- Playlists com importacao/exportacao individual, fixadas, descricao, ordem permanente e fila salva como playlist.
+- Favoritos, historico pesquisavel, selecao em lote, velocidade, equalizador e volume persistente.
+- Aparencia personalizavel: cores, fontes, tamanho do texto, cantos, formato das capas, estilos salvos e player compacto. A personalizacao acompanha o backup.
 
 Envie o APK ao celular, abra o arquivo e autorize a instalacao dessa origem quando o Android solicitar. Para ouvir offline, espere o download terminar. O APK publicado e uma compilacao de desenvolvimento para uso pessoal, nao uma versao da Play Store.
 
-Busca, streaming, download, reproducao offline e tela apagada foram verificados em emulador Android. Servicos externos e restricoes de bateria do aparelho podem afetar o funcionamento. As 68 opcoes mobile sao paletas: nao incluem todos os layouts, animacoes ou recursos exclusivos do desktop. Nao ha versao iOS nesta entrega.
+Busca, streaming, download, reproducao offline e tela apagada foram verificados em emulador Android. Servicos externos e restricoes de bateria do aparelho podem afetar o funcionamento. Os temas mobile sao paletas e nao incluem os layouts, animacoes ou recursos exclusivos do desktop. Nao ha versao iOS.
 
 Codigo e instrucoes de compilacao: [fluxo-mobile](fluxo-mobile/README.md). O mobile e distribuido sob **GPL-3.0-or-later**, com codigo correspondente e avisos de terceiros na release. As versoes Windows continuam com seus downloads e atualizacoes separados.
 
