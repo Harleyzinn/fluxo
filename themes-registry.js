@@ -1,6 +1,38 @@
 // Fluxo theme registry: every theme the picker lists, in display order.
 // Loaded before script.js. Volumes seven and eight and the reworked themes are written by tools/anime-themes.py.
 const FLUXO_THEMES_NEW_IN = '4.0';
+const VOLUME_ELEVEN_THEMES = [
+    { id: 'deathstranding', name: 'Death Stranding / Entrega', desc: 'Chuva que envelhece e cabos de conexao, menu inclinado a direita e fila em cartoes.', icon: 'ph-package', category: 'games', colors: ['#151b21', '#e8c55a', '#7fb6d9'], tags: ['menu a direita', 'player embaixo', 'fila em cartoes'] },
+    { id: 'control', name: 'Control / Casa Antiga', desc: 'Concreto bruto e alerta vermelho, menu em abas e fila com discos numerados.', icon: 'ph-door', category: 'games', colors: ['#161616', '#ff3b3f', '#ffffff'], tags: ['menu a esquerda', 'player no topo', 'fila com discos numerados'] },
+    { id: 'limbo', name: 'Limbo / Floresta Muda', desc: 'Silhueta em preto e cinza, menu inclinado no rodape e player flutuante.', icon: 'ph-tree', category: 'games', colors: ['#ecece8', '#2b2b2b', '#5c5c5c'], tags: ['menu no rodape', 'player flutuante', 'fila em lista'] },
+    { id: 'cultlamb', name: 'Cult of the Lamb / Sermao', desc: 'Vermelho de ritual e ouro, menu em abas e fila com discos.', icon: 'ph-crown', category: 'games', colors: ['#26131a', '#ff5a5f', '#f2c14e'], tags: ['menu a esquerda', 'player flutuante', 'fila com discos numerados'] },
+    { id: 'hifirush', name: 'Hi-Fi Rush / Batida', desc: 'Amarelo, rosa e ciano no ritmo, menu no topo e fila em cartoes.', icon: 'ph-music-notes', category: 'games', colors: ['#1b1e3d', '#ffd400', '#ff4fa3'], tags: ['menu no topo', 'player embaixo', 'fila em cartoes'] },
+    { id: 'ori', name: 'Ori / Floresta de Luz', desc: 'Azul noturno e luz espiritual, menu em cartao a direita e fila em linha do tempo.', icon: 'ph-leaf', category: 'games', colors: ['#0d2033', '#7fe3ff', '#ffd27a'], tags: ['menu em cartao a direita', 'player embaixo', 'fila em linha do tempo'] },
+    { id: 'seaofthieves', name: 'Sea of Thieves / Mar Aberto', desc: 'Verde do mar e ouro de bau, menu inclinado e player lateral.', icon: 'ph-anchor', category: 'games', colors: ['#12303a', '#3fd0b6', '#e8b04a'], tags: ['menu a esquerda', 'player lateral', 'fila em ingressos'] },
+    { id: 'mirrorsedge', name: 'Mirrors Edge / Telhados', desc: 'Branco limpo com vermelho de rota, menu em abas no topo e fila listrada.', icon: 'ph-person-simple-run', category: 'games', colors: ['#ffffff', '#d62828', '#1d6fd6'], tags: ['menu no topo', 'player flutuante', 'fila listrada'] },
+    { id: 'tsushima', name: 'Ghost of Tsushima / Vento', desc: 'Papel, ouro e vento, menu em abas a direita e player no topo.', icon: 'ph-wind', category: 'games', colors: ['#1e1a17', '#d8c27a', '#e05b57'], tags: ['menu a direita', 'player no topo', 'fila em lista'] },
+    { id: 'darksouls', name: 'Dark Souls / Fogueira', desc: 'Cinza e brasa de fogueira, menu em lista e fila com discos.', icon: 'ph-fire', category: 'games', colors: ['#171513', '#f08a3a', '#c9b57a'], tags: ['menu a esquerda', 'player embaixo', 'fila com discos numerados'] },
+    { id: 'layton', name: 'Professor Layton / Enigma', desc: 'Papel antigo e enigmas, menu em abas no topo e fila em cartoes.', icon: 'ph-puzzle-piece', category: 'games', colors: ['#fbf3e2', '#a8431c', '#1f6b74'], tags: ['menu no topo', 'player lateral', 'fila em cartoes'] },
+    { id: 'monsterhunter', name: 'Monster Hunter / Cacada', desc: 'Couro, escamas e ambar, menu de icones e fila em cartoes.', icon: 'ph-sword', category: 'games', colors: ['#20221b', '#d6a23c', '#86b85a'], tags: ['menu de icones', 'player flutuante', 'fila em cartoes'] },
+    { id: 'fallguys', name: 'Fall Guys / Rodada Final', desc: 'Gelatina rosa, azul e amarela, dock no rodape e fila com discos.', icon: 'ph-star', category: 'games', colors: ['#ffffff', '#e0329a', '#2c7be0'], tags: ['dock de icones no rodape', 'player no topo', 'fila com discos numerados'] },
+    { id: 'obradinn', name: 'Obra Dinn / Diario de Bordo', desc: 'Um bit em papel antigo, menu numerado e cabecalho listrado.', icon: 'ph-book-open', category: 'games', colors: ['#f3eed8', '#2e2b20', '#5a5540'], tags: ['menu a esquerda', 'player embaixo', 'fila em lista'] },
+    { id: 'inscryption', name: 'Inscryption / Cabana', desc: 'Madeira escura e cartas, menu em caixas a direita e fila em cartoes.', icon: 'ph-cards', category: 'games', colors: ['#1c1611', '#d9a441', '#e06a56'], tags: ['menu a direita', 'player flutuante', 'fila em cartoes'] },
+    { id: 'psychopass', name: 'Psycho-Pass / Coeficiente', desc: 'Ciano de holograma e verde de leitura, trilho a direita e fila com discos.', icon: 'ph-eye', category: 'anime', colors: ['#0d1d23', '#2fe0ff', '#7dff9a'], tags: ['menu de icones a direita', 'player embaixo', 'fila com discos numerados'] },
+    { id: 'durarara', name: 'Durarara / Ikebukuro', desc: 'Noite de cidade e chat amarelo, menu inclinado no topo e player lateral.', icon: 'ph-chat-circle', category: 'anime', colors: ['#151826', '#f5d742', '#5bd1ff'], tags: ['menu no topo', 'player lateral', 'fila em cartoes'] },
+    { id: 'baccano', name: 'Baccano / Expresso 1931', desc: 'Jazz, madeira e ouro de trem, menu em abas e fila em ingressos.', icon: 'ph-train', category: 'anime', colors: ['#221a12', '#e0b45a', '#e27a5c'], tags: ['menu a esquerda', 'player no topo', 'fila em ingressos'] },
+    { id: 'haruhi', name: 'Haruhi / Brigada SOS', desc: 'Laranja e azul de clube escolar, menu em pilulas a direita e fila com discos.', icon: 'ph-flag-banner', category: 'anime', colors: ['#ffffff', '#d9480f', '#2b6fd1'], tags: ['menu a direita', 'player flutuante', 'fila com discos numerados'] },
+    { id: 'kon', name: 'K-On / Cha da Tarde', desc: 'Rosa de banda e cha, menu em cartao e fila em cartoes.', icon: 'ph-coffee', category: 'anime', colors: ['#ffffff', '#d6336c', '#2f80c4'], tags: ['menu em cartao a esquerda', 'player no topo', 'fila em cartoes'] },
+    { id: 'shigatsu', name: 'Your Lie in April / Partitura', desc: 'Pauta de piano e rosa de cerejeira, menu inclinado e player flutuante.', icon: 'ph-piano-keys', category: 'anime', colors: ['#ffffff', '#2e5fd0', '#d94f7a'], tags: ['menu a esquerda', 'player flutuante', 'fila em lista'] },
+    { id: 'koenokatachi', name: 'A Silent Voice / Ponte', desc: 'Agua clara e papel, menu com pontos no rodape e fila listrada.', icon: 'ph-hand-heart', category: 'anime', colors: ['#fbfeff', '#2f8f9d', '#c75a3f'], tags: ['menu no rodape', 'player no topo', 'fila listrada'] },
+    { id: 'wolfchildren', name: 'Wolf Children / Montanha', desc: 'Campo verde e neve, menu em cartao a direita e fila com discos.', icon: 'ph-mountains', category: 'anime', colors: ['#fbfdf7', '#3f7d2a', '#5876b8'], tags: ['menu em cartao a direita', 'player flutuante', 'fila com discos numerados'] },
+    { id: 'akudama', name: 'Akudama Drive / Neon', desc: 'Neon magenta e ciano, dock no topo e fila em cartoes.', icon: 'ph-lightning', category: 'anime', colors: ['#180d26', '#ff3fd4', '#3ff2ff'], tags: ['dock de icones no topo', 'player embaixo', 'fila em cartoes'] },
+    { id: 'oddtaxi', name: 'Odd Taxi / Corrida', desc: 'Amarelo de taxi e papel, menu em abas no topo e fila com discos.', icon: 'ph-taxi', category: 'anime', colors: ['#fffdf4', '#a87700', '#2c6e49'], tags: ['menu no topo', 'player embaixo', 'fila com discos numerados'] },
+    { id: 'sk8', name: 'SK8 / Rampa', desc: 'Laranja de pista e ciano, menu inclinado e fila em cartoes.', icon: 'ph-spiral', category: 'anime', colors: ['#191f36', '#ff7a1a', '#4fd1ff'], tags: ['menu a esquerda', 'player flutuante', 'fila em cartoes'] },
+    { id: 'yurionice', name: 'Yuri on Ice / Pista', desc: 'Gelo azul e rosa, menu em abas a direita e cabecalho com losango.', icon: 'ph-snowflake', category: 'anime', colors: ['#ffffff', '#2a6fd6', '#c43d6e'], tags: ['menu a direita', 'player embaixo', 'fila em lista'] },
+    { id: 'ippo', name: 'Hajime no Ippo / Ringue', desc: 'Cordas do ringue e lona, menu no topo e numeros grandes na fila.', icon: 'ph-boxing-glove', category: 'anime', colors: ['#1f1b18', '#ff4d4d', '#4b9ff0'], tags: ['menu no topo', 'player lateral', 'fila com numeros grandes'] },
+    { id: 'deathparade', name: 'Death Parade / Quindecim', desc: 'Bar escuro, lilas e ouro, menu numerado e player lateral.', icon: 'ph-martini', category: 'anime', colors: ['#16161c', '#b9a3ff', '#e8c27a'], tags: ['menu a esquerda', 'player lateral', 'fila em lista'] },
+    { id: 'bungo', name: 'Bungo Stray Dogs / Agencia', desc: 'Paginas de romance e ouro, menu em lista a direita e fila em cartoes.', icon: 'ph-books', category: 'anime', colors: ['#1d2029', '#e0b252', '#6fa3d8'], tags: ['menu a direita', 'player no topo', 'fila em cartoes'] }
+];
 const VOLUME_TEN_THEMES = [
     { id: 'subnautica', name: 'Subnautica / Oceano Alienigena', desc: 'Bolhas e bioluminescencia, menu em cartao e fila com numeros grandes.', icon: 'ph-fish', category: 'games', colors: ['#0b1f2a', '#3fe0d0', '#ffb347'], tags: ['menu em cartao a esquerda', 'player embaixo', 'fila com numeros grandes'] },
     { id: 'hotlinemiami', name: 'Hotline Miami / Neon 89', desc: 'Neon rosa e piso quadriculado, menu no topo e player lateral.', icon: 'ph-phone', category: 'games', colors: ['#1f0f2a', '#ff3fa4', '#3fe8ff'], tags: ['menu no topo', 'player lateral', 'fila com numeros grandes'] },
@@ -191,7 +223,7 @@ const VOLUME_TWO_THEMES = [
     { id: 'cassette', name: 'Cassette Deck / Side A', desc: 'Lado A. Gravado para ouvir de novo.', icon: 'ph-cassette-tape', category: 'design', colors: ['#dedfd8', '#202a2b', '#9d4930'] }
 ];
 // Themes listed under "Novos" in the picker.
-const FLUXO_NEW_THEMES = [...VOLUME_EIGHT_THEMES, ...VOLUME_NINE_THEMES, ...VOLUME_TEN_THEMES];
+const FLUXO_NEW_THEMES = [...VOLUME_EIGHT_THEMES, ...VOLUME_NINE_THEMES, ...VOLUME_TEN_THEMES, ...VOLUME_ELEVEN_THEMES];
 const COLLECTION_THEMES = [
     { id: 'portal', name: 'Portal / Aperture', desc: 'Centro de enriquecimento. Camara de testes 07.', icon: 'ph-aperture' },
     { id: 'residentevil', name: 'Resident Evil / Save Room', desc: 'Raccoon City. Arquivo de sobrevivencia.', icon: 'ph-first-aid-kit' },
@@ -210,7 +242,8 @@ const COLLECTION_THEMES = [
     ...REWORKED_THEMES,
     ...VOLUME_EIGHT_THEMES,
     ...VOLUME_NINE_THEMES,
-    ...VOLUME_TEN_THEMES
+    ...VOLUME_TEN_THEMES,
+    ...VOLUME_ELEVEN_THEMES
 ];
 
 const LEGACY_THEMES = [

@@ -15,7 +15,7 @@ body.volume-seven-theme.mini-mode .player-deck { margin:0 !important; border-ima
 
 /* Demon Slayer / Corpo de Cacadores: nav left, deck side-right, queue rows, menu numbered, header tab. */
 body.theme-demonslayer { --bg-base:#111a16; --bg-panel:#1a2620; --text-main:#eef1e8; --text-muted:#a9b8ad; --neon-cyan:#4fc99a; --neon-pink:#ef6a5a; --neon-purple:#c3a6e6; --theme-line:#33463b; --global-font:'Outfit',Arial,sans-serif; --collection-label:'CORPO DE CACADORES / VIGILIA'; --item-radius:4px; }
-body.theme-demonslayer { background-image:repeating-conic-gradient(#4fc99a14 0 25%, transparent 0 50%) 0 0/48px 48px; }
+body.theme-demonslayer { background-image:repeating-conic-gradient(#4fc99a14 0 25%, transparent 0 50%); background-position:0 0; background-size:48px 48px; background-repeat:repeat; }
 body.theme-demonslayer .sidebar { width:190px; border-right:3px solid #33463b; }
 @media (min-width:1150px) { body.theme-demonslayer:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr) 244px; grid-template-rows:32px minmax(0,1fr); } body.theme-demonslayer:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .app-layout { grid-column:1; grid-row:2; min-height:0; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .player-deck { grid-column:2; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-left:4px solid #4fc99a; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-demonslayer:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-demonslayer .player-deck { background:#1a2620; }
@@ -31,11 +31,11 @@ body.theme-demonslayer .result-item:not(.theme-result-item) { border-bottom:1px 
 body.theme-demonslayer .eq-band { border:1px solid #33463b; border-top:5px solid #4fc99a; border-radius:4px; background:#111a16; } body.theme-demonslayer .eq-band:nth-child(3n) { border-top-color:#ef6a5a; } body.theme-demonslayer .eq-card { border:1px solid #33463b; border-left:4px solid #c3a6e6; border-radius:4px; }
 body.theme-demonslayer.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #4fc99a, 0 0 0 12px #33463b !important; }
 body.theme-demonslayer.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-demonslayer.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #4fc99a; padding-inline:18px; }
-body.theme-demonslayer.party-mode { background-image:repeating-conic-gradient(#4fc99a14 0 25%, transparent 0 50%) 0 0/48px 48px; }
+body.theme-demonslayer.party-mode { background-image:repeating-conic-gradient(#4fc99a14 0 25%, transparent 0 50%); background-position:0 0; background-size:48px 48px; background-repeat:repeat; }
 
 /* My Hero Academia / Agencia: nav top, deck bottom, queue grid, menu pills, header solid. */
 body.theme-heroacademia { --bg-base:#f3efe4; --bg-panel:#fffdf6; --text-main:#1d2440; --text-muted:#4d5677; --neon-cyan:#1f4fbf; --neon-pink:#c8362a; --neon-purple:#a87b00; --theme-line:#cfc6ad; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'AGENCIA DE HEROIS / PLUS ULTRA'; --item-radius:10px; }
-body.theme-heroacademia { background-image:radial-gradient(#cfc6ad 1.2px, transparent 1.6px) 0 0/10px 10px; }
+body.theme-heroacademia { background-image:radial-gradient(#cfc6ad 1.2px, transparent 1.6px); background-position:0 0; background-size:10px 10px; background-repeat:repeat; }
 body.theme-heroacademia:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-heroacademia .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #cfc6ad; }
 body.theme-heroacademia .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -61,11 +61,11 @@ body.theme-heroacademia .result-item:not(.theme-result-item):nth-child(even) { b
 body.theme-heroacademia .eq-band { border:1px solid #cfc6ad; border-top:5px solid #1f4fbf; border-radius:10px; background:#f3efe4; } body.theme-heroacademia .eq-band:nth-child(3n) { border-top-color:#c8362a; } body.theme-heroacademia .eq-card { border:1px solid #cfc6ad; border-left:4px solid #a87b00; border-radius:10px; }
 body.theme-heroacademia.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,61% 22%,85% 15%,78% 39%,100% 50%,78% 61%,85% 85%,61% 78%,50% 100%,39% 78%,15% 85%,22% 61%,0 50%,22% 39%,15% 15%,39% 22%) !important; border:0 !important; box-shadow:0 0 0 6px #1f4fbf, 0 0 0 12px #cfc6ad !important; }
 body.theme-heroacademia.party-mode .np-info { border-top:4px solid #1f4fbf; padding-top:14px; }
-body.theme-heroacademia.party-mode { background-image:radial-gradient(#cfc6ad 1.2px, transparent 1.6px) 0 0/10px 10px; }
+body.theme-heroacademia.party-mode { background-image:radial-gradient(#cfc6ad 1.2px, transparent 1.6px); background-position:0 0; background-size:10px 10px; background-repeat:repeat; }
 
 /* Hunter x Hunter / Licenca: nav rail-left, deck top, queue ticket, menu rail, header outline. */
 body.theme-hunterxhunter { --bg-base:#e7eee6; --bg-panel:#f8fbf6; --text-main:#1f2a24; --text-muted:#4f5f55; --neon-cyan:#23724a; --neon-pink:#b3392c; --neon-purple:#3b5f8a; --theme-line:#bccbbd; --global-font:'Space Mono',monospace; --collection-label:'HUNTER / LICENCA PROFISSIONAL'; --item-radius:8px; }
-body.theme-hunterxhunter { background-image:linear-gradient(#bccbbd55 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#bccbbd55 1px,transparent 1px) 0 0/22px 22px; }
+body.theme-hunterxhunter { background-image:linear-gradient(#bccbbd55 1px,transparent 1px),linear-gradient(90deg,#bccbbd55 1px,transparent 1px); background-position:0 0,0 0; background-size:22px 22px,22px 22px; background-repeat:repeat,repeat; }
 body.theme-hunterxhunter .sidebar { width:76px; border-right:3px solid #bccbbd;  }
 body.theme-hunterxhunter .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-hunterxhunter .brand span { font-size:1.3rem; }
@@ -87,11 +87,11 @@ body.theme-hunterxhunter .result-item:not(.theme-result-item) { margin:6px 10px;
 body.theme-hunterxhunter .eq-band { border:1px solid #bccbbd; border-top:5px solid #23724a; border-radius:8px; background:#e7eee6; } body.theme-hunterxhunter .eq-band:nth-child(3n) { border-top-color:#b3392c; } body.theme-hunterxhunter .eq-card { border:1px solid #bccbbd; border-left:4px solid #3b5f8a; border-radius:8px; }
 body.theme-hunterxhunter.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #23724a, 0 0 0 12px #bccbbd !important; }
 body.theme-hunterxhunter.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-hunterxhunter.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #23724a; padding-inline:18px; }
-body.theme-hunterxhunter.party-mode { background-image:linear-gradient(#bccbbd55 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#bccbbd55 1px,transparent 1px) 0 0/22px 22px; }
+body.theme-hunterxhunter.party-mode { background-image:linear-gradient(#bccbbd55 1px,transparent 1px),linear-gradient(90deg,#bccbbd55 1px,transparent 1px); background-position:0 0,0 0; background-size:22px 22px,22px 22px; background-repeat:repeat,repeat; }
 
 /* Fullmetal Alchemist / Circulo: nav right, deck bottom, queue rows, menu underline, header line. */
 body.theme-alchemist { --bg-base:#1d1712; --bg-panel:#2a211a; --text-main:#f0e4cf; --text-muted:#c3b096; --neon-cyan:#e0ac4a; --neon-pink:#e2685c; --neon-purple:#8fb6d4; --theme-line:#4d3e30; --global-font:'Cinzel',Georgia,serif; --collection-label:'ALQUIMIA / CIRCULO DE TRANSMUTACAO'; --item-radius:2px; }
-body.theme-alchemist { background-image:radial-gradient(circle at 85% 20%,transparent 0 120px,#e0ac4a22 121px 123px,transparent 124px 160px,#e0ac4a18 161px 162px,transparent 163px); }
+body.theme-alchemist { background-image:radial-gradient(circle at 85% 20%,transparent 0 120px,#e0ac4a22 121px 123px,transparent 124px 160px,#e0ac4a18 161px 162px,transparent 163px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-alchemist .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #4d3e30; }
 body.theme-alchemist .player-deck { background:#2a211a; }
 body.theme-alchemist:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:repeating-radial-gradient(circle at 50% 50%,#e0ac4a 0 2px,#2a211a 2px 7px) 6; }
@@ -105,11 +105,11 @@ body.theme-alchemist .result-item:not(.theme-result-item) { border-bottom:1px so
 body.theme-alchemist .eq-band { border:1px solid #4d3e30; border-top:5px solid #e0ac4a; border-radius:2px; background:#1d1712; } body.theme-alchemist .eq-band:nth-child(3n) { border-top-color:#e2685c; } body.theme-alchemist .eq-card { border:1px solid #4d3e30; border-left:4px solid #8fb6d4; border-radius:2px; }
 body.theme-alchemist.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #e0ac4a, 0 0 0 12px #4d3e30 !important; }
 body.theme-alchemist.party-mode .np-info { border-top:4px solid #e0ac4a; padding-top:14px; }
-body.theme-alchemist.party-mode { background-image:radial-gradient(circle at 85% 20%,transparent 0 120px,#e0ac4a22 121px 123px,transparent 124px 160px,#e0ac4a18 161px 162px,transparent 163px); }
+body.theme-alchemist.party-mode { background-image:radial-gradient(circle at 85% 20%,transparent 0 120px,#e0ac4a22 121px 123px,transparent 124px 160px,#e0ac4a18 161px 162px,transparent 163px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Bleach / Sociedade das Almas: nav left, deck top, queue score, menu list, header giant. */
 body.theme-bleach { --bg-base:#0c0c0e; --bg-panel:#151517; --text-main:#f3f3f3; --text-muted:#a9a9ad; --neon-cyan:#ff8a2a; --neon-pink:#7ab4ff; --neon-purple:#d8d8d8; --theme-line:#2c2c30; --global-font:'Outfit',Arial,sans-serif; --collection-label:'SOCIEDADE DAS ALMAS / 13 DIVISOES'; --item-radius:0px; }
-body.theme-bleach { background-image:linear-gradient(90deg,transparent 0 calc(100% - 3px),#2c2c30 calc(100% - 3px)) 0 0/180px 100%; }
+body.theme-bleach { background-image:linear-gradient(90deg,transparent 0 calc(100% - 3px),#2c2c30 calc(100% - 3px)); background-position:0 0; background-size:180px 100%; background-repeat:repeat; }
 body.theme-bleach .sidebar { width:190px; border-right:3px solid #2c2c30; }
 @media (min-width:1100px) { body.theme-bleach:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:32px 122px minmax(0,1fr); } body.theme-bleach:not(.party-mode):not(.mini-mode) #customTitleBar { grid-row:1; } body.theme-bleach:not(.party-mode):not(.mini-mode) .player-deck { grid-row:2; height:122px; padding:12px 18px; gap:16px; border-top:0; border-bottom:4px solid #ff8a2a; } body.theme-bleach:not(.party-mode):not(.mini-mode) .now-playing { width:200px; min-width:0; gap:10px; } body.theme-bleach:not(.party-mode):not(.mini-mode) .volume-container { width:90px; } body.theme-bleach:not(.party-mode):not(.mini-mode) .app-layout { grid-row:3; min-height:0; } }
 body.theme-bleach .player-deck { background:#151517; }
@@ -120,15 +120,15 @@ body.theme-bleach .sidebar-btn { border:0; border-left:4px solid transparent; fo
 body.theme-bleach .sidebar-btn.active { color:#ff8a2a; background:#0c0c0e; border-left-color:#ff8a2a; }
 body.theme-bleach .panel-header { border-bottom:6px solid #ff8a2a; } body.theme-bleach #panelTitle { font-size:1.15rem; font-weight:900; letter-spacing:.04em; }
 body.theme-bleach .result-item:not(.theme-result-item) { border-bottom:2px solid #2c2c30; }
-body.theme-bleach .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ff8a2a; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-bleach .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ff8a2a; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-bleach .eq-band { border:1px solid #2c2c30; border-top:5px solid #ff8a2a; border-radius:0px; background:#0c0c0e; } body.theme-bleach .eq-band:nth-child(3n) { border-top-color:#7ab4ff; } body.theme-bleach .eq-card { border:1px solid #2c2c30; border-left:4px solid #d8d8d8; border-radius:0px; }
 body.theme-bleach.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%) !important; border:0 !important; box-shadow:0 0 0 6px #ff8a2a, 0 0 0 12px #2c2c30 !important; }
 body.theme-bleach.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-bleach.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ff8a2a; padding-inline:18px; }
-body.theme-bleach.party-mode { background-image:linear-gradient(90deg,transparent 0 calc(100% - 3px),#2c2c30 calc(100% - 3px)) 0 0/180px 100%; }
+body.theme-bleach.party-mode { background-image:linear-gradient(90deg,transparent 0 calc(100% - 3px),#2c2c30 calc(100% - 3px)); background-position:0 0; background-size:180px 100%; background-repeat:repeat; }
 
 /* Spy x Family / Operacao Strix: nav bottom, deck float, queue offset, menu boxed, header stamp. */
 body.theme-spyfamily { --bg-base:#f3ead8; --bg-panel:#fbf5e8; --text-main:#2a2320; --text-muted:#62564d; --neon-cyan:#a2342c; --neon-pink:#2f6266; --neon-purple:#8c6420; --theme-line:#d8c8a6; --global-font:Georgia,serif; --collection-label:'OPERACAO STRIX / ARQUIVO WISE'; --item-radius:6px; }
-body.theme-spyfamily { background-image:repeating-linear-gradient(45deg,#d8c8a640 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,#d8c8a640 0 1px,transparent 1px 28px); }
+body.theme-spyfamily { background-image:repeating-linear-gradient(45deg,#d8c8a640 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,#d8c8a640 0 1px,transparent 1px 28px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-spyfamily:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-spyfamily .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #d8c8a6; }
 body.theme-spyfamily .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -152,11 +152,11 @@ body.theme-spyfamily .result-item:not(.theme-result-item):nth-child(even) { marg
 body.theme-spyfamily .eq-band { border:1px solid #d8c8a6; border-top:5px solid #a2342c; border-radius:6px; background:#f3ead8; } body.theme-spyfamily .eq-band:nth-child(3n) { border-top-color:#2f6266; } body.theme-spyfamily .eq-card { border:1px solid #d8c8a6; border-left:4px solid #8c6420; border-radius:6px; }
 body.theme-spyfamily.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #a2342c, 0 0 0 12px #d8c8a6 !important; }
 body.theme-spyfamily.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-spyfamily.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #a2342c; padding-inline:18px; }
-body.theme-spyfamily.party-mode { background-image:repeating-linear-gradient(45deg,#d8c8a640 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,#d8c8a640 0 1px,transparent 1px 28px); }
+body.theme-spyfamily.party-mode { background-image:repeating-linear-gradient(45deg,#d8c8a640 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,#d8c8a640 0 1px,transparent 1px 28px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Frieren / Diario de Viagem: nav rail-right, deck float, queue rows, menu rail, header line. */
 body.theme-frieren { --bg-base:#edf0f4; --bg-panel:#fafbfc; --text-main:#2c3540; --text-muted:#5b6673; --neon-cyan:#3f6f9a; --neon-pink:#7d5aa6; --neon-purple:#4f8a62; --theme-line:#cdd5df; --global-font:Georgia,serif; --collection-label:'DIARIO DE VIAGEM / MIL ANOS'; --item-radius:14px; }
-body.theme-frieren { background-image:radial-gradient(#3f6f9a30 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#7d5aa626 1px,transparent 1.5px) 17px 17px/34px 34px; }
+body.theme-frieren { background-image:radial-gradient(#3f6f9a30 1.5px,transparent 2px),radial-gradient(#7d5aa626 1px,transparent 1.5px); background-position:0 0,17px 17px; background-size:34px 34px,34px 34px; background-repeat:repeat,repeat; }
 body.theme-frieren .sidebar { width:76px; order:2; border-left:3px solid #cdd5df; border-right:0; }
 body.theme-frieren .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-frieren .brand span { font-size:1.3rem; }
@@ -179,7 +179,7 @@ body.theme-frieren .result-item:not(.theme-result-item) { border-bottom:1px soli
 body.theme-frieren .eq-band { border:1px solid #cdd5df; border-top:5px solid #3f6f9a; border-radius:14px; background:#edf0f4; } body.theme-frieren .eq-band:nth-child(3n) { border-top-color:#7d5aa6; } body.theme-frieren .eq-card { border:1px solid #cdd5df; border-left:4px solid #4f8a62; border-radius:14px; }
 body.theme-frieren.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 6px 6px !important; border:0 !important; box-shadow:0 0 0 6px #3f6f9a, 0 0 0 12px #cdd5df !important; }
 body.theme-frieren.party-mode .np-info { border-top:4px solid #3f6f9a; padding-top:14px; }
-body.theme-frieren.party-mode { background-image:radial-gradient(#3f6f9a30 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#7d5aa626 1px,transparent 1.5px) 17px 17px/34px 34px; }
+body.theme-frieren.party-mode { background-image:radial-gradient(#3f6f9a30 1.5px,transparent 2px),radial-gradient(#7d5aa626 1px,transparent 1.5px); background-position:0 0,17px 17px; background-size:34px 34px,34px 34px; background-repeat:repeat,repeat; }
 
 /* Mob Psycho 100 / Medidor: nav top, deck side-right, queue rows, menu pills, header meter. */
 body.theme-mobpsycho { --bg-base:#f5f2ff; --bg-panel:#ffffff; --text-main:#24203a; --text-muted:#5a5478; --neon-cyan:#6236c9; --neon-pink:#d23c70; --neon-purple:#2f7d6b; --theme-line:#d6cff0; --global-font:'Outfit',Arial,sans-serif; --collection-label:'MOB / MEDIDOR 100%'; --item-radius:16px; }
@@ -226,7 +226,7 @@ body.theme-onepunch.party-mode .np-info { border-top:4px solid #c8102e; padding-
 
 /* Tokyo Ghoul / Anteiku: nav right, deck side-left, queue ticket, menu numbered, header tab. */
 body.theme-tokyoghoul { --bg-base:#100b0c; --bg-panel:#1a1214; --text-main:#efe6e6; --text-muted:#b5a5a7; --neon-cyan:#ff4d5a; --neon-pink:#a9b0b8; --neon-purple:#d98c5f; --theme-line:#3a2629; --global-font:'Outfit',Arial,sans-serif; --collection-label:'ANTEIKU / CAFE 20 BAIRRO'; --item-radius:2px; }
-body.theme-tokyoghoul { background-image:linear-gradient(115deg,transparent 0 70%,#ff4d5a12 70% 72%,transparent 72%); }
+body.theme-tokyoghoul { background-image:linear-gradient(115deg,transparent 0 70%,#ff4d5a12 70% 72%,transparent 72%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-tokyoghoul .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #3a2629; }
 @media (min-width:1150px) { body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:244px minmax(0,1fr); grid-template-rows:32px minmax(0,1fr); } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .app-layout { grid-column:2; grid-row:2; min-height:0; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .player-deck { grid-column:1; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-right:4px solid #ff4d5a; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-tokyoghoul:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-tokyoghoul .player-deck { background:#1a1214; }
@@ -242,11 +242,11 @@ body.theme-tokyoghoul .result-item:not(.theme-result-item) { margin:6px 10px; bo
 body.theme-tokyoghoul .eq-band { border:1px solid #3a2629; border-top:5px solid #ff4d5a; border-radius:2px; background:#100b0c; } body.theme-tokyoghoul .eq-band:nth-child(3n) { border-top-color:#a9b0b8; } body.theme-tokyoghoul .eq-card { border:1px solid #3a2629; border-left:4px solid #d98c5f; border-radius:2px; }
 body.theme-tokyoghoul.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%) !important; border:0 !important; box-shadow:0 0 0 6px #ff4d5a, 0 0 0 12px #3a2629 !important; }
 body.theme-tokyoghoul.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-tokyoghoul.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ff4d5a; padding-inline:18px; }
-body.theme-tokyoghoul.party-mode { background-image:linear-gradient(115deg,transparent 0 70%,#ff4d5a12 70% 72%,transparent 72%); }
+body.theme-tokyoghoul.party-mode { background-image:linear-gradient(115deg,transparent 0 70%,#ff4d5a12 70% 72%,transparent 72%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Haikyuu / Quadra: nav top, deck bottom, queue score, menu boxed, header solid. */
 body.theme-haikyuu { --bg-base:#121a2e; --bg-panel:#1a2440; --text-main:#f4f6fb; --text-muted:#aeb8d0; --neon-cyan:#ff8f33; --neon-pink:#f5cf55; --neon-purple:#71c8ff; --theme-line:#2d3a5e; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'QUADRA / SET POINT'; --item-radius:6px; }
-body.theme-haikyuu { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#2d3a5e calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)); }
+body.theme-haikyuu { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#2d3a5e calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-haikyuu:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-haikyuu .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #2d3a5e; }
 body.theme-haikyuu .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -265,15 +265,15 @@ body.theme-haikyuu .sidebar-btn { border:1px solid #2d3a5e; background:#1a2440; 
 body.theme-haikyuu .sidebar-btn.active { background:#f5cf55; color:#111111; border-color:#f5cf55; }
 body.theme-haikyuu .panel-header { background:#ff8f33; color:#111111; }
 body.theme-haikyuu .result-item:not(.theme-result-item) { border-bottom:2px solid #2d3a5e; }
-body.theme-haikyuu .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ff8f33; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-haikyuu .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ff8f33; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-haikyuu .eq-band { border:1px solid #2d3a5e; border-top:5px solid #ff8f33; border-radius:6px; background:#121a2e; } body.theme-haikyuu .eq-band:nth-child(3n) { border-top-color:#f5cf55; } body.theme-haikyuu .eq-card { border:1px solid #2d3a5e; border-left:4px solid #71c8ff; border-radius:6px; }
 body.theme-haikyuu.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #ff8f33, 0 0 0 12px #2d3a5e !important; }
 body.theme-haikyuu.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-haikyuu.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ff8f33; padding-inline:18px; }
-body.theme-haikyuu.party-mode { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#2d3a5e calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)); }
+body.theme-haikyuu.party-mode { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#2d3a5e calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Gurren Lagann / Espiral: nav left, deck top, queue offset, menu tiles, header chamfer. */
 body.theme-gurrenlagann { --bg-base:#1a0d08; --bg-panel:#27140c; --text-main:#fbeee2; --text-muted:#d0b4a2; --neon-cyan:#ff6a2e; --neon-pink:#58bdff; --neon-purple:#ffd25a; --theme-line:#4a2a1c; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'BROCA ESPIRAL / ROMPA OS CEUS'; --item-radius:0px; }
-body.theme-gurrenlagann { background-image:repeating-conic-gradient(from 0deg at 100% 0,#ff6a2e10 0 6deg,transparent 6deg 12deg); }
+body.theme-gurrenlagann { background-image:repeating-conic-gradient(from 0deg at 100% 0,#ff6a2e10 0 6deg,transparent 6deg 12deg); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-gurrenlagann .sidebar { width:190px; border-right:3px solid #4a2a1c; }
 @media (min-width:1100px) { body.theme-gurrenlagann:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:32px 122px minmax(0,1fr); } body.theme-gurrenlagann:not(.party-mode):not(.mini-mode) #customTitleBar { grid-row:1; } body.theme-gurrenlagann:not(.party-mode):not(.mini-mode) .player-deck { grid-row:2; height:122px; padding:12px 18px; gap:16px; border-top:0; border-bottom:4px solid #ff6a2e; } body.theme-gurrenlagann:not(.party-mode):not(.mini-mode) .now-playing { width:200px; min-width:0; gap:10px; } body.theme-gurrenlagann:not(.party-mode):not(.mini-mode) .volume-container { width:90px; } body.theme-gurrenlagann:not(.party-mode):not(.mini-mode) .app-layout { grid-row:3; min-height:0; } }
 body.theme-gurrenlagann .player-deck { background:#27140c; }
@@ -289,11 +289,11 @@ body.theme-gurrenlagann .result-item:not(.theme-result-item):nth-child(even) { m
 body.theme-gurrenlagann .eq-band { border:1px solid #4a2a1c; border-top:5px solid #ff6a2e; border-radius:0px; background:#1a0d08; } body.theme-gurrenlagann .eq-band:nth-child(3n) { border-top-color:#58bdff; } body.theme-gurrenlagann .eq-card { border:1px solid #4a2a1c; border-left:4px solid #ffd25a; border-radius:0px; }
 body.theme-gurrenlagann.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,63% 35%,100% 38%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 38%,37% 35%) !important; border:0 !important; box-shadow:0 0 0 6px #ff6a2e, 0 0 0 12px #4a2a1c !important; }
 body.theme-gurrenlagann.party-mode .np-info { border-top:4px solid #ff6a2e; padding-top:14px; }
-body.theme-gurrenlagann.party-mode { background-image:repeating-conic-gradient(from 0deg at 100% 0,#ff6a2e10 0 6deg,transparent 6deg 12deg); }
+body.theme-gurrenlagann.party-mode { background-image:repeating-conic-gradient(from 0deg at 100% 0,#ff6a2e10 0 6deg,transparent 6deg 12deg); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Kill la Kill / Uniforme: nav rail-left, deck side-right, queue score, menu rail, header giant. */
 body.theme-killlakill { --bg-base:#0b0b0b; --bg-panel:#141414; --text-main:#f5f5f5; --text-muted:#b0b0b0; --neon-cyan:#ff2a3d; --neon-pink:#f5f5f5; --neon-purple:#ffcf3a; --theme-line:#2b2b2b; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'ACADEMIA HONNOUJI / ESTRELA 3'; --item-radius:0px; }
-body.theme-killlakill { background-image:linear-gradient(180deg,#ff2a3d16 0 6px,transparent 6px) 0 0/100% 60px; }
+body.theme-killlakill { background-image:linear-gradient(180deg,#ff2a3d16 0 6px,transparent 6px); background-position:0 0; background-size:100% 60px; background-repeat:repeat; }
 body.theme-killlakill .sidebar { width:76px; border-right:3px solid #2b2b2b;  }
 body.theme-killlakill .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-killlakill .brand span { font-size:1.3rem; }
@@ -312,15 +312,15 @@ body.theme-killlakill .brand { border-bottom:0; box-shadow:inset 0 -5px 0 #ff2a3
 body.theme-killlakill .sidebar-btn.active { background:#ff2a3d; color:#ffffff; box-shadow:0 0 0 2px #2b2b2b; }
 body.theme-killlakill .panel-header { border-bottom:6px solid #ff2a3d; } body.theme-killlakill #panelTitle { font-size:1.15rem; font-weight:900; letter-spacing:.04em; }
 body.theme-killlakill .result-item:not(.theme-result-item) { border-bottom:2px solid #2b2b2b; }
-body.theme-killlakill .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ff2a3d; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-killlakill .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ff2a3d; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-killlakill .eq-band { border:1px solid #2b2b2b; border-top:5px solid #ff2a3d; border-radius:0px; background:#0b0b0b; } body.theme-killlakill .eq-band:nth-child(3n) { border-top-color:#f5f5f5; } body.theme-killlakill .eq-card { border:1px solid #2b2b2b; border-left:4px solid #ffcf3a; border-radius:0px; }
 body.theme-killlakill.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%) !important; border:0 !important; box-shadow:0 0 0 6px #ff2a3d, 0 0 0 12px #2b2b2b !important; }
 body.theme-killlakill.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-killlakill.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #ff2a3d; padding-inline:18px; }
-body.theme-killlakill.party-mode { background-image:linear-gradient(180deg,#ff2a3d16 0 6px,transparent 6px) 0 0/100% 60px; }
+body.theme-killlakill.party-mode { background-image:linear-gradient(180deg,#ff2a3d16 0 6px,transparent 6px); background-position:0 0; background-size:100% 60px; background-repeat:repeat; }
 
 /* Steins;Gate / Divergencia: nav left, deck bottom, queue rows, menu numbered, header nixie. */
 body.theme-steinsgate { --bg-base:#0e0b08; --bg-panel:#17120c; --text-main:#f3e3cc; --text-muted:#bba78c; --neon-cyan:#ffa244; --neon-pink:#6fd3c7; --neon-purple:#e58a8a; --theme-line:#3a2c1d; --global-font:'Space Mono',monospace; --collection-label:'LAB 8 / DIVERGENCIA 1.048596'; --item-radius:4px; }
-body.theme-steinsgate { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); }
+body.theme-steinsgate { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-steinsgate .sidebar { width:190px; border-right:3px solid #3a2c1d; }
 body.theme-steinsgate .player-deck { background:#17120c; }
 body.theme-steinsgate:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:repeating-linear-gradient(90deg,#ffa244 0 3px,transparent 3px 7px) 6; }
@@ -336,11 +336,11 @@ body.theme-steinsgate .result-item:not(.theme-result-item) { border-bottom:1px s
 body.theme-steinsgate .eq-band { border:1px solid #3a2c1d; border-top:5px solid #ffa244; border-radius:4px; background:#0e0b08; } body.theme-steinsgate .eq-band:nth-child(3n) { border-top-color:#6fd3c7; } body.theme-steinsgate .eq-card { border:1px solid #3a2c1d; border-left:4px solid #e58a8a; border-radius:4px; }
 body.theme-steinsgate.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #ffa244, 0 0 0 12px #3a2c1d !important; }
 body.theme-steinsgate.party-mode .np-info { border-top:4px solid #ffa244; padding-top:14px; }
-body.theme-steinsgate.party-mode { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); }
+body.theme-steinsgate.party-mode { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Code Geass / Xeque: nav right, deck top, queue grid, menu list, header line. */
 body.theme-codegeass { --bg-base:#120c1c; --bg-panel:#1c1429; --text-main:#efe9f7; --text-muted:#b6a9c9; --neon-cyan:#e05ad8; --neon-pink:#e8c15a; --neon-purple:#8fb0ff; --theme-line:#3a2b52; --global-font:'Cinzel',Georgia,serif; --collection-label:'ORDEM DOS CAVALEIROS NEGROS'; --item-radius:2px; }
-body.theme-codegeass { background-image:repeating-conic-gradient(#e05ad80f 0 25%,transparent 0 50%) 0 0/64px 64px; }
+body.theme-codegeass { background-image:repeating-conic-gradient(#e05ad80f 0 25%,transparent 0 50%); background-position:0 0; background-size:64px 64px; background-repeat:repeat; }
 body.theme-codegeass .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #3a2b52; }
 @media (min-width:1100px) { body.theme-codegeass:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:32px 122px minmax(0,1fr); } body.theme-codegeass:not(.party-mode):not(.mini-mode) #customTitleBar { grid-row:1; } body.theme-codegeass:not(.party-mode):not(.mini-mode) .player-deck { grid-row:2; height:122px; padding:12px 18px; gap:16px; border-top:0; border-bottom:4px solid #e05ad8; } body.theme-codegeass:not(.party-mode):not(.mini-mode) .now-playing { width:200px; min-width:0; gap:10px; } body.theme-codegeass:not(.party-mode):not(.mini-mode) .volume-container { width:90px; } body.theme-codegeass:not(.party-mode):not(.mini-mode) .app-layout { grid-row:3; min-height:0; } }
 body.theme-codegeass .player-deck { background:#1c1429; }
@@ -358,11 +358,11 @@ body.theme-codegeass .result-item:not(.theme-result-item):nth-child(even) { bord
 body.theme-codegeass .eq-band { border:1px solid #3a2b52; border-top:5px solid #e05ad8; border-radius:2px; background:#120c1c; } body.theme-codegeass .eq-band:nth-child(3n) { border-top-color:#e8c15a; } body.theme-codegeass .eq-card { border:1px solid #3a2b52; border-left:4px solid #8fb0ff; border-radius:2px; }
 body.theme-codegeass.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #e05ad8, 0 0 0 12px #3a2b52 !important; }
 body.theme-codegeass.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-codegeass.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #e05ad8; padding-inline:18px; }
-body.theme-codegeass.party-mode { background-image:repeating-conic-gradient(#e05ad80f 0 25%,transparent 0 50%) 0 0/64px 64px; }
+body.theme-codegeass.party-mode { background-image:repeating-conic-gradient(#e05ad80f 0 25%,transparent 0 50%); background-position:0 0; background-size:64px 64px; background-repeat:repeat; }
 
 /* Berserk / Marca: nav left, deck float, queue ticket, menu underline, header rivet. */
 body.theme-berserk { --bg-base:#100f0e; --bg-panel:#1a1816; --text-main:#e8e2d8; --text-muted:#aba396; --neon-cyan:#d0503f; --neon-pink:#a9a99f; --neon-purple:#c99b4a; --theme-line:#38332d; --global-font:'Cinzel',Georgia,serif; --collection-label:'BANDO DO FALCAO / ECLIPSE'; --item-radius:0px; }
-body.theme-berserk { background-image:radial-gradient(circle,#38332d 1.5px,transparent 2px) 0 0/40px 40px; }
+body.theme-berserk { background-image:radial-gradient(circle,#38332d 1.5px,transparent 2px); background-position:0 0; background-size:40px 40px; background-repeat:repeat; }
 body.theme-berserk .sidebar { width:190px; border-right:3px solid #38332d; }
 body.theme-berserk:not(.party-mode):not(.mini-mode) .player-deck { margin:0 12px 10px; border:2px solid #38332d; border-radius:8px; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 body.theme-berserk .player-deck { background:#1a1816; }
@@ -377,11 +377,11 @@ body.theme-berserk .result-item:not(.theme-result-item) { margin:6px 10px; borde
 body.theme-berserk .eq-band { border:1px solid #38332d; border-top:5px solid #d0503f; border-radius:0px; background:#100f0e; } body.theme-berserk .eq-band:nth-child(3n) { border-top-color:#a9a99f; } body.theme-berserk .eq-card { border:1px solid #38332d; border-left:4px solid #c99b4a; border-radius:0px; }
 body.theme-berserk.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%) !important; border:0 !important; box-shadow:0 0 0 6px #d0503f, 0 0 0 12px #38332d !important; }
 body.theme-berserk.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-berserk.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #d0503f; padding-inline:18px; }
-body.theme-berserk.party-mode { background-image:radial-gradient(circle,#38332d 1.5px,transparent 2px) 0 0/40px 40px; }
+body.theme-berserk.party-mode { background-image:radial-gradient(circle,#38332d 1.5px,transparent 2px); background-position:0 0; background-size:40px 40px; background-repeat:repeat; }
 
 /* Vinland Saga / Mar do Norte: nav top, deck float, queue rows, menu underline, header line. */
 body.theme-vinland { --bg-base:#e6ecee; --bg-panel:#f5f8f9; --text-main:#1f2c33; --text-muted:#4e5f68; --neon-cyan:#255a7a; --neon-pink:#a0532a; --neon-purple:#4b7a4c; --theme-line:#c4d0d5; --global-font:Georgia,serif; --collection-label:'MAR DO NORTE / TERRA PROMETIDA'; --item-radius:8px; }
-body.theme-vinland { background-image:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 22px,#c4d0d560 22px 23px); }
+body.theme-vinland { background-image:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 22px,#c4d0d560 22px 23px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-vinland:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-vinland .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #c4d0d5; }
 body.theme-vinland .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -404,11 +404,11 @@ body.theme-vinland .result-item:not(.theme-result-item) { border-bottom:1px soli
 body.theme-vinland .eq-band { border:1px solid #c4d0d5; border-top:5px solid #255a7a; border-radius:8px; background:#e6ecee; } body.theme-vinland .eq-band:nth-child(3n) { border-top-color:#a0532a; } body.theme-vinland .eq-card { border:1px solid #c4d0d5; border-left:4px solid #4b7a4c; border-radius:8px; }
 body.theme-vinland.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 6px 6px !important; border:0 !important; box-shadow:0 0 0 6px #255a7a, 0 0 0 12px #c4d0d5 !important; }
 body.theme-vinland.party-mode .np-info { border-top:4px solid #255a7a; padding-top:14px; }
-body.theme-vinland.party-mode { background-image:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 22px,#c4d0d560 22px 23px); }
+body.theme-vinland.party-mode { background-image:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 22px,#c4d0d560 22px 23px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Cyberpunk Edgerunners / Netrunner: nav bottom, deck side-right, queue offset, menu pills, header chamfer. */
 body.theme-edgerunners { --bg-base:#0d0f14; --bg-panel:#151a22; --text-main:#f2f7f2; --text-muted:#a8b3b0; --neon-cyan:#f6e94b; --neon-pink:#3ee6d6; --neon-purple:#ff5c93; --theme-line:#2a3340; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'NIGHT CITY / NETRUNNER'; --item-radius:0px; }
-body.theme-edgerunners { background-image:linear-gradient(0deg,transparent 0 calc(100% - 2px),#3ee6d622 calc(100% - 2px)) 0 0/100% 46px; }
+body.theme-edgerunners { background-image:linear-gradient(0deg,transparent 0 calc(100% - 2px),#3ee6d622 calc(100% - 2px)); background-position:0 0; background-size:100% 46px; background-repeat:repeat; }
 body.theme-edgerunners:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-edgerunners .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #2a3340; }
 body.theme-edgerunners .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -431,11 +431,11 @@ body.theme-edgerunners .result-item:not(.theme-result-item):nth-child(even) { ma
 body.theme-edgerunners .eq-band { border:1px solid #2a3340; border-top:5px solid #f6e94b; border-radius:0px; background:#0d0f14; } body.theme-edgerunners .eq-band:nth-child(3n) { border-top-color:#3ee6d6; } body.theme-edgerunners .eq-card { border:1px solid #2a3340; border-left:4px solid #ff5c93; border-radius:0px; }
 body.theme-edgerunners.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%) !important; border:0 !important; box-shadow:0 0 0 6px #f6e94b, 0 0 0 12px #2a3340 !important; }
 body.theme-edgerunners.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-edgerunners.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #f6e94b; padding-inline:18px; }
-body.theme-edgerunners.party-mode { background-image:linear-gradient(0deg,transparent 0 calc(100% - 2px),#3ee6d622 calc(100% - 2px)) 0 0/100% 46px; }
+body.theme-edgerunners.party-mode { background-image:linear-gradient(0deg,transparent 0 calc(100% - 2px),#3ee6d622 calc(100% - 2px)); background-position:0 0; background-size:100% 46px; background-repeat:repeat; }
 
 /* Ghost in the Shell / Secao 9: nav rail-right, deck top, queue rows, menu rail, header outline. */
 body.theme-ghostshell { --bg-base:#07120f; --bg-panel:#0d1d18; --text-main:#d8f5e6; --text-muted:#8fb9a4; --neon-cyan:#3de6a2; --neon-pink:#86b8ff; --neon-purple:#e8d36a; --theme-line:#1e3a31; --global-font:'Fira Code',monospace; --collection-label:'SECAO 9 / CIBERCEREBRO'; --item-radius:2px; }
-body.theme-ghostshell { background-image:linear-gradient(#3de6a214 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#3de6a214 1px,transparent 1px) 0 0/18px 18px; }
+body.theme-ghostshell { background-image:linear-gradient(#3de6a214 1px,transparent 1px),linear-gradient(90deg,#3de6a214 1px,transparent 1px); background-position:0 0,0 0; background-size:18px 18px,18px 18px; background-repeat:repeat,repeat; }
 body.theme-ghostshell .sidebar { width:76px; order:2; border-left:3px solid #1e3a31; border-right:0; }
 body.theme-ghostshell .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-ghostshell .brand span { font-size:1.3rem; }
@@ -457,11 +457,11 @@ body.theme-ghostshell .result-item:not(.theme-result-item) { border-bottom:1px s
 body.theme-ghostshell .eq-band { border:1px solid #1e3a31; border-top:5px solid #3de6a2; border-radius:2px; background:#07120f; } body.theme-ghostshell .eq-band:nth-child(3n) { border-top-color:#86b8ff; } body.theme-ghostshell .eq-card { border:1px solid #1e3a31; border-left:4px solid #e8d36a; border-radius:2px; }
 body.theme-ghostshell.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #3de6a2, 0 0 0 12px #1e3a31 !important; }
 body.theme-ghostshell.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-ghostshell.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #3de6a2; padding-inline:18px; }
-body.theme-ghostshell.party-mode { background-image:linear-gradient(#3de6a214 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#3de6a214 1px,transparent 1px) 0 0/18px 18px; }
+body.theme-ghostshell.party-mode { background-image:linear-gradient(#3de6a214 1px,transparent 1px),linear-gradient(90deg,#3de6a214 1px,transparent 1px); background-position:0 0,0 0; background-size:18px 18px,18px 18px; background-repeat:repeat,repeat; }
 
 /* Violet Evergarden / Cartas: nav left, deck bottom, queue offset, menu pills, header stamp. */
 body.theme-violet { --bg-base:#f2ece1; --bg-panel:#fbf7ef; --text-main:#2d2a3a; --text-muted:#625c70; --neon-cyan:#2e4a7d; --neon-pink:#a1445a; --neon-purple:#6a7d3e; --theme-line:#d9cfbd; --global-font:Georgia,serif; --collection-label:'CARTAS / BONECA DE AUTOMEMORIAS'; --item-radius:4px; }
-body.theme-violet { background-image:repeating-linear-gradient(0deg,#d9cfbd70 0 1px,transparent 1px 28px); }
+body.theme-violet { background-image:repeating-linear-gradient(0deg,#d9cfbd70 0 1px,transparent 1px 28px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-violet .sidebar { width:190px; border-right:3px solid #d9cfbd; }
 body.theme-violet .player-deck { background:#fbf7ef; }
 body.theme-violet:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:repeating-linear-gradient(90deg,#2e4a7d 0 18px,#fbf7ef 18px 24px) 6; }
@@ -476,11 +476,11 @@ body.theme-violet .result-item:not(.theme-result-item):nth-child(even) { margin:
 body.theme-violet .eq-band { border:1px solid #d9cfbd; border-top:5px solid #2e4a7d; border-radius:4px; background:#f2ece1; } body.theme-violet .eq-band:nth-child(3n) { border-top-color:#a1445a; } body.theme-violet .eq-card { border:1px solid #d9cfbd; border-left:4px solid #6a7d3e; border-radius:4px; }
 body.theme-violet.party-mode .np-cover:not(.video-active) { border-radius:2px !important; clip-path:polygon(0 0,50% 14%,100% 0,100% 100%,0 100%) !important; border:0 !important; box-shadow:0 0 0 6px #2e4a7d, 0 0 0 12px #d9cfbd !important; }
 body.theme-violet.party-mode .np-info { border-top:4px solid #2e4a7d; padding-top:14px; }
-body.theme-violet.party-mode { background-image:repeating-linear-gradient(0deg,#d9cfbd70 0 1px,transparent 1px 28px); }
+body.theme-violet.party-mode { background-image:repeating-linear-gradient(0deg,#d9cfbd70 0 1px,transparent 1px 28px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Bocchi the Rock / Pedaleira: nav right, deck float, queue grid, menu tiles, header solid. */
 body.theme-bocchi { --bg-base:#f7dfe6; --bg-panel:#fff4f7; --text-main:#2a2130; --text-muted:#655570; --neon-cyan:#c1306b; --neon-pink:#2a69ab; --neon-purple:#a77a00; --theme-line:#e4bccb; --global-font:'Outfit',Arial,sans-serif; --collection-label:'KESSOKU BAND / AO VIVO'; --item-radius:12px; }
-body.theme-bocchi { background-image:radial-gradient(circle at 10% 90%,#c1306b14 0 60px,transparent 61px),radial-gradient(circle at 90% 10%,#2a69ab12 0 80px,transparent 81px); }
+body.theme-bocchi { background-image:radial-gradient(circle at 10% 90%,#c1306b14 0 60px,transparent 61px),radial-gradient(circle at 90% 10%,#2a69ab12 0 80px,transparent 81px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-bocchi .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #e4bccb; }
 body.theme-bocchi:not(.party-mode):not(.mini-mode) .player-deck { margin:0 12px 10px; border:2px solid #e4bccb; border-radius:24px; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 body.theme-bocchi .player-deck { background:#fff4f7; }
@@ -500,11 +500,11 @@ body.theme-bocchi .result-item:not(.theme-result-item):nth-child(even) { border-
 body.theme-bocchi .eq-band { border:1px solid #e4bccb; border-top:5px solid #c1306b; border-radius:12px; background:#f7dfe6; } body.theme-bocchi .eq-band:nth-child(3n) { border-top-color:#2a69ab; } body.theme-bocchi .eq-card { border:1px solid #e4bccb; border-left:4px solid #a77a00; border-radius:12px; }
 body.theme-bocchi.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 50% 50% / 38% 38% 62% 62% !important; border:0 !important; box-shadow:0 0 0 6px #c1306b, 0 0 0 12px #e4bccb !important; }
 body.theme-bocchi.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-bocchi.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #c1306b; padding-inline:18px; }
-body.theme-bocchi.party-mode { background-image:radial-gradient(circle at 10% 90%,#c1306b14 0 60px,transparent 61px),radial-gradient(circle at 90% 10%,#2a69ab12 0 80px,transparent 81px); }
+body.theme-bocchi.party-mode { background-image:radial-gradient(circle at 10% 90%,#c1306b14 0 60px,transparent 61px),radial-gradient(circle at 90% 10%,#2a69ab12 0 80px,transparent 81px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Oshi no Ko / Palco: nav top, deck side-left, queue rows, menu pills, header tab. */
 body.theme-oshinoko { --bg-base:#160d1f; --bg-panel:#22142f; --text-main:#fbefff; --text-muted:#c8b2d6; --neon-cyan:#ff6cbc; --neon-pink:#86dcff; --neon-purple:#ffd36a; --theme-line:#3e2a52; --global-font:'Outfit',Arial,sans-serif; --collection-label:'PALCO / B KOMACHI'; --item-radius:18px; }
-body.theme-oshinoko { background-image:radial-gradient(#ffd36a55 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(#ff6cbc40 1px,transparent 1.5px) 20px 20px/40px 40px; }
+body.theme-oshinoko { background-image:radial-gradient(#ffd36a55 1px,transparent 1.5px),radial-gradient(#ff6cbc40 1px,transparent 1.5px); background-position:0 0,20px 20px; background-size:40px 40px,40px 40px; background-repeat:repeat,repeat; }
 body.theme-oshinoko:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-oshinoko .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #3e2a52; }
 body.theme-oshinoko .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -526,11 +526,11 @@ body.theme-oshinoko .result-item:not(.theme-result-item) { border-bottom:1px sol
 body.theme-oshinoko .eq-band { border:1px solid #3e2a52; border-top:5px solid #ff6cbc; border-radius:18px; background:#160d1f; } body.theme-oshinoko .eq-band:nth-child(3n) { border-top-color:#86dcff; } body.theme-oshinoko .eq-card { border:1px solid #3e2a52; border-left:4px solid #ffd36a; border-radius:18px; }
 body.theme-oshinoko.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,63% 35%,100% 38%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 38%,37% 35%) !important; border:0 !important; box-shadow:0 0 0 6px #ff6cbc, 0 0 0 12px #3e2a52 !important; }
 body.theme-oshinoko.party-mode .np-info { border-top:4px solid #ff6cbc; padding-top:14px; }
-body.theme-oshinoko.party-mode { background-image:radial-gradient(#ffd36a55 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(#ff6cbc40 1px,transparent 1.5px) 20px 20px/40px 40px; }
+body.theme-oshinoko.party-mode { background-image:radial-gradient(#ffd36a55 1px,transparent 1.5px),radial-gradient(#ff6cbc40 1px,transparent 1.5px); background-position:0 0,20px 20px; background-size:40px 40px,40px 40px; background-repeat:repeat,repeat; }
 
 /* Blue Lock / Ego: nav rail-left, deck bottom, queue grid, menu rail, header outline. */
 body.theme-bluelock { --bg-base:#0b1730; --bg-panel:#10203f; --text-main:#eaf2ff; --text-muted:#a9bbdc; --neon-cyan:#4f93ff; --neon-pink:#c8f04b; --neon-purple:#ff7a7a; --theme-line:#22396a; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'BLUE LOCK / EGO ACIMA DE TUDO'; --item-radius:6px; }
-body.theme-bluelock { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#22396a calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle at 50% 50%,transparent 0 90px,#22396a 90px 92px,transparent 92px); }
+body.theme-bluelock { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#22396a calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle at 50% 50%,transparent 0 90px,#22396a 90px 92px,transparent 92px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-bluelock .sidebar { width:76px; border-right:3px solid #22396a;  }
 body.theme-bluelock .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-bluelock .brand span { font-size:1.3rem; }
@@ -556,11 +556,11 @@ body.theme-bluelock .result-item:not(.theme-result-item):nth-child(even) { borde
 body.theme-bluelock .eq-band { border:1px solid #22396a; border-top:5px solid #4f93ff; border-radius:6px; background:#0b1730; } body.theme-bluelock .eq-band:nth-child(3n) { border-top-color:#c8f04b; } body.theme-bluelock .eq-card { border:1px solid #22396a; border-left:4px solid #ff7a7a; border-radius:6px; }
 body.theme-bluelock.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%) !important; border:0 !important; box-shadow:0 0 0 6px #4f93ff, 0 0 0 12px #22396a !important; }
 body.theme-bluelock.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-bluelock.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #4f93ff; padding-inline:18px; }
-body.theme-bluelock.party-mode { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#22396a calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle at 50% 50%,transparent 0 90px,#22396a 90px 92px,transparent 92px); }
+body.theme-bluelock.party-mode { background-image:linear-gradient(90deg,transparent 0 calc(50% - 1px),#22396a calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle at 50% 50%,transparent 0 90px,#22396a 90px 92px,transparent 92px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Solo Leveling / Sistema: nav bottom, deck top, queue rows, menu tiles, header system. */
 body.theme-sololeveling { --bg-base:#0a0f1f; --bg-panel:#0f1830; --text-main:#e8f0ff; --text-muted:#a3b4d6; --neon-cyan:#55a8ff; --neon-pink:#b585ff; --neon-purple:#ffcf5a; --theme-line:#20335c; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'SISTEMA / NIVEL MAXIMO'; --item-radius:4px; }
-body.theme-sololeveling { background-image:radial-gradient(ellipse at 50% -10%,#55a8ff22,transparent 55%); }
+body.theme-sololeveling { background-image:radial-gradient(ellipse at 50% -10%,#55a8ff22,transparent 55%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-sololeveling:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-sololeveling .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #20335c; }
 body.theme-sololeveling .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -582,11 +582,11 @@ body.theme-sololeveling .result-item:not(.theme-result-item) { border-bottom:1px
 body.theme-sololeveling .eq-band { border:1px solid #20335c; border-top:5px solid #55a8ff; border-radius:4px; background:#0a0f1f; } body.theme-sololeveling .eq-band:nth-child(3n) { border-top-color:#b585ff; } body.theme-sololeveling .eq-card { border:1px solid #20335c; border-left:4px solid #ffcf5a; border-radius:4px; }
 body.theme-sololeveling.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #55a8ff, 0 0 0 12px #20335c !important; }
 body.theme-sololeveling.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-sololeveling.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #55a8ff; padding-inline:18px; }
-body.theme-sololeveling.party-mode { background-image:radial-gradient(ellipse at 50% -10%,#55a8ff22,transparent 55%); }
+body.theme-sololeveling.party-mode { background-image:radial-gradient(ellipse at 50% -10%,#55a8ff22,transparent 55%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Made in Abyss / Camadas: nav top, deck float, queue score, menu boxed, header line. */
 body.theme-madeinabyss { --bg-base:#e9e0cf; --bg-panel:#f6efe1; --text-main:#2b2418; --text-muted:#62563f; --neon-cyan:#8a3b1d; --neon-pink:#2c6a6a; --neon-purple:#6b5a1d; --theme-line:#cdbf9f; --global-font:Georgia,serif; --collection-label:'ABISMO / SEXTA CAMADA'; --item-radius:10px; }
-body.theme-madeinabyss { background-image:linear-gradient(180deg,transparent 0 33%,#cdbf9f50 33% 34%,transparent 34% 66%,#cdbf9f50 66% 67%,transparent 67%); }
+body.theme-madeinabyss { background-image:linear-gradient(180deg,transparent 0 33%,#cdbf9f50 33% 34%,transparent 34% 66%,#cdbf9f50 66% 67%,transparent 67%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-madeinabyss:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-madeinabyss .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #cdbf9f; }
 body.theme-madeinabyss .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -606,15 +606,15 @@ body.theme-madeinabyss .sidebar-btn { border:1px solid #cdbf9f; background:#f6ef
 body.theme-madeinabyss .sidebar-btn.active { background:#2c6a6a; color:#ffffff; border-color:#2c6a6a; }
 body.theme-madeinabyss .panel-header { border-bottom:2px solid #8a3b1d; letter-spacing:.08em; }
 body.theme-madeinabyss .result-item:not(.theme-result-item) { border-bottom:2px solid #cdbf9f; }
-body.theme-madeinabyss .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#8a3b1d; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-madeinabyss .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#8a3b1d; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-madeinabyss .eq-band { border:1px solid #cdbf9f; border-top:5px solid #8a3b1d; border-radius:10px; background:#e9e0cf; } body.theme-madeinabyss .eq-band:nth-child(3n) { border-top-color:#2c6a6a; } body.theme-madeinabyss .eq-card { border:1px solid #cdbf9f; border-left:4px solid #6b5a1d; border-radius:10px; }
 body.theme-madeinabyss.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 6px 6px !important; border:0 !important; box-shadow:0 0 0 6px #8a3b1d, 0 0 0 12px #cdbf9f !important; }
 body.theme-madeinabyss.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-madeinabyss.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #8a3b1d; padding-inline:18px; }
-body.theme-madeinabyss.party-mode { background-image:linear-gradient(180deg,transparent 0 33%,#cdbf9f50 33% 34%,transparent 34% 66%,#cdbf9f50 66% 67%,transparent 67%); }
+body.theme-madeinabyss.party-mode { background-image:linear-gradient(180deg,transparent 0 33%,#cdbf9f50 33% 34%,transparent 34% 66%,#cdbf9f50 66% 67%,transparent 67%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Samurai Champloo / Edo Beats: nav left, deck side-right, queue offset, menu underline, header stamp. */
 body.theme-champloo { --bg-base:#f1e6d0; --bg-panel:#faf3e3; --text-main:#2b211a; --text-muted:#665446; --neon-cyan:#ae3a1a; --neon-pink:#265f6c; --neon-purple:#7a5c1a; --theme-line:#d8c6a2; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'EDO BEATS / VIAGEM DO GIRASSOL'; --item-radius:2px; }
-body.theme-champloo { background-image:radial-gradient(circle at 92% 88%,transparent 0 70px,#ae3a1a20 71px 80px,transparent 81px); }
+body.theme-champloo { background-image:radial-gradient(circle at 92% 88%,transparent 0 70px,#ae3a1a20 71px 80px,transparent 81px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-champloo .sidebar { width:190px; border-right:3px solid #d8c6a2; }
 @media (min-width:1150px) { body.theme-champloo:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr) 244px; grid-template-rows:32px minmax(0,1fr); } body.theme-champloo:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-champloo:not(.party-mode):not(.mini-mode) .app-layout { grid-column:1; grid-row:2; min-height:0; } body.theme-champloo:not(.party-mode):not(.mini-mode) .player-deck { grid-column:2; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-left:4px solid #ae3a1a; } body.theme-champloo:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-champloo:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-champloo:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-champloo:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-champloo:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-champloo:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-champloo .player-deck { background:#faf3e3; }
@@ -629,11 +629,11 @@ body.theme-champloo .result-item:not(.theme-result-item):nth-child(even) { margi
 body.theme-champloo .eq-band { border:1px solid #d8c6a2; border-top:5px solid #ae3a1a; border-radius:2px; background:#f1e6d0; } body.theme-champloo .eq-band:nth-child(3n) { border-top-color:#265f6c; } body.theme-champloo .eq-card { border:1px solid #d8c6a2; border-left:4px solid #7a5c1a; border-radius:2px; }
 body.theme-champloo.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #ae3a1a, 0 0 0 12px #d8c6a2 !important; }
 body.theme-champloo.party-mode .np-info { border-top:4px solid #ae3a1a; padding-top:14px; }
-body.theme-champloo.party-mode { background-image:radial-gradient(circle at 92% 88%,transparent 0 70px,#ae3a1a20 71px 80px,transparent 81px); }
+body.theme-champloo.party-mode { background-image:radial-gradient(circle at 92% 88%,transparent 0 70px,#ae3a1a20 71px 80px,transparent 81px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Trigun / Planeta Areia: nav right, deck bottom, queue score, menu tiles, header tab. */
 body.theme-trigun { --bg-base:#f4e3c3; --bg-panel:#fbf1dc; --text-main:#3a1f14; --text-muted:#6e4c3a; --neon-cyan:#b0241c; --neon-pink:#1d6a86; --neon-purple:#7a5a1a; --theme-line:#e0c79c; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'PLANETA AREIA / 60 BILHOES'; --item-radius:0px; }
-body.theme-trigun { background-image:radial-gradient(circle at 85% 12%,#b0241c26 0 36px,transparent 37px),radial-gradient(circle at 93% 22%,#7a5a1a22 0 22px,transparent 23px); }
+body.theme-trigun { background-image:radial-gradient(circle at 85% 12%,#b0241c26 0 36px,transparent 37px),radial-gradient(circle at 93% 22%,#7a5a1a22 0 22px,transparent 23px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-trigun .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #e0c79c; }
 body.theme-trigun .player-deck { background:#fbf1dc; }
 body.theme-trigun:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:linear-gradient(90deg,#b0241c 0 50%,#7a5a1a 50%) 6; }
@@ -645,15 +645,15 @@ body.theme-trigun .sidebar-btn { border:2px solid #e0c79c; border-radius:0px; ba
 body.theme-trigun .sidebar-btn.active { background:#b0241c; color:#ffffff; }
 body.theme-trigun .panel-header { border-bottom:3px solid #b0241c; } body.theme-trigun #panelTitle { background:#b0241c; color:#ffffff; padding:4px 12px; border-radius:0px 0px 0 0; }
 body.theme-trigun .result-item:not(.theme-result-item) { border-bottom:2px solid #e0c79c; }
-body.theme-trigun .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#b0241c; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-trigun .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#b0241c; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-trigun .eq-band { border:1px solid #e0c79c; border-top:5px solid #b0241c; border-radius:0px; background:#f4e3c3; } body.theme-trigun .eq-band:nth-child(3n) { border-top-color:#1d6a86; } body.theme-trigun .eq-card { border:1px solid #e0c79c; border-left:4px solid #7a5a1a; border-radius:0px; }
 body.theme-trigun.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #b0241c, 0 0 0 12px #e0c79c !important; }
 body.theme-trigun.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-trigun.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #b0241c; padding-inline:18px; }
-body.theme-trigun.party-mode { background-image:radial-gradient(circle at 85% 12%,#b0241c26 0 36px,transparent 37px),radial-gradient(circle at 93% 22%,#7a5a1a22 0 22px,transparent 23px); }
+body.theme-trigun.party-mode { background-image:radial-gradient(circle at 85% 12%,#b0241c26 0 36px,transparent 37px),radial-gradient(circle at 93% 22%,#7a5a1a22 0 22px,transparent 23px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Yu Yu Hakusho / Detetive: nav rail-left, deck top, queue offset, menu rail, header glow. */
 body.theme-yuyuhakusho { --bg-base:#0f1a12; --bg-panel:#16261b; --text-main:#eef7ea; --text-muted:#a7c0a5; --neon-cyan:#62d66f; --neon-pink:#ffcf43; --neon-purple:#7fc1ff; --theme-line:#2a4430; --global-font:'Outfit',Arial,sans-serif; --collection-label:'DETETIVE ESPIRITUAL / REIKAI'; --item-radius:10px; }
-body.theme-yuyuhakusho { background-image:radial-gradient(ellipse at 0 100%,#62d66f1e,transparent 55%); }
+body.theme-yuyuhakusho { background-image:radial-gradient(ellipse at 0 100%,#62d66f1e,transparent 55%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-yuyuhakusho .sidebar { width:76px; border-right:3px solid #2a4430;  }
 body.theme-yuyuhakusho .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-yuyuhakusho .brand span { font-size:1.3rem; }
@@ -676,11 +676,11 @@ body.theme-yuyuhakusho .result-item:not(.theme-result-item):nth-child(even) { ma
 body.theme-yuyuhakusho .eq-band { border:1px solid #2a4430; border-top:5px solid #62d66f; border-radius:10px; background:#0f1a12; } body.theme-yuyuhakusho .eq-band:nth-child(3n) { border-top-color:#ffcf43; } body.theme-yuyuhakusho .eq-card { border:1px solid #2a4430; border-left:4px solid #7fc1ff; border-radius:10px; }
 body.theme-yuyuhakusho.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #62d66f, 0 0 0 12px #2a4430 !important; }
 body.theme-yuyuhakusho.party-mode .np-info { border-top:4px solid #62d66f; padding-top:14px; }
-body.theme-yuyuhakusho.party-mode { background-image:radial-gradient(ellipse at 0 100%,#62d66f1e,transparent 55%); }
+body.theme-yuyuhakusho.party-mode { background-image:radial-gradient(ellipse at 0 100%,#62d66f1e,transparent 55%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Serial Experiments Lain / Wired: nav left, deck float, queue ticket, menu numbered, header nixie. */
 body.theme-lain { --bg-base:#0b0b10; --bg-panel:#12121a; --text-main:#e6e3f0; --text-muted:#a7a2bb; --neon-cyan:#c9a0ff; --neon-pink:#ff7373; --neon-purple:#8ee0c1; --theme-line:#2a2838; --global-font:'VT323','Space Mono',monospace; --collection-label:'WIRED / PROTOCOLO 7'; --item-radius:0px; }
-body.theme-lain { background-image:linear-gradient(170deg,transparent 0 30%,#2a2838 30% calc(30% + 1px),transparent calc(30% + 1px) 60%,#2a2838 60% calc(60% + 1px),transparent calc(60% + 1px)); }
+body.theme-lain { background-image:linear-gradient(170deg,transparent 0 30%,#2a2838 30% calc(30% + 1px),transparent calc(30% + 1px) 60%,#2a2838 60% calc(60% + 1px),transparent calc(60% + 1px)); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-lain .sidebar { width:190px; border-right:3px solid #2a2838; }
 body.theme-lain:not(.party-mode):not(.mini-mode) .player-deck { margin:0 12px 10px; border:2px solid #2a2838; border-radius:8px; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 body.theme-lain .player-deck { background:#12121a; }
@@ -697,11 +697,11 @@ body.theme-lain .result-item:not(.theme-result-item) { margin:6px 10px; border:1
 body.theme-lain .eq-band { border:1px solid #2a2838; border-top:5px solid #c9a0ff; border-radius:0px; background:#0b0b10; } body.theme-lain .eq-band:nth-child(3n) { border-top-color:#ff7373; } body.theme-lain .eq-card { border:1px solid #2a2838; border-left:4px solid #8ee0c1; border-radius:0px; }
 body.theme-lain.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #c9a0ff, 0 0 0 12px #2a2838 !important; }
 body.theme-lain.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-lain.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #c9a0ff; padding-inline:18px; }
-body.theme-lain.party-mode { background-image:linear-gradient(170deg,transparent 0 30%,#2a2838 30% calc(30% + 1px),transparent calc(30% + 1px) 60%,#2a2838 60% calc(60% + 1px),transparent calc(60% + 1px)); }
+body.theme-lain.party-mode { background-image:linear-gradient(170deg,transparent 0 30%,#2a2838 30% calc(30% + 1px),transparent calc(30% + 1px) 60%,#2a2838 60% calc(60% + 1px),transparent calc(60% + 1px)); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Kaguya-sama / Conselho: nav bottom, deck bottom, queue grid, menu pills, header stamp. */
 body.theme-kaguya { --bg-base:#f8eef0; --bg-panel:#fff7f8; --text-main:#2b1d24; --text-muted:#66515b; --neon-cyan:#b01f4b; --neon-pink:#2c5c9e; --neon-purple:#8a6a12; --theme-line:#e8cfd6; --global-font:Georgia,serif; --collection-label:'CONSELHO ESTUDANTIL / SHUCHIIN'; --item-radius:8px; }
-body.theme-kaguya { background-image:radial-gradient(#b01f4b1a 3px,transparent 3.5px) 0 0/30px 30px; }
+body.theme-kaguya { background-image:radial-gradient(#b01f4b1a 3px,transparent 3.5px); background-position:0 0; background-size:30px 30px; background-repeat:repeat; }
 body.theme-kaguya:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-kaguya .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #e8cfd6; }
 body.theme-kaguya .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -727,4 +727,4 @@ body.theme-kaguya .result-item:not(.theme-result-item):nth-child(even) { border-
 body.theme-kaguya .eq-band { border:1px solid #e8cfd6; border-top:5px solid #b01f4b; border-radius:8px; background:#f8eef0; } body.theme-kaguya .eq-band:nth-child(3n) { border-top-color:#2c5c9e; } body.theme-kaguya .eq-card { border:1px solid #e8cfd6; border-left:4px solid #8a6a12; border-radius:8px; }
 body.theme-kaguya.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 18%,62% 5%,80% 2%,96% 14%,100% 34%,92% 56%,50% 98%,8% 56%,0 34%,4% 14%,20% 2%,38% 5%) !important; border:0 !important; box-shadow:0 0 0 6px #b01f4b, 0 0 0 12px #e8cfd6 !important; }
 body.theme-kaguya.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-kaguya.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #b01f4b; padding-inline:18px; }
-body.theme-kaguya.party-mode { background-image:radial-gradient(#b01f4b1a 3px,transparent 3.5px) 0 0/30px 30px; }
+body.theme-kaguya.party-mode { background-image:radial-gradient(#b01f4b1a 3px,transparent 3.5px); background-position:0 0; background-size:30px 30px; background-repeat:repeat; }

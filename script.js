@@ -1057,6 +1057,11 @@ document.querySelectorAll('.sidebar-btn, .sidebar-bottom button').forEach(button
 
 function handleTabSwitch(clickedBtn) {
     cancelActiveSearch(false);
+    // A different tab starts at its top; the list scrolled in the previous tab
+    // (for example the theme picker) must not carry over. Re-opening the same tab keeps its place.
+    if (!clickedBtn.classList.contains('active')) {
+        for (let el = resultsList; el && el !== document.body; el = el.parentElement) el.scrollTop = 0;
+    }
     // 1. Controle Visual (Remove o brilho dos outros botões e acende o clicado)
     menuButtons.forEach(btn => btn.classList.remove('active'));
     clickedBtn.classList.add('active');
@@ -1124,6 +1129,7 @@ function applyThemeClass(rawThemeId) {
     document.body.classList.toggle('volume-eight-theme', VOLUME_EIGHT_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-nine-theme', VOLUME_NINE_THEMES.some(theme => theme.id === layoutId));
     document.body.classList.toggle('volume-ten-theme', VOLUME_TEN_THEMES.some(theme => theme.id === layoutId));
+    document.body.classList.toggle('volume-eleven-theme', VOLUME_ELEVEN_THEMES.some(theme => theme.id === layoutId));
     return themeId;
 }
 
@@ -1207,10 +1213,17 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 90 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Atual',
+        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 120 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Atual',
         items: [
-            '90 temas novos com layout proprio: 45 de jogos e 45 de animes, nos volumes oito, nove e dez. Agora sao 222 temas, e o filtro Novos na 4.0 mostra todos eles.',
+            '120 temas novos com layout proprio: 60 de jogos e 60 de animes, nos volumes oito a onze. Agora sao 252 temas, e o filtro Novos na 4.0 mostra todos eles.',
             'Volume dez: Subnautica, Hotline Miami, Katana Zero, Persona 3, Kingdom Hearts, Metal Gear, BioShock, Skyrim, The Witcher, Spyro, Crash, Pikmin, Hyper Light Drifter, Dead Cells e Red Dead, alem de Gundam, Macross, Devilman Crybaby, Perfect Blue, Paprika, Redline, Blue Period, March Comes in Like a Lion, Ouran, Fruits Basket, Ranma, Clannad, Akame ga Kill, Zom 100 e Spice and Wolf.',
+            'Volume onze: Death Stranding, Control, Limbo, Cult of the Lamb, Hi-Fi Rush, Ori, Sea of Thieves, Mirrors Edge, Ghost of Tsushima, Dark Souls, Professor Layton, Monster Hunter, Fall Guys, Obra Dinn e Inscryption, alem de Psycho-Pass, Durarara, Baccano, Haruhi, K-On, Your Lie in April, A Silent Voice, Wolf Children, Akudama Drive, Odd Taxi, SK8, Yuri on Ice, Hajime no Ippo, Death Parade e Bungo Stray Dogs.',
+            'Layouts novos no volume onze: menu em abas, menu inclinado, cabecalho listrado, cabecalho com losango, fila em cartoes e fila com discos numerados.',
+            'Botao Experimentar no seletor de temas: o tema fica por 10 segundos com Manter e Voltar.',
+            'O Auto-Mix aprende com o que voce pula: pular nos primeiros 30 segundos sugere menos aquele artista, ouvir ate o fim sugere mais (Preferencias).',
+            'As texturas de fundo de 58 temas nao apareciam; agora aparecem.',
+            'Ao trocar de aba, a tela abre no topo em vez de herdar a rolagem da aba anterior.',
+            'Instalador bem menor: o app empacotado caiu de 87 MB para 14 MB.',
             'Layouts novos no volume dez: menu entre colchetes, fila com numeros gigantes, cabecalho em etiqueta e capas em anel e em pilula.',
             'Volume nove: Deltarune, Okami, Journey, Sekiro, Bloodborne, Mass Effect, Halo, Overwatch, Among Us, Valorant, League of Legends, Five Nights, Kart, Rocket League, Katamari, Hellsing, Toradora, Slam Dunk, Initial D, Noragami, Mononoke, Dorohedoro, Hells Paradise, Kaiju No. 8, Beastars, Promare, Monster, Erased, Mushishi e NANA.',
             'Layouts novos no volume nove: menu em cartao flutuante, fila em linha do tempo, menu com pontos e cabecalho dividido.',
@@ -2250,6 +2263,7 @@ function endThemeTrial(keep) {
     if (keep) {
         const config = readThemeAuto();
         if (config.enabled) writeThemeAuto({ ...config, enabled: false });
+        applyThemeClass(id);
         localStorage.setItem('fluxo_theme', id);
     } else {
         applyThemeClass(previous);
@@ -2260,8 +2274,12 @@ function endThemeTrial(keep) {
 
 function startThemeTrial(id, name) {
     const previous = themeTrial ? themeTrial.previous : (localStorage.getItem('fluxo_theme') || 'default');
+    if (id === previous) {
+        // Trying the saved theme is the same as going back.
+        if (themeTrial) endThemeTrial(false);
+        return;
+    }
     if (themeTrial) { clearInterval(themeTrial.timer); themeTrial.bar.remove(); themeTrial = null; }
-    if (id === previous) return;
     applyThemeClass(id);
     const bar = document.createElement('div');
     bar.className = 'theme-trial-bar';
@@ -3231,13 +3249,25 @@ function getArtistTasteScore(track, taste = readArtistTaste()) {
     return 0;
 }
 
+// A song heard to the end counts once per load: the crossfade path and onended can
+// both see the same ending, and repeat-one loops are not new choices.
+let tastePlayNotedGeneration = -1;
+function noteHeardToEnd() {
+    const track = queue[currentIndex];
+    const duration = Number(audioPlayer.duration);
+    if (!track || loopMode === 2 || !Number.isFinite(duration) || duration <= 60) return;
+    if (tastePlayNotedGeneration === playbackLoadGeneration) return;
+    tastePlayNotedGeneration = playbackLoadGeneration;
+    noteArtistTaste(track, 'play');
+}
+
 // Called before a manual skip: a quick skip is a "no", a skip near the end still counts as heard.
 function noteSkipTaste() {
     const track = queue[currentIndex];
     const at = Number(audioPlayer.currentTime) || 0, duration = Number(audioPlayer.duration);
     if (!track || !Number.isFinite(duration) || duration <= 60) return;
     if (at >= 3 && at < 30) noteArtistTaste(track, 'skip');
-    else if (at / duration >= 0.8) noteArtistTaste(track, 'play');
+    else if (at / duration >= 0.8) noteHeardToEnd();
 }
 
 function isLikelyBadAutoMixCandidate(track) {
@@ -5704,7 +5734,7 @@ audioPlayer.onended = async () => {
     if (currentRoom && !isHost) return;
     const generation = playbackLoadGeneration;
     if (isSmoothTransitioning) return;
-    if (queue[currentIndex]) noteArtistTaste(queue[currentIndex], 'play');
+    noteHeardToEnd();
     if (sleepTimerState?.mode === 'afterTrack') {
         await finishSleepTimer();
         return;
@@ -5860,6 +5890,7 @@ audioPlayer.ontimeupdate = () => {
     // LÓGICA DE TRANSICÃO E AUTO-MIX (Dispara quando faltarem 6 segundos para a música acabar)
     if (audioPlayer.duration && audioPlayer.currentTime >= audioPlayer.duration - getCrossfadeLeadSeconds() && !crossfadeTriggered && !isSmoothTransitioning) {
         crossfadeTriggered = true; // Trava para não disparar duas vezes seguidas
+        noteHeardToEnd();
 
         // Criamos uma função assíncrona isolada para que o rádio não atrase o Crossfade
         const handleTransition = async () => {
@@ -8514,6 +8545,9 @@ function startPlaylistPlayback(playlist) {
     applyPlaylistTheme(playlist);
     queue = [...playlist.tracks];
     originalQueue = [...playlist.tracks];
+    // Theme rotation leaves a playlist's own theme alone while that playlist plays.
+    // Shuffle may rebuild the queue, so the playlist's own tracks are remembered too.
+    window.fluxoPlaylistThemeHold = playlist.theme ? { queue, original: originalQueue, ids: new Set(playlist.tracks.map(track => track?.id).filter(Boolean)) } : null;
     loadAndPlayTrack(0);
     document.getElementById('btnQueueView').click();
 }

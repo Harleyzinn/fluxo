@@ -7,7 +7,7 @@
     const KEY = 'fluxo_welcome_seen';
     const VERSION = '4.0';
     const HIGHLIGHTS = [
-        ['ph-palette', '90 temas novos', '45 de jogos e 45 de animes, cada um mudando o layout do app. Agora sao 222.'],
+        ['ph-palette', '120 temas novos', '60 de jogos e 60 de animes, cada um mudando o layout do app. Agora sao 252.'],
         ['ph-command', 'Paleta de comandos', 'Ctrl+K busca musicas, playlists, temas e qualquer acao do app.'],
         ['ph-playlist', 'Tema por playlist', 'Cada playlist pode entrar com o proprio tema quando comeca a tocar.'],
         ['ph-dice-five', 'Tema surpresa', 'O Fluxo pode abrir com um tema diferente a cada vez (Preferencias).'],

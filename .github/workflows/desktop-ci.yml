@@ -48,7 +48,7 @@ jobs:
           cache: npm
       - run: sudo apt-get update && sudo apt-get install -y xvfb
       - run: npm ci
-      - name: Auditoria da interface (222 temas)
+      - name: Auditoria da interface (252 temas)
         env:
           ELECTRON_DISABLE_SANDBOX: '1'
         run: xvfb-run -a npm run test:ui

@@ -14,7 +14,7 @@ body.volume-eight-theme.mini-mode .player-deck { margin:0 !important; border-ima
 
 /* Celeste / Montanha: nav right, deck float, queue striped, menu pills, header bracket. */
 body.theme-celeste { --bg-base:#1b1530; --bg-panel:#262046; --text-main:#f7f1ff; --text-muted:#bdb2dc; --neon-cyan:#ff6fa5; --neon-pink:#5fd3ff; --neon-purple:#ffd166; --theme-line:#463d73; --global-font:'Space Mono',monospace; --collection-label:'CUME / CAPITULO 7'; --item-radius:6px; }
-body.theme-celeste { background-image:linear-gradient(160deg,transparent 0 70%,#ff6fa512 70% 71%,transparent 71%),linear-gradient(20deg,transparent 0 76%,#5fd3ff10 76% 77%,transparent 77%),radial-gradient(#f7f1ff40 1px,transparent 1.5px) 0 0/46px 46px; }
+body.theme-celeste { background-image:linear-gradient(160deg,transparent 0 70%,#ff6fa512 70% 71%,transparent 71%),linear-gradient(20deg,transparent 0 76%,#5fd3ff10 76% 77%,transparent 77%),radial-gradient(#f7f1ff40 1px,transparent 1.5px); background-position:0 0,0 0,0 0; background-size:auto,auto,46px 46px; background-repeat:repeat,repeat,repeat; }
 body.theme-celeste .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #463d73; }
 body.theme-celeste:not(.party-mode):not(.mini-mode) .player-deck { margin:0 12px 10px; border:2px solid #463d73; border-radius:12px; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 body.theme-celeste .player-deck { background:#262046; }
@@ -31,11 +31,11 @@ body.theme-celeste .result-item:not(.theme-result-item):hover { border-left-colo
 body.theme-celeste .eq-band { border:1px solid #463d73; border-top:5px solid #ff6fa5; border-radius:6px; background:#1b1530; } body.theme-celeste .eq-band:nth-child(3n) { border-top-color:#5fd3ff; } body.theme-celeste .eq-card { border:1px solid #463d73; border-left:4px solid #ffd166; border-radius:6px; }
 body.theme-celeste.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%) !important; border:0 !important; box-shadow:0 0 0 6px #ff6fa5, 0 0 0 12px #463d73 !important; }
 body.theme-celeste.party-mode .np-info { border-top:4px solid #ff6fa5; padding-top:14px; }
-body.theme-celeste.party-mode { background-image:linear-gradient(160deg,transparent 0 70%,#ff6fa512 70% 71%,transparent 71%),linear-gradient(20deg,transparent 0 76%,#5fd3ff10 76% 77%,transparent 77%),radial-gradient(#f7f1ff40 1px,transparent 1.5px) 0 0/46px 46px; }
+body.theme-celeste.party-mode { background-image:linear-gradient(160deg,transparent 0 70%,#ff6fa512 70% 71%,transparent 71%),linear-gradient(20deg,transparent 0 76%,#5fd3ff10 76% 77%,transparent 77%),radial-gradient(#f7f1ff40 1px,transparent 1.5px); background-position:0 0,0 0,0 0; background-size:auto,auto,46px 46px; background-repeat:repeat,repeat,repeat; }
 
 /* Stardew Valley / Fazenda: nav dock-bottom, deck top, queue tiles3, menu tiles, header ribbon. */
 body.theme-stardew { --bg-base:#f4e7c5; --bg-panel:#fff6de; --text-main:#3b2a14; --text-muted:#6e5636; --neon-cyan:#3f7f2a; --neon-pink:#b4471f; --neon-purple:#2e6fa8; --theme-line:#d9c28d; --global-font:'Space Mono',monospace; --collection-label:'FAZENDA / PRIMAVERA DIA 1'; --item-radius:6px; }
-body.theme-stardew { background-image:repeating-linear-gradient(0deg,#3f7f2a0d 0 10px,transparent 10px 40px),repeating-linear-gradient(90deg,#b4471f0b 0 10px,transparent 10px 40px); }
+body.theme-stardew { background-image:repeating-linear-gradient(0deg,#3f7f2a0d 0 10px,transparent 10px 40px),repeating-linear-gradient(90deg,#b4471f0b 0 10px,transparent 10px 40px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-stardew:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-stardew .sidebar { width:100%; height:66px; flex-direction:row; align-items:center; border-right:0; border-top:3px solid #d9c28d; }
 body.theme-stardew .brand { width:auto; flex-shrink:0; padding:0 18px; font-size:0; border:0; }
@@ -69,11 +69,11 @@ body.theme-stardew .result-item:nth-child(1 of .result-item:not(.theme-result-it
 body.theme-stardew .eq-band { border:1px solid #d9c28d; border-top:5px solid #3f7f2a; border-radius:6px; background:#f4e7c5; } body.theme-stardew .eq-band:nth-child(3n) { border-top-color:#b4471f; } body.theme-stardew .eq-card { border:1px solid #d9c28d; border-left:4px solid #2e6fa8; border-radius:6px; }
 body.theme-stardew.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #3f7f2a, 0 0 0 12px #d9c28d !important; }
 body.theme-stardew.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-stardew.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #3f7f2a; padding-inline:18px; }
-body.theme-stardew.party-mode { background-image:repeating-linear-gradient(0deg,#3f7f2a0d 0 10px,transparent 10px 40px),repeating-linear-gradient(90deg,#b4471f0b 0 10px,transparent 10px 40px); }
+body.theme-stardew.party-mode { background-image:repeating-linear-gradient(0deg,#3f7f2a0d 0 10px,transparent 10px 40px),repeating-linear-gradient(90deg,#b4471f0b 0 10px,transparent 10px 40px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Cuphead / Desenho de 1930: nav top, deck bottom, queue offset, menu boxed, header banner. */
 body.theme-cuphead { --bg-base:#efe3c4; --bg-panel:#f8eed4; --text-main:#22170c; --text-muted:#5a4a33; --neon-cyan:#b8201a; --neon-pink:#1f4e8c; --neon-purple:#7a5a12; --theme-line:#c9b48a; --global-font:Georgia,'Times New Roman',serif; --collection-label:'PROGRAMA DUPLO / 1930'; --item-radius:10px; }
-body.theme-cuphead { background-image:radial-gradient(ellipse at 50% 50%,transparent 55%,#c9b48aaa 100%),radial-gradient(#22170c12 .8px,transparent 1.2px) 0 0/5px 5px; }
+body.theme-cuphead { background-image:radial-gradient(ellipse at 50% 50%,transparent 55%,#c9b48aaa 100%),radial-gradient(#22170c12 .8px,transparent 1.2px); background-position:0 0,0 0; background-size:auto,5px 5px; background-repeat:repeat,repeat; }
 body.theme-cuphead:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-cuphead .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #c9b48a; }
 body.theme-cuphead .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -96,13 +96,13 @@ body.theme-cuphead .result-item:not(.theme-result-item):nth-child(even) { margin
 body.theme-cuphead .eq-band { border:1px solid #c9b48a; border-top:5px solid #b8201a; border-radius:10px; background:#efe3c4; } body.theme-cuphead .eq-band:nth-child(3n) { border-top-color:#1f4e8c; } body.theme-cuphead .eq-card { border:1px solid #c9b48a; border-left:4px solid #7a5a12; border-radius:10px; }
 body.theme-cuphead.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #b8201a, 0 0 0 12px #c9b48a !important; }
 body.theme-cuphead.party-mode .np-info { border-top:4px solid #b8201a; padding-top:14px; }
-body.theme-cuphead.party-mode { background-image:radial-gradient(ellipse at 50% 50%,transparent 55%,#c9b48aaa 100%),radial-gradient(#22170c12 .8px,transparent 1.2px) 0 0/5px 5px; }
+body.theme-cuphead.party-mode { background-image:radial-gradient(ellipse at 50% 50%,transparent 55%,#c9b48aaa 100%),radial-gradient(#22170c12 .8px,transparent 1.2px); background-position:0 0,0 0; background-size:auto,5px 5px; background-repeat:repeat,repeat; }
 body.theme-cuphead .results-area, body.theme-cuphead .player-deck { box-shadow:inset 0 0 60px #5a4a3340; }
 body.theme-cuphead .np-title, body.theme-cuphead #panelTitle { font-weight:900; letter-spacing:.03em; }
 
 /* Outer Wilds / Observatorio: nav rail-left, deck side-right, queue score, menu rail, header nixie. */
 body.theme-outerwilds { --bg-base:#0e1220; --bg-panel:#171d33; --text-main:#f2efe6; --text-muted:#a9adc4; --neon-cyan:#f29b38; --neon-pink:#6ad0c4; --neon-purple:#b28df0; --theme-line:#2f3858; --global-font:'Outfit',Arial,sans-serif; --collection-label:'OBSERVATORIO / LOOP DE 22 MIN'; --item-radius:10px; }
-body.theme-outerwilds { background-image:radial-gradient(circle at 88% 14%,#f29b3833 0 18px,transparent 19px 70px,#2f385890 70px 71px,transparent 72px 120px,#2f385870 120px 121px,transparent 122px); }
+body.theme-outerwilds { background-image:radial-gradient(circle at 88% 14%,#f29b3833 0 18px,transparent 19px 70px,#2f385890 70px 71px,transparent 72px 120px,#2f385870 120px 121px,transparent 122px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-outerwilds .sidebar { width:76px; border-right:3px solid #2f3858;  }
 body.theme-outerwilds .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-outerwilds .brand span { font-size:1.3rem; }
@@ -121,15 +121,15 @@ body.theme-outerwilds .brand { border-bottom:0; box-shadow:inset 0 -5px 0 #f29b3
 body.theme-outerwilds .sidebar-btn.active { background:#f29b38; color:#111111; box-shadow:0 0 0 2px #2f3858; }
 body.theme-outerwilds #panelTitle { color:#f29b38; text-shadow:0 0 8px #f29b3899; } body.theme-outerwilds .panel-header { border-bottom:1px solid #2f3858; }
 body.theme-outerwilds .result-item:not(.theme-result-item) { border-bottom:2px solid #2f3858; }
-body.theme-outerwilds .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#f29b38; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-outerwilds .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#f29b38; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-outerwilds .eq-band { border:1px solid #2f3858; border-top:5px solid #f29b38; border-radius:10px; background:#0e1220; } body.theme-outerwilds .eq-band:nth-child(3n) { border-top-color:#6ad0c4; } body.theme-outerwilds .eq-card { border:1px solid #2f3858; border-left:4px solid #b28df0; border-radius:10px; }
 body.theme-outerwilds.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #f29b38, 0 0 0 12px #2f3858 !important; }
 body.theme-outerwilds.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-outerwilds.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #f29b38; padding-inline:18px; }
-body.theme-outerwilds.party-mode { background-image:radial-gradient(circle at 88% 14%,#f29b3833 0 18px,transparent 19px 70px,#2f385890 70px 71px,transparent 72px 120px,#2f385870 120px 121px,transparent 122px); }
+body.theme-outerwilds.party-mode { background-image:radial-gradient(circle at 88% 14%,#f29b3833 0 18px,transparent 19px 70px,#2f385890 70px 71px,transparent 72px 120px,#2f385870 120px 121px,transparent 122px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Balatro / Mesa de Cartas: nav left, deck bottom, queue tiles3, menu numbered, header chamfer. */
 body.theme-balatro { --bg-base:#12382d; --bg-panel:#1a4a3c; --text-main:#fbf6ea; --text-muted:#b9d3c6; --neon-cyan:#ff6b6b; --neon-pink:#6fb6ff; --neon-purple:#ffc94d; --theme-line:#2f6b58; --global-font:'Space Mono',monospace; --collection-label:'MESA / APOSTA ALTA'; --item-radius:8px; }
-body.theme-balatro { background-image:radial-gradient(ellipse at 50% 40%,#ff6b6b0d,transparent 60%),radial-gradient(#fbf6ea0a 1px,transparent 1.4px) 0 0/6px 6px; }
+body.theme-balatro { background-image:radial-gradient(ellipse at 50% 40%,#ff6b6b0d,transparent 60%),radial-gradient(#fbf6ea0a 1px,transparent 1.4px); background-position:0 0,0 0; background-size:auto,6px 6px; background-repeat:repeat,repeat; }
 body.theme-balatro .sidebar { width:190px; border-right:3px solid #2f6b58; }
 body.theme-balatro .player-deck { background:#1a4a3c; }
 body.theme-balatro:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:repeating-linear-gradient(90deg,#ff6b6b 0 14px,#6fb6ff 14px 28px) 6; }
@@ -152,13 +152,13 @@ body.theme-balatro .result-item:nth-child(1 of .result-item:not(.theme-result-it
 body.theme-balatro .eq-band { border:1px solid #2f6b58; border-top:5px solid #ff6b6b; border-radius:8px; background:#12382d; } body.theme-balatro .eq-band:nth-child(3n) { border-top-color:#6fb6ff; } body.theme-balatro .eq-card { border:1px solid #2f6b58; border-left:4px solid #ffc94d; border-radius:8px; }
 body.theme-balatro.party-mode .np-cover:not(.video-active) { border-radius:6px !important; transform:rotate(-4deg) !important; border:0 !important; box-shadow:0 0 0 6px #ff6b6b, 0 0 0 12px #2f6b58 !important; }
 body.theme-balatro.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-balatro.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #ff6b6b; padding-inline:18px; }
-body.theme-balatro.party-mode { background-image:radial-gradient(ellipse at 50% 40%,#ff6b6b0d,transparent 60%),radial-gradient(#fbf6ea0a 1px,transparent 1.4px) 0 0/6px 6px; }
+body.theme-balatro.party-mode { background-image:radial-gradient(ellipse at 50% 40%,#ff6b6b0d,transparent 60%),radial-gradient(#fbf6ea0a 1px,transparent 1.4px); background-position:0 0,0 0; background-size:auto,6px 6px; background-repeat:repeat,repeat; }
 body.theme-balatro .result-item:not(.theme-result-item):nth-child(3n+1) { transform:rotate(-.7deg); }
 body.theme-balatro .result-item:not(.theme-result-item):nth-child(3n) { transform:rotate(.6deg); }
 
 /* Vice City / Praia 86: nav top, deck float, queue grid, menu underline, header banner. */
 body.theme-vicecity { --bg-base:#1a0f2e; --bg-panel:#24163d; --text-main:#fff2fb; --text-muted:#d0b5d8; --neon-cyan:#ff4fa8; --neon-pink:#3fe0e0; --neon-purple:#ffb347; --theme-line:#4a2f6b; --global-font:'Outfit',Arial,sans-serif; --collection-label:'RADIO DA ORLA / 1986'; --item-radius:14px; }
-body.theme-vicecity { background-image:linear-gradient(180deg,transparent 0 58%,#ff4fa810 58% 60%,transparent 60% 66%,#ff4fa80c 66% 68%,transparent 68% 74%,#3fe0e00c 74% 76%,transparent 76%); }
+body.theme-vicecity { background-image:linear-gradient(180deg,transparent 0 58%,#ff4fa810 58% 60%,transparent 60% 66%,#ff4fa80c 66% 68%,transparent 68% 74%,#3fe0e00c 74% 76%,transparent 76%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-vicecity:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-vicecity .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #4a2f6b; }
 body.theme-vicecity .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -185,11 +185,11 @@ body.theme-vicecity .result-item:not(.theme-result-item):nth-child(even) { borde
 body.theme-vicecity .eq-band { border:1px solid #4a2f6b; border-top:5px solid #ff4fa8; border-radius:14px; background:#1a0f2e; } body.theme-vicecity .eq-band:nth-child(3n) { border-top-color:#3fe0e0; } body.theme-vicecity .eq-card { border:1px solid #4a2f6b; border-left:4px solid #ffb347; border-radius:14px; }
 body.theme-vicecity.party-mode .np-cover:not(.video-active) { border-radius:32% !important; border:0 !important; box-shadow:0 0 0 6px #ff4fa8, 0 0 0 12px #4a2f6b !important; }
 body.theme-vicecity.party-mode .np-info { border-top:4px solid #ff4fa8; padding-top:14px; }
-body.theme-vicecity.party-mode { background-image:linear-gradient(180deg,transparent 0 58%,#ff4fa810 58% 60%,transparent 60% 66%,#ff4fa80c 66% 68%,transparent 68% 74%,#3fe0e00c 74% 76%,transparent 76%); }
+body.theme-vicecity.party-mode { background-image:linear-gradient(180deg,transparent 0 58%,#ff4fa810 58% 60%,transparent 60% 66%,#ff4fa80c 66% 68%,transparent 68% 74%,#3fe0e00c 74% 76%,transparent 76%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Half-Life / Instalacao de Pesquisa: nav left, deck side-left, queue rows, menu list, header rivet. */
 body.theme-halflife { --bg-base:#16140f; --bg-panel:#211e17; --text-main:#f4efe2; --text-muted:#b6ab93; --neon-cyan:#ff8a1f; --neon-pink:#7fc4ff; --neon-purple:#d8c06a; --theme-line:#3c362a; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'SETOR C / ANOMALIA'; --item-radius:2px; }
-body.theme-halflife { background-image:linear-gradient(#3c362a50 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#3c362a50 1px,transparent 1px) 0 0/60px 60px; }
+body.theme-halflife { background-image:linear-gradient(#3c362a50 1px,transparent 1px),linear-gradient(90deg,#3c362a50 1px,transparent 1px); background-position:0 0,0 0; background-size:60px 60px,60px 60px; background-repeat:repeat,repeat; }
 body.theme-halflife .sidebar { width:190px; border-right:3px solid #3c362a; }
 @media (min-width:1150px) { body.theme-halflife:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:244px minmax(0,1fr); grid-template-rows:32px minmax(0,1fr); } body.theme-halflife:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-halflife:not(.party-mode):not(.mini-mode) .app-layout { grid-column:2; grid-row:2; min-height:0; } body.theme-halflife:not(.party-mode):not(.mini-mode) .player-deck { grid-column:1; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-right:4px solid #ff8a1f; } body.theme-halflife:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-halflife:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-halflife:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-halflife:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-halflife:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-halflife:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-halflife .player-deck { background:#211e17; }
@@ -203,11 +203,11 @@ body.theme-halflife .result-item:not(.theme-result-item) { border-bottom:1px sol
 body.theme-halflife .eq-band { border:1px solid #3c362a; border-top:5px solid #ff8a1f; border-radius:2px; background:#16140f; } body.theme-halflife .eq-band:nth-child(3n) { border-top-color:#7fc4ff; } body.theme-halflife .eq-card { border:1px solid #3c362a; border-left:4px solid #d8c06a; border-radius:2px; }
 body.theme-halflife.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%) !important; border:0 !important; box-shadow:0 0 0 6px #ff8a1f, 0 0 0 12px #3c362a !important; }
 body.theme-halflife.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-halflife.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ff8a1f; padding-inline:18px; }
-body.theme-halflife.party-mode { background-image:linear-gradient(#3c362a50 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#3c362a50 1px,transparent 1px) 0 0/60px 60px; }
+body.theme-halflife.party-mode { background-image:linear-gradient(#3c362a50 1px,transparent 1px),linear-gradient(90deg,#3c362a50 1px,transparent 1px); background-position:0 0,0 0; background-size:60px 60px,60px 60px; background-repeat:repeat,repeat; }
 
 /* The Last of Us / Esporos: nav right, deck bottom, queue ticket, menu list, header line. */
 body.theme-lastofus { --bg-base:#121612; --bg-panel:#1b211b; --text-main:#eef1e6; --text-muted:#a8b3a0; --neon-cyan:#9ccc65; --neon-pink:#e0a35a; --neon-purple:#7fb3a8; --theme-line:#323d31; --global-font:'Outfit',Arial,sans-serif; --collection-label:'ZONA DE QUARENTENA / 20 ANOS DEPOIS'; --item-radius:4px; }
-body.theme-lastofus { background-image:radial-gradient(circle at 8% 92%,#9ccc6518 0 90px,transparent 91px),radial-gradient(circle at 18% 100%,#7fb3a814 0 60px,transparent 61px),radial-gradient(circle at 96% 6%,#e0a35a10 0 70px,transparent 71px); }
+body.theme-lastofus { background-image:radial-gradient(circle at 8% 92%,#9ccc6518 0 90px,transparent 91px),radial-gradient(circle at 18% 100%,#7fb3a814 0 60px,transparent 61px),radial-gradient(circle at 96% 6%,#e0a35a10 0 70px,transparent 71px); background-position:0 0,0 0,0 0; background-size:auto,auto,auto; background-repeat:repeat,repeat,repeat; }
 body.theme-lastofus .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #323d31; }
 body.theme-lastofus .player-deck { background:#1b211b; }
 body.theme-lastofus:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:linear-gradient(90deg,#9ccc65,#7fb3a8) 6; }
@@ -221,11 +221,11 @@ body.theme-lastofus .result-item:not(.theme-result-item) { margin:6px 10px; bord
 body.theme-lastofus .eq-band { border:1px solid #323d31; border-top:5px solid #9ccc65; border-radius:4px; background:#121612; } body.theme-lastofus .eq-band:nth-child(3n) { border-top-color:#e0a35a; } body.theme-lastofus .eq-card { border:1px solid #323d31; border-left:4px solid #7fb3a8; border-radius:4px; }
 body.theme-lastofus.party-mode .np-cover:not(.video-active) { border-radius:42% 58% 55% 45% / 48% 42% 58% 52% !important; border:0 !important; box-shadow:0 0 0 6px #9ccc65, 0 0 0 12px #323d31 !important; }
 body.theme-lastofus.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-lastofus.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #9ccc65; padding-inline:18px; }
-body.theme-lastofus.party-mode { background-image:radial-gradient(circle at 8% 92%,#9ccc6518 0 90px,transparent 91px),radial-gradient(circle at 18% 100%,#7fb3a814 0 60px,transparent 61px),radial-gradient(circle at 96% 6%,#e0a35a10 0 70px,transparent 71px); }
+body.theme-lastofus.party-mode { background-image:radial-gradient(circle at 8% 92%,#9ccc6518 0 90px,transparent 91px),radial-gradient(circle at 18% 100%,#7fb3a814 0 60px,transparent 61px),radial-gradient(circle at 96% 6%,#e0a35a10 0 70px,transparent 71px); background-position:0 0,0 0,0 0; background-size:auto,auto,auto; background-repeat:repeat,repeat,repeat; }
 
 /* God of War / Runas Nordicas: nav dock-top, deck side-left, queue offset, menu boxed, header giant. */
 body.theme-godofwar { --bg-base:#141a1f; --bg-panel:#1d252c; --text-main:#f1f4f6; --text-muted:#a9b6c0; --neon-cyan:#ff6a55; --neon-pink:#7fc6e8; --neon-purple:#d9b46a; --theme-line:#34424d; --global-font:Georgia,'Times New Roman',serif; --collection-label:'NOVE REINOS / MIDGARD'; --item-radius:4px; }
-body.theme-godofwar { background-image:repeating-linear-gradient(60deg,#34424d30 0 1px,transparent 1px 36px),repeating-linear-gradient(-60deg,#34424d30 0 1px,transparent 1px 36px); }
+body.theme-godofwar { background-image:repeating-linear-gradient(60deg,#34424d30 0 1px,transparent 1px 36px),repeating-linear-gradient(-60deg,#34424d30 0 1px,transparent 1px 36px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-godofwar:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-godofwar .sidebar { width:100%; height:66px; flex-direction:row; align-items:center; border-right:0; border-bottom:3px solid #34424d; }
 body.theme-godofwar .brand { width:auto; flex-shrink:0; padding:0 18px; font-size:0; border:0; }
@@ -253,12 +253,12 @@ body.theme-godofwar .result-item:not(.theme-result-item):nth-child(even) { margi
 body.theme-godofwar .eq-band { border:1px solid #34424d; border-top:5px solid #ff6a55; border-radius:4px; background:#141a1f; } body.theme-godofwar .eq-band:nth-child(3n) { border-top-color:#7fc6e8; } body.theme-godofwar .eq-card { border:1px solid #34424d; border-left:4px solid #d9b46a; border-radius:4px; }
 body.theme-godofwar.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%) !important; border:0 !important; box-shadow:0 0 0 6px #ff6a55, 0 0 0 12px #34424d !important; }
 body.theme-godofwar.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-godofwar.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ff6a55; padding-inline:18px; }
-body.theme-godofwar.party-mode { background-image:repeating-linear-gradient(60deg,#34424d30 0 1px,transparent 1px 36px),repeating-linear-gradient(-60deg,#34424d30 0 1px,transparent 1px 36px); }
+body.theme-godofwar.party-mode { background-image:repeating-linear-gradient(60deg,#34424d30 0 1px,transparent 1px 36px),repeating-linear-gradient(-60deg,#34424d30 0 1px,transparent 1px 36px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-godofwar .brand, body.theme-godofwar #panelTitle, body.theme-godofwar .np-title, body.theme-godofwar .modal-title { font-family:'Cinzel',Georgia,serif; letter-spacing:.04em; }
 
 /* Final Fantasy / Janela de Menu: nav rail-right, deck top, queue striped, menu rail, header outline. */
 body.theme-finalfantasy { --bg-base:#0a0f3c; --bg-panel:#16206b; --text-main:#ffffff; --text-muted:#c3cbf5; --neon-cyan:#ffd84d; --neon-pink:#7fe3ff; --neon-purple:#ff9bd2; --theme-line:#8e9ad8; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'MENU / CRISTAL'; --item-radius:8px; }
-body.theme-finalfantasy { background-image:linear-gradient(180deg,#ffd84d14,transparent 35%),repeating-linear-gradient(135deg,transparent 0 60px,#7fe3ff0c 60px 61px); }
+body.theme-finalfantasy { background-image:linear-gradient(180deg,#ffd84d14,transparent 35%),repeating-linear-gradient(135deg,transparent 0 60px,#7fe3ff0c 60px 61px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-finalfantasy .sidebar { width:76px; order:2; border-left:3px solid #8e9ad8; border-right:0; }
 body.theme-finalfantasy .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-finalfantasy .brand span { font-size:1.3rem; }
@@ -282,14 +282,14 @@ body.theme-finalfantasy .result-item:not(.theme-result-item):hover { border-left
 body.theme-finalfantasy .eq-band { border:1px solid #8e9ad8; border-top:5px solid #ffd84d; border-radius:8px; background:#0a0f3c; } body.theme-finalfantasy .eq-band:nth-child(3n) { border-top-color:#7fe3ff; } body.theme-finalfantasy .eq-card { border:1px solid #8e9ad8; border-left:4px solid #ff9bd2; border-radius:8px; }
 body.theme-finalfantasy.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #ffd84d, 0 0 0 12px #8e9ad8 !important; }
 body.theme-finalfantasy.party-mode .np-info { border-top:4px solid #ffd84d; padding-top:14px; }
-body.theme-finalfantasy.party-mode { background-image:linear-gradient(180deg,#ffd84d14,transparent 35%),repeating-linear-gradient(135deg,transparent 0 60px,#7fe3ff0c 60px 61px); }
+body.theme-finalfantasy.party-mode { background-image:linear-gradient(180deg,#ffd84d14,transparent 35%),repeating-linear-gradient(135deg,transparent 0 60px,#7fe3ff0c 60px 61px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-finalfantasy .results-area, body.theme-finalfantasy .player-deck, body.theme-finalfantasy .sidebar { background:linear-gradient(180deg,#2a3aa8,#16206b 60%,#0e1650); }
 body.theme-finalfantasy .results-area { border:2px solid #e8ecff; border-radius:8px; box-shadow:0 0 0 2px #0a0f3c, inset 0 0 0 1px #8e9ad8; }
 body.theme-finalfantasy .result-item:not(.theme-result-item):hover::before { content:'\25B6'; color:#ffd84d; margin-right:6px; }
 
 /* Tetris / Linhas: nav bottom, deck top, queue tiles3, menu tiles, header solid. */
 body.theme-tetris { --bg-base:#0d0d14; --bg-panel:#171724; --text-main:#f5f5ff; --text-muted:#adadc8; --neon-cyan:#33d1ff; --neon-pink:#ffd23f; --neon-purple:#c46bff; --theme-line:#33334d; --global-font:'Press Start 2P','Space Mono',monospace; --collection-label:'NIVEL 9 / LINHAS 120'; --item-radius:0px; }
-body.theme-tetris { background-image:linear-gradient(#33334d66 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#33334d66 1px,transparent 1px) 0 0/24px 24px; }
+body.theme-tetris { background-image:linear-gradient(#33334d66 1px,transparent 1px),linear-gradient(90deg,#33334d66 1px,transparent 1px); background-position:0 0,0 0; background-size:24px 24px,24px 24px; background-repeat:repeat,repeat; }
 body.theme-tetris:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-tetris .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #33334d; }
 body.theme-tetris .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -318,14 +318,14 @@ body.theme-tetris .result-item:nth-child(1 of .result-item:not(.theme-result-ite
 body.theme-tetris .eq-band { border:1px solid #33334d; border-top:5px solid #33d1ff; border-radius:0px; background:#0d0d14; } body.theme-tetris .eq-band:nth-child(3n) { border-top-color:#ffd23f; } body.theme-tetris .eq-card { border:1px solid #33334d; border-left:4px solid #c46bff; border-radius:0px; }
 body.theme-tetris.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #33d1ff, 0 0 0 12px #33334d !important; }
 body.theme-tetris.party-mode .np-info { border-top:4px solid #33d1ff; padding-top:14px; }
-body.theme-tetris.party-mode { background-image:linear-gradient(#33334d66 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#33334d66 1px,transparent 1px) 0 0/24px 24px; }
+body.theme-tetris.party-mode { background-image:linear-gradient(#33334d66 1px,transparent 1px),linear-gradient(90deg,#33334d66 1px,transparent 1px); background-position:0 0,0 0; background-size:24px 24px,24px 24px; background-repeat:repeat,repeat; }
 body.theme-tetris { font-size:12px; }
 @media (min-width:1100px) { body.theme-tetris:not(.party-mode):not(.mini-mode) .now-playing { width:280px; } }
 body.theme-tetris .result-item:not(.theme-result-item) { box-shadow:inset 3px 3px 0 #ffffff1c, inset -3px -3px 0 #00000066; }
 
 /* Pac-Man / Labirinto: nav rail-left, deck bottom, queue rows, menu rail, header glow. */
 body.theme-pacman { --bg-base:#000010; --bg-panel:#07072a; --text-main:#ffffff; --text-muted:#b8b8e6; --neon-cyan:#ffe14d; --neon-pink:#ff6fb1; --neon-purple:#3db7ff; --theme-line:#2a2aa8; --global-font:'Press Start 2P','Space Mono',monospace; --collection-label:'1UP / HIGH SCORE'; --item-radius:8px; }
-body.theme-pacman { background-image:radial-gradient(#ffe14d30 1.6px,transparent 2px) 0 0/28px 28px; }
+body.theme-pacman { background-image:radial-gradient(#ffe14d30 1.6px,transparent 2px); background-position:0 0; background-size:28px 28px; background-repeat:repeat; }
 body.theme-pacman .sidebar { width:76px; border-right:3px solid #2a2aa8;  }
 body.theme-pacman .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-pacman .brand span { font-size:1.3rem; }
@@ -347,14 +347,14 @@ body.theme-pacman .result-item:not(.theme-result-item) { border-bottom:1px solid
 body.theme-pacman .eq-band { border:1px solid #2a2aa8; border-top:5px solid #ffe14d; border-radius:8px; background:#000010; } body.theme-pacman .eq-band:nth-child(3n) { border-top-color:#ff6fb1; } body.theme-pacman .eq-card { border:1px solid #2a2aa8; border-left:4px solid #3db7ff; border-radius:8px; }
 body.theme-pacman.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #ffe14d, 0 0 0 12px #2a2aa8 !important; }
 body.theme-pacman.party-mode .np-info { border-top:4px solid #ffe14d; padding-top:14px; }
-body.theme-pacman.party-mode { background-image:radial-gradient(#ffe14d30 1.6px,transparent 2px) 0 0/28px 28px; }
+body.theme-pacman.party-mode { background-image:radial-gradient(#ffe14d30 1.6px,transparent 2px); background-position:0 0; background-size:28px 28px; background-repeat:repeat; }
 body.theme-pacman { font-size:12px; }
 body.theme-pacman .results-area { border:3px double #3d4bff; border-radius:12px; }
 body.theme-pacman .sidebar { border-right:3px double #3d4bff !important; }
 
 /* Street Fighter / Versus: nav top, deck side-right, queue score, menu pills, header chamfer. */
 body.theme-streetfighter { --bg-base:#1a0d0a; --bg-panel:#26140f; --text-main:#fff4e8; --text-muted:#d4b9a5; --neon-cyan:#ffb020; --neon-pink:#ff5a48; --neon-purple:#4fa8ff; --theme-line:#4a2a20; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'ROUND 1 / LUTE'; --item-radius:2px; }
-body.theme-streetfighter { background-image:repeating-linear-gradient(100deg,transparent 0 40px,#ffb0200a 40px 42px,transparent 42px 90px); }
+body.theme-streetfighter { background-image:repeating-linear-gradient(100deg,transparent 0 40px,#ffb0200a 40px 42px,transparent 42px 90px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-streetfighter:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-streetfighter .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #4a2a20; }
 body.theme-streetfighter .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -373,16 +373,16 @@ body.theme-streetfighter .sidebar-btn { border:1px solid #4a2a20; border-radius:
 body.theme-streetfighter .sidebar-btn.active { background:#ffb020; color:#111111; }
 body.theme-streetfighter .panel-header { background:#ffb020; color:#111111; clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%); }
 body.theme-streetfighter .result-item:not(.theme-result-item) { border-bottom:2px solid #4a2a20; }
-body.theme-streetfighter .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ffb020; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-streetfighter .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#ffb020; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-streetfighter .eq-band { border:1px solid #4a2a20; border-top:5px solid #ffb020; border-radius:2px; background:#1a0d0a; } body.theme-streetfighter .eq-band:nth-child(3n) { border-top-color:#ff5a48; } body.theme-streetfighter .eq-card { border:1px solid #4a2a20; border-left:4px solid #4fa8ff; border-radius:2px; }
 body.theme-streetfighter.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%) !important; border:0 !important; box-shadow:0 0 0 6px #ffb020, 0 0 0 12px #4a2a20 !important; }
 body.theme-streetfighter.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-streetfighter.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ffb020; padding-inline:18px; }
-body.theme-streetfighter.party-mode { background-image:repeating-linear-gradient(100deg,transparent 0 40px,#ffb0200a 40px 42px,transparent 42px 90px); }
+body.theme-streetfighter.party-mode { background-image:repeating-linear-gradient(100deg,transparent 0 40px,#ffb0200a 40px 42px,transparent 42px 90px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-streetfighter .np-title, body.theme-streetfighter #panelTitle { font-style:italic; font-weight:900; text-transform:uppercase; }
 
 /* Kirby / Terra dos Sonhos: nav left, deck float, queue grid, menu pills, header banner. */
 body.theme-kirby { --bg-base:#ffeef5; --bg-panel:#fff8fb; --text-main:#3a1630; --text-muted:#6e4a63; --neon-cyan:#c42a6e; --neon-pink:#2d6fd1; --neon-purple:#8a5a00; --theme-line:#f4c6dc; --global-font:'Outfit',Arial,sans-serif; --collection-label:'TERRA DOS SONHOS / ESTRELA'; --item-radius:18px; }
-body.theme-kirby { background-image:radial-gradient(ellipse 120px 50px at 12% 18%,#ffffffaa,transparent 70%),radial-gradient(ellipse 160px 60px at 82% 30%,#ffffff99,transparent 70%),radial-gradient(#c42a6e1c 2px,transparent 2.5px) 0 0/36px 36px; }
+body.theme-kirby { background-image:radial-gradient(ellipse 120px 50px at 12% 18%,#ffffffaa,transparent 70%),radial-gradient(ellipse 160px 60px at 82% 30%,#ffffff99,transparent 70%),radial-gradient(#c42a6e1c 2px,transparent 2.5px); background-position:0 0,0 0,0 0; background-size:auto,auto,36px 36px; background-repeat:repeat,repeat,repeat; }
 body.theme-kirby .sidebar { width:190px; border-right:3px solid #f4c6dc; }
 body.theme-kirby:not(.party-mode):not(.mini-mode) .player-deck { margin:0 12px 10px; border:2px solid #f4c6dc; border-radius:36px; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 body.theme-kirby .player-deck { background:#fff8fb; }
@@ -401,11 +401,11 @@ body.theme-kirby .result-item:not(.theme-result-item):nth-child(even) { border-t
 body.theme-kirby .eq-band { border:1px solid #f4c6dc; border-top:5px solid #c42a6e; border-radius:18px; background:#ffeef5; } body.theme-kirby .eq-band:nth-child(3n) { border-top-color:#2d6fd1; } body.theme-kirby .eq-card { border:1px solid #f4c6dc; border-left:4px solid #8a5a00; border-radius:18px; }
 body.theme-kirby.party-mode .np-cover:not(.video-active) { border-radius:42% 58% 55% 45% / 48% 42% 58% 52% !important; border:0 !important; box-shadow:0 0 0 6px #c42a6e, 0 0 0 12px #f4c6dc !important; }
 body.theme-kirby.party-mode .np-info { border-top:4px solid #c42a6e; padding-top:14px; }
-body.theme-kirby.party-mode { background-image:radial-gradient(ellipse 120px 50px at 12% 18%,#ffffffaa,transparent 70%),radial-gradient(ellipse 160px 60px at 82% 30%,#ffffff99,transparent 70%),radial-gradient(#c42a6e1c 2px,transparent 2.5px) 0 0/36px 36px; }
+body.theme-kirby.party-mode { background-image:radial-gradient(ellipse 120px 50px at 12% 18%,#ffffffaa,transparent 70%),radial-gradient(ellipse 160px 60px at 82% 30%,#ffffff99,transparent 70%),radial-gradient(#c42a6e1c 2px,transparent 2.5px); background-position:0 0,0 0,0 0; background-size:auto,auto,36px 36px; background-repeat:repeat,repeat,repeat; }
 
 /* Genshin / Continente: nav right, deck top, queue grid, menu underline, header bracket. */
 body.theme-genshin { --bg-base:#141a2c; --bg-panel:#1d2540; --text-main:#f6f1e3; --text-muted:#b6b7c9; --neon-cyan:#e7c77c; --neon-pink:#6fd3e6; --neon-purple:#c99cff; --theme-line:#3a4466; --global-font:Georgia,'Times New Roman',serif; --collection-label:'DIARIO DO VIAJANTE / ESTATUA'; --item-radius:6px; }
-body.theme-genshin { background-image:radial-gradient(#c99cff55 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(#e7c77c40 1px,transparent 1.5px) 20px 20px/40px 40px; }
+body.theme-genshin { background-image:radial-gradient(#c99cff55 1px,transparent 1.5px),radial-gradient(#e7c77c40 1px,transparent 1.5px); background-position:0 0,20px 20px; background-size:40px 40px,40px 40px; background-repeat:repeat,repeat; }
 body.theme-genshin .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #3a4466; }
 @media (min-width:1100px) { body.theme-genshin:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:32px 122px minmax(0,1fr); } body.theme-genshin:not(.party-mode):not(.mini-mode) #customTitleBar { grid-row:1; } body.theme-genshin:not(.party-mode):not(.mini-mode) .player-deck { grid-row:2; height:122px; padding:12px 18px; gap:16px; border-top:0; border-bottom:4px solid #e7c77c; } body.theme-genshin:not(.party-mode):not(.mini-mode) .now-playing { width:200px; min-width:0; gap:10px; } body.theme-genshin:not(.party-mode):not(.mini-mode) .volume-container { width:90px; } body.theme-genshin:not(.party-mode):not(.mini-mode) .app-layout { grid-row:3; min-height:0; } }
 body.theme-genshin .player-deck { background:#1d2540; }
@@ -423,12 +423,12 @@ body.theme-genshin .result-item:not(.theme-result-item):nth-child(even) { border
 body.theme-genshin .eq-band { border:1px solid #3a4466; border-top:5px solid #e7c77c; border-radius:6px; background:#141a2c; } body.theme-genshin .eq-band:nth-child(3n) { border-top-color:#6fd3e6; } body.theme-genshin .eq-card { border:1px solid #3a4466; border-left:4px solid #c99cff; border-radius:6px; }
 body.theme-genshin.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #e7c77c, 0 0 0 12px #3a4466 !important; }
 body.theme-genshin.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-genshin.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #e7c77c; padding-inline:18px; }
-body.theme-genshin.party-mode { background-image:radial-gradient(#c99cff55 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(#e7c77c40 1px,transparent 1.5px) 20px 20px/40px 40px; }
+body.theme-genshin.party-mode { background-image:radial-gradient(#c99cff55 1px,transparent 1.5px),radial-gradient(#e7c77c40 1px,transparent 1.5px); background-position:0 0,20px 20px; background-size:40px 40px,40px 40px; background-repeat:repeat,repeat; }
 body.theme-genshin .brand, body.theme-genshin #panelTitle, body.theme-genshin .np-title, body.theme-genshin .modal-title { font-family:'Cinzel',Georgia,serif; letter-spacing:.04em; }
 
 /* Re Zero / Ciclo de Retorno: nav left, deck side-right, queue striped, menu numbered, header line. */
 body.theme-rezero { --bg-base:#120f1a; --bg-panel:#1c1727; --text-main:#f4f0fb; --text-muted:#b3a9c6; --neon-cyan:#8fb7ff; --neon-pink:#d27ae0; --neon-purple:#ff6b8b; --theme-line:#352d48; --global-font:Georgia,'Times New Roman',serif; --collection-label:'PONTO DE RETORNO / DE NOVO'; --item-radius:8px; }
-body.theme-rezero { background-image:repeating-conic-gradient(from 0deg at 92% 12%,#8fb7ff14 0 1deg,transparent 1deg 30deg); }
+body.theme-rezero { background-image:repeating-conic-gradient(from 0deg at 92% 12%,#8fb7ff14 0 1deg,transparent 1deg 30deg); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-rezero .sidebar { width:190px; border-right:3px solid #352d48; }
 @media (min-width:1150px) { body.theme-rezero:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr) 244px; grid-template-rows:32px minmax(0,1fr); } body.theme-rezero:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-rezero:not(.party-mode):not(.mini-mode) .app-layout { grid-column:1; grid-row:2; min-height:0; } body.theme-rezero:not(.party-mode):not(.mini-mode) .player-deck { grid-column:2; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-left:4px solid #8fb7ff; } body.theme-rezero:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-rezero:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-rezero:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-rezero:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-rezero:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-rezero:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-rezero .player-deck { background:#1c1727; }
@@ -446,11 +446,11 @@ body.theme-rezero .result-item:not(.theme-result-item):hover { border-left-color
 body.theme-rezero .eq-band { border:1px solid #352d48; border-top:5px solid #8fb7ff; border-radius:8px; background:#120f1a; } body.theme-rezero .eq-band:nth-child(3n) { border-top-color:#d27ae0; } body.theme-rezero .eq-card { border:1px solid #352d48; border-left:4px solid #ff6b8b; border-radius:8px; }
 body.theme-rezero.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 6px 6px !important; border:0 !important; box-shadow:0 0 0 6px #8fb7ff, 0 0 0 12px #352d48 !important; }
 body.theme-rezero.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-rezero.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #8fb7ff; padding-inline:18px; }
-body.theme-rezero.party-mode { background-image:repeating-conic-gradient(from 0deg at 92% 12%,#8fb7ff14 0 1deg,transparent 1deg 30deg); }
+body.theme-rezero.party-mode { background-image:repeating-conic-gradient(from 0deg at 92% 12%,#8fb7ff14 0 1deg,transparent 1deg 30deg); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Konosuba / Guilda: nav top, deck bottom, queue ticket, menu pills, header ribbon. */
 body.theme-konosuba { --bg-base:#eef4ff; --bg-panel:#fbfdff; --text-main:#1b2340; --text-muted:#4c5678; --neon-cyan:#2f5fd0; --neon-pink:#c23a6b; --neon-purple:#9a5400; --theme-line:#cdd8f0; --global-font:'Outfit',Arial,sans-serif; --collection-label:'QUADRO DE MISSOES / RANK D'; --item-radius:10px; }
-body.theme-konosuba { background-image:radial-gradient(#2f5fd030 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#c23a6b26 1px,transparent 1.5px) 17px 17px/34px 34px; }
+body.theme-konosuba { background-image:radial-gradient(#2f5fd030 1.5px,transparent 2px),radial-gradient(#c23a6b26 1px,transparent 1.5px); background-position:0 0,17px 17px; background-size:34px 34px,34px 34px; background-repeat:repeat,repeat; }
 body.theme-konosuba:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-konosuba .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #cdd8f0; }
 body.theme-konosuba .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -472,11 +472,11 @@ body.theme-konosuba .result-item:not(.theme-result-item) { margin:6px 10px; bord
 body.theme-konosuba .eq-band { border:1px solid #cdd8f0; border-top:5px solid #2f5fd0; border-radius:10px; background:#eef4ff; } body.theme-konosuba .eq-band:nth-child(3n) { border-top-color:#c23a6b; } body.theme-konosuba .eq-card { border:1px solid #cdd8f0; border-left:4px solid #9a5400; border-radius:10px; }
 body.theme-konosuba.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,63% 35%,100% 38%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 38%,37% 35%) !important; border:0 !important; box-shadow:0 0 0 6px #2f5fd0, 0 0 0 12px #cdd8f0 !important; }
 body.theme-konosuba.party-mode .np-info { border-top:4px solid #2f5fd0; padding-top:14px; }
-body.theme-konosuba.party-mode { background-image:radial-gradient(#2f5fd030 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#c23a6b26 1px,transparent 1.5px) 17px 17px/34px 34px; }
+body.theme-konosuba.party-mode { background-image:radial-gradient(#2f5fd030 1.5px,transparent 2px),radial-gradient(#c23a6b26 1px,transparent 1.5px); background-position:0 0,17px 17px; background-size:34px 34px,34px 34px; background-repeat:repeat,repeat; }
 
 /* Dr. Stone / Laboratorio de Pedra: nav bottom, deck side-left, queue rows, menu list, header system. */
 body.theme-drstone { --bg-base:#141815; --bg-panel:#1e2420; --text-main:#eef3ec; --text-muted:#a8b4a9; --neon-cyan:#7ee081; --neon-pink:#c9a4ff; --neon-purple:#e6c35a; --theme-line:#38433a; --global-font:'Fira Code','Space Mono',monospace; --collection-label:'REINO DA CIENCIA / ANO 5738'; --item-radius:4px; }
-body.theme-drstone { background-image:linear-gradient(115deg,transparent 0 40%,#38433a 40% calc(40% + 1px),transparent calc(40% + 1px)),linear-gradient(65deg,transparent 0 72%,#38433a 72% calc(72% + 1px),transparent calc(72% + 1px)); }
+body.theme-drstone { background-image:linear-gradient(115deg,transparent 0 40%,#38433a 40% calc(40% + 1px),transparent calc(40% + 1px)),linear-gradient(65deg,transparent 0 72%,#38433a 72% calc(72% + 1px),transparent calc(72% + 1px)); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-drstone:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-drstone .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #38433a; }
 body.theme-drstone .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -498,11 +498,11 @@ body.theme-drstone .result-item:not(.theme-result-item) { border-bottom:1px soli
 body.theme-drstone .eq-band { border:1px solid #38433a; border-top:5px solid #7ee081; border-radius:4px; background:#141815; } body.theme-drstone .eq-band:nth-child(3n) { border-top-color:#c9a4ff; } body.theme-drstone .eq-card { border:1px solid #38433a; border-left:4px solid #e6c35a; border-radius:4px; }
 body.theme-drstone.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #7ee081, 0 0 0 12px #38433a !important; }
 body.theme-drstone.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-drstone.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #7ee081; padding-inline:18px; }
-body.theme-drstone.party-mode { background-image:linear-gradient(115deg,transparent 0 40%,#38433a 40% calc(40% + 1px),transparent calc(40% + 1px)),linear-gradient(65deg,transparent 0 72%,#38433a 72% calc(72% + 1px),transparent calc(72% + 1px)); }
+body.theme-drstone.party-mode { background-image:linear-gradient(115deg,transparent 0 40%,#38433a 40% calc(40% + 1px),transparent calc(40% + 1px)),linear-gradient(65deg,transparent 0 72%,#38433a 72% calc(72% + 1px),transparent calc(72% + 1px)); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Black Clover / Grimorio: nav rail-right, deck float, queue offset, menu rail, header stamp. */
 body.theme-blackclover { --bg-base:#0f1110; --bg-panel:#181b19; --text-main:#f1f3ef; --text-muted:#a7aea7; --neon-cyan:#5ed38a; --neon-pink:#e4c25b; --neon-purple:#ff6464; --theme-line:#2f3631; --global-font:Georgia,'Times New Roman',serif; --collection-label:'GRIMORIO / ESQUADRAO'; --item-radius:4px; }
-body.theme-blackclover { background-image:radial-gradient(circle at 30% 30%,#5ed38a12 0 6px,transparent 7px) 0 0/40px 40px,radial-gradient(circle at 70% 70%,#5ed38a12 0 6px,transparent 7px) 0 0/40px 40px; }
+body.theme-blackclover { background-image:radial-gradient(circle at 30% 30%,#5ed38a12 0 6px,transparent 7px),radial-gradient(circle at 70% 70%,#5ed38a12 0 6px,transparent 7px); background-position:0 0,0 0; background-size:40px 40px,40px 40px; background-repeat:repeat,repeat; }
 body.theme-blackclover .sidebar { width:76px; order:2; border-left:3px solid #2f3631; border-right:0; }
 body.theme-blackclover .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-blackclover .brand span { font-size:1.3rem; }
@@ -526,12 +526,12 @@ body.theme-blackclover .result-item:not(.theme-result-item):nth-child(even) { ma
 body.theme-blackclover .eq-band { border:1px solid #2f3631; border-top:5px solid #5ed38a; border-radius:4px; background:#0f1110; } body.theme-blackclover .eq-band:nth-child(3n) { border-top-color:#e4c25b; } body.theme-blackclover .eq-card { border:1px solid #2f3631; border-left:4px solid #ff6464; border-radius:4px; }
 body.theme-blackclover.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%) !important; border:0 !important; box-shadow:0 0 0 6px #5ed38a, 0 0 0 12px #2f3631 !important; }
 body.theme-blackclover.party-mode .np-info { border-top:4px solid #5ed38a; padding-top:14px; }
-body.theme-blackclover.party-mode { background-image:radial-gradient(circle at 30% 30%,#5ed38a12 0 6px,transparent 7px) 0 0/40px 40px,radial-gradient(circle at 70% 70%,#5ed38a12 0 6px,transparent 7px) 0 0/40px 40px; }
+body.theme-blackclover.party-mode { background-image:radial-gradient(circle at 30% 30%,#5ed38a12 0 6px,transparent 7px),radial-gradient(circle at 70% 70%,#5ed38a12 0 6px,transparent 7px); background-position:0 0,0 0; background-size:40px 40px,40px 40px; background-repeat:repeat,repeat; }
 body.theme-blackclover .brand, body.theme-blackclover #panelTitle, body.theme-blackclover .np-title, body.theme-blackclover .modal-title { font-family:'Cinzel',Georgia,serif; letter-spacing:.04em; }
 
 /* Fairy Tail / Guilda das Fadas: nav right, deck bottom, queue grid, menu boxed, header banner. */
 body.theme-fairytail { --bg-base:#1a0f12; --bg-panel:#26171b; --text-main:#fff1ee; --text-muted:#d2b0aa; --neon-cyan:#ff7a45; --neon-pink:#ffd166; --neon-purple:#7fb6ff; --theme-line:#4a2a30; --global-font:'Outfit',Arial,sans-serif; --collection-label:'SALAO DA GUILDA / MAGNOLIA'; --item-radius:8px; }
-body.theme-fairytail { background-image:radial-gradient(#ff7a4555 1.5px,transparent 2px) 0 0/52px 52px,radial-gradient(#ffd16640 1px,transparent 1.5px) 26px 13px/52px 52px,radial-gradient(ellipse at 50% 110%,#ff7a451c,transparent 55%); }
+body.theme-fairytail { background-image:radial-gradient(#ff7a4555 1.5px,transparent 2px),radial-gradient(#ffd16640 1px,transparent 1.5px),radial-gradient(ellipse at 50% 110%,#ff7a451c,transparent 55%); background-position:0 0,26px 13px,0 0; background-size:52px 52px,52px 52px,auto; background-repeat:repeat,repeat,repeat; }
 body.theme-fairytail .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #4a2a30; }
 body.theme-fairytail .player-deck { background:#26171b; }
 body.theme-fairytail:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:linear-gradient(90deg,#ff7a45,#ffd166) 6; }
@@ -549,11 +549,11 @@ body.theme-fairytail .result-item:not(.theme-result-item):nth-child(even) { bord
 body.theme-fairytail .eq-band { border:1px solid #4a2a30; border-top:5px solid #ff7a45; border-radius:8px; background:#1a0f12; } body.theme-fairytail .eq-band:nth-child(3n) { border-top-color:#ffd166; } body.theme-fairytail .eq-card { border:1px solid #4a2a30; border-left:4px solid #7fb6ff; border-radius:8px; }
 body.theme-fairytail.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #ff7a45, 0 0 0 12px #4a2a30 !important; }
 body.theme-fairytail.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-fairytail.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #ff7a45; padding-inline:18px; }
-body.theme-fairytail.party-mode { background-image:radial-gradient(#ff7a4555 1.5px,transparent 2px) 0 0/52px 52px,radial-gradient(#ffd16640 1px,transparent 1.5px) 26px 13px/52px 52px,radial-gradient(ellipse at 50% 110%,#ff7a451c,transparent 55%); }
+body.theme-fairytail.party-mode { background-image:radial-gradient(#ff7a4555 1.5px,transparent 2px),radial-gradient(#ffd16640 1px,transparent 1.5px),radial-gradient(ellipse at 50% 110%,#ff7a451c,transparent 55%); background-position:0 0,26px 13px,0 0; background-size:52px 52px,52px 52px,auto; background-repeat:repeat,repeat,repeat; }
 
 /* Sword Art Online / Interface: nav rail-left, deck top, queue striped, menu rail, header outline. */
 body.theme-sao { --bg-base:#e9edf2; --bg-panel:#f8fafc; --text-main:#1a2230; --text-muted:#4d5869; --neon-cyan:#b85d00; --neon-pink:#2a6fd6; --neon-purple:#7a4fd0; --theme-line:#c9d2de; --global-font:'Outfit',Arial,sans-serif; --collection-label:'LINK START / ANDAR 1'; --item-radius:10px; }
-body.theme-sao { background-image:repeating-linear-gradient(60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(-60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,#c9d2de55 0 1px,transparent 1px 26px); }
+body.theme-sao { background-image:repeating-linear-gradient(60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(-60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,#c9d2de55 0 1px,transparent 1px 26px); background-position:0 0,0 0,0 0; background-size:auto,auto,auto; background-repeat:repeat,repeat,repeat; }
 body.theme-sao .sidebar { width:76px; border-right:3px solid #c9d2de;  }
 body.theme-sao .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-sao .brand span { font-size:1.3rem; }
@@ -577,11 +577,11 @@ body.theme-sao .result-item:not(.theme-result-item):hover { border-left-color:#b
 body.theme-sao .eq-band { border:1px solid #c9d2de; border-top:5px solid #b85d00; border-radius:10px; background:#e9edf2; } body.theme-sao .eq-band:nth-child(3n) { border-top-color:#2a6fd6; } body.theme-sao .eq-card { border:1px solid #c9d2de; border-left:4px solid #7a4fd0; border-radius:10px; }
 body.theme-sao.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #b85d00, 0 0 0 12px #c9d2de !important; }
 body.theme-sao.party-mode .np-info { border-top:4px solid #b85d00; padding-top:14px; }
-body.theme-sao.party-mode { background-image:repeating-linear-gradient(60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(-60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,#c9d2de55 0 1px,transparent 1px 26px); }
+body.theme-sao.party-mode { background-image:repeating-linear-gradient(60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(-60deg,#c9d2de55 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,#c9d2de55 0 1px,transparent 1px 26px); background-position:0 0,0 0,0 0; background-size:auto,auto,auto; background-repeat:repeat,repeat,repeat; }
 
 /* Your Name / Cometa: nav top, deck float, queue rows, menu underline, header glow. */
 body.theme-kiminonawa { --bg-base:#121a3a; --bg-panel:#1b2550; --text-main:#f6f2ff; --text-muted:#b9bfe0; --neon-cyan:#ff9ec0; --neon-pink:#8fd6ff; --neon-purple:#ffd27a; --theme-line:#38457a; --global-font:Georgia,'Times New Roman',serif; --collection-label:'CREPUSCULO / KATAWAREDOKI'; --item-radius:12px; }
-body.theme-kiminonawa { background-image:linear-gradient(150deg,transparent 0 30%,#ff9ec01e 30% 31%,transparent 31.5%),radial-gradient(#f6f2ff55 1px,transparent 1.5px) 0 0/44px 44px; }
+body.theme-kiminonawa { background-image:linear-gradient(150deg,transparent 0 30%,#ff9ec01e 30% 31%,transparent 31.5%),radial-gradient(#f6f2ff55 1px,transparent 1.5px); background-position:0 0,0 0; background-size:auto,44px 44px; background-repeat:repeat,repeat; }
 body.theme-kiminonawa:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-kiminonawa .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #38457a; }
 body.theme-kiminonawa .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -604,11 +604,11 @@ body.theme-kiminonawa .result-item:not(.theme-result-item) { border-bottom:1px s
 body.theme-kiminonawa .eq-band { border:1px solid #38457a; border-top:5px solid #ff9ec0; border-radius:12px; background:#121a3a; } body.theme-kiminonawa .eq-band:nth-child(3n) { border-top-color:#8fd6ff; } body.theme-kiminonawa .eq-card { border:1px solid #38457a; border-left:4px solid #ffd27a; border-radius:12px; }
 body.theme-kiminonawa.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #ff9ec0, 0 0 0 12px #38457a !important; }
 body.theme-kiminonawa.party-mode .np-info { border-top:4px solid #ff9ec0; padding-top:14px; }
-body.theme-kiminonawa.party-mode { background-image:linear-gradient(150deg,transparent 0 30%,#ff9ec01e 30% 31%,transparent 31.5%),radial-gradient(#f6f2ff55 1px,transparent 1.5px) 0 0/44px 44px; }
+body.theme-kiminonawa.party-mode { background-image:linear-gradient(150deg,transparent 0 30%,#ff9ec01e 30% 31%,transparent 31.5%),radial-gradient(#f6f2ff55 1px,transparent 1.5px); background-position:0 0,0 0; background-size:auto,44px 44px; background-repeat:repeat,repeat; }
 
 /* Gintama / Faz-Tudo: nav left, deck top, queue offset, menu list, header stamp. */
 body.theme-gintama { --bg-base:#f3f1ec; --bg-panel:#fdfcf9; --text-main:#1e1f24; --text-muted:#55565e; --neon-cyan:#1f6fb8; --neon-pink:#b0233b; --neon-purple:#7a5a12; --theme-line:#d9d4c8; --global-font:'Outfit',Arial,sans-serif; --collection-label:'FAZ-TUDO / KABUKICHO'; --item-radius:4px; }
-body.theme-gintama { background-image:repeating-linear-gradient(0deg,#d9d4c850 0 2px,transparent 2px 90px),repeating-linear-gradient(90deg,#d9d4c850 0 2px,transparent 2px 180px); }
+body.theme-gintama { background-image:repeating-linear-gradient(0deg,#d9d4c850 0 2px,transparent 2px 90px),repeating-linear-gradient(90deg,#d9d4c850 0 2px,transparent 2px 180px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-gintama .sidebar { width:190px; border-right:3px solid #d9d4c8; }
 @media (min-width:1100px) { body.theme-gintama:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:32px 122px minmax(0,1fr); } body.theme-gintama:not(.party-mode):not(.mini-mode) #customTitleBar { grid-row:1; } body.theme-gintama:not(.party-mode):not(.mini-mode) .player-deck { grid-row:2; height:122px; padding:12px 18px; gap:16px; border-top:0; border-bottom:4px solid #1f6fb8; } body.theme-gintama:not(.party-mode):not(.mini-mode) .now-playing { width:200px; min-width:0; gap:10px; } body.theme-gintama:not(.party-mode):not(.mini-mode) .volume-container { width:90px; } body.theme-gintama:not(.party-mode):not(.mini-mode) .app-layout { grid-row:3; min-height:0; } }
 body.theme-gintama .player-deck { background:#fdfcf9; }
@@ -623,11 +623,11 @@ body.theme-gintama .result-item:not(.theme-result-item):nth-child(even) { margin
 body.theme-gintama .eq-band { border:1px solid #d9d4c8; border-top:5px solid #1f6fb8; border-radius:4px; background:#f3f1ec; } body.theme-gintama .eq-band:nth-child(3n) { border-top-color:#b0233b; } body.theme-gintama .eq-card { border:1px solid #d9d4c8; border-left:4px solid #7a5a12; border-radius:4px; }
 body.theme-gintama.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #1f6fb8, 0 0 0 12px #d9d4c8 !important; }
 body.theme-gintama.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-gintama.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #1f6fb8; padding-inline:18px; }
-body.theme-gintama.party-mode { background-image:repeating-linear-gradient(0deg,#d9d4c850 0 2px,transparent 2px 90px),repeating-linear-gradient(90deg,#d9d4c850 0 2px,transparent 2px 180px); }
+body.theme-gintama.party-mode { background-image:repeating-linear-gradient(0deg,#d9d4c850 0 2px,transparent 2px 90px),repeating-linear-gradient(90deg,#d9d4c850 0 2px,transparent 2px 180px); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Inuyasha / Era Feudal: nav right, deck side-left, queue ticket, menu numbered, header ribbon. */
 body.theme-inuyasha { --bg-base:#1a0f0f; --bg-panel:#261616; --text-main:#fbefe6; --text-muted:#d0b1a4; --neon-cyan:#e8504a; --neon-pink:#e9e2c9; --neon-purple:#9ac0e6; --theme-line:#4a2a26; --global-font:Georgia,'Times New Roman',serif; --collection-label:'ERA FEUDAL / POCO ANTIGO'; --item-radius:6px; }
-body.theme-inuyasha { background-image:radial-gradient(circle at 50% -20%,transparent 0 300px,#e8504a22 301px 305px,transparent 306px); }
+body.theme-inuyasha { background-image:radial-gradient(circle at 50% -20%,transparent 0 300px,#e8504a22 301px 305px,transparent 306px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-inuyasha .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #4a2a26; }
 @media (min-width:1150px) { body.theme-inuyasha:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:244px minmax(0,1fr); grid-template-rows:32px minmax(0,1fr); } body.theme-inuyasha:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .app-layout { grid-column:2; grid-row:2; min-height:0; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .player-deck { grid-column:1; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-right:4px solid #e8504a; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-inuyasha:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-inuyasha .player-deck { background:#261616; }
@@ -643,12 +643,12 @@ body.theme-inuyasha .result-item:not(.theme-result-item) { margin:6px 10px; bord
 body.theme-inuyasha .eq-band { border:1px solid #4a2a26; border-top:5px solid #e8504a; border-radius:6px; background:#1a0f0f; } body.theme-inuyasha .eq-band:nth-child(3n) { border-top-color:#e9e2c9; } body.theme-inuyasha .eq-card { border:1px solid #4a2a26; border-left:4px solid #9ac0e6; border-radius:6px; }
 body.theme-inuyasha.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 6px 6px !important; border:0 !important; box-shadow:0 0 0 6px #e8504a, 0 0 0 12px #4a2a26 !important; }
 body.theme-inuyasha.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-inuyasha.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #e8504a; padding-inline:18px; }
-body.theme-inuyasha.party-mode { background-image:radial-gradient(circle at 50% -20%,transparent 0 300px,#e8504a22 301px 305px,transparent 306px); }
+body.theme-inuyasha.party-mode { background-image:radial-gradient(circle at 50% -20%,transparent 0 300px,#e8504a22 301px 305px,transparent 306px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-inuyasha .brand, body.theme-inuyasha #panelTitle, body.theme-inuyasha .np-title, body.theme-inuyasha .modal-title { font-family:'Cinzel',Georgia,serif; letter-spacing:.04em; }
 
 /* Parasyte / Hospedeiro: nav dock-bottom, deck side-right, queue rows, menu rail, header line. */
 body.theme-parasyte { --bg-base:#0f1214; --bg-panel:#181c1f; --text-main:#eef2f4; --text-muted:#a6b0b6; --neon-cyan:#ff5c5c; --neon-pink:#9fe3ff; --neon-purple:#d0d6da; --theme-line:#2f363b; --global-font:'Outfit',Arial,sans-serif; --collection-label:'AMOSTRA / HOSPEDEIRO'; --item-radius:12px; }
-body.theme-parasyte { background-image:radial-gradient(circle,transparent 0 14px,#2f363b70 15px 16px,transparent 17px) 0 0/48px 48px,radial-gradient(circle,transparent 0 9px,#2f363b50 10px 11px,transparent 12px) 24px 24px/48px 48px; }
+body.theme-parasyte { background-image:radial-gradient(circle,transparent 0 14px,#2f363b70 15px 16px,transparent 17px),radial-gradient(circle,transparent 0 9px,#2f363b50 10px 11px,transparent 12px); background-position:0 0,24px 24px; background-size:48px 48px,48px 48px; background-repeat:repeat,repeat; }
 body.theme-parasyte:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-parasyte .sidebar { width:100%; height:66px; flex-direction:row; align-items:center; border-right:0; border-top:3px solid #2f363b; }
 body.theme-parasyte .brand { width:auto; flex-shrink:0; padding:0 18px; font-size:0; border:0; }
@@ -674,11 +674,11 @@ body.theme-parasyte .result-item:not(.theme-result-item) { border-bottom:1px sol
 body.theme-parasyte .eq-band { border:1px solid #2f363b; border-top:5px solid #ff5c5c; border-radius:12px; background:#0f1214; } body.theme-parasyte .eq-band:nth-child(3n) { border-top-color:#9fe3ff; } body.theme-parasyte .eq-card { border:1px solid #2f363b; border-left:4px solid #d0d6da; border-radius:12px; }
 body.theme-parasyte.party-mode .np-cover:not(.video-active) { border-radius:42% 58% 55% 45% / 48% 42% 58% 52% !important; border:0 !important; box-shadow:0 0 0 6px #ff5c5c, 0 0 0 12px #2f363b !important; }
 body.theme-parasyte.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-parasyte.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #ff5c5c; padding-inline:18px; }
-body.theme-parasyte.party-mode { background-image:radial-gradient(circle,transparent 0 14px,#2f363b70 15px 16px,transparent 17px) 0 0/48px 48px,radial-gradient(circle,transparent 0 9px,#2f363b50 10px 11px,transparent 12px) 24px 24px/48px 48px; }
+body.theme-parasyte.party-mode { background-image:radial-gradient(circle,transparent 0 14px,#2f363b70 15px 16px,transparent 17px),radial-gradient(circle,transparent 0 9px,#2f363b50 10px 11px,transparent 12px); background-position:0 0,24px 24px; background-size:48px 48px,48px 48px; background-repeat:repeat,repeat; }
 
 /* The Promised Neverland / Orfanato: nav rail-left, deck side-right, queue score, menu rail, header line. */
 body.theme-neverland { --bg-base:#eef1ea; --bg-panel:#fbfcf8; --text-main:#1e2a22; --text-muted:#4f5e54; --neon-cyan:#2c6b45; --neon-pink:#a8322a; --neon-purple:#5a4fa0; --theme-line:#cdd6c9; --global-font:Georgia,'Times New Roman',serif; --collection-label:'CASA / TESTE DIARIO'; --item-radius:6px; }
-body.theme-neverland { background-image:repeating-linear-gradient(90deg,#cdd6c980 0 2px,transparent 2px 70px),linear-gradient(0deg,transparent 0 92%,#cdd6c980 92% 93%,transparent 93%); }
+body.theme-neverland { background-image:repeating-linear-gradient(90deg,#cdd6c980 0 2px,transparent 2px 70px),linear-gradient(0deg,transparent 0 92%,#cdd6c980 92% 93%,transparent 93%); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-neverland .sidebar { width:76px; border-right:3px solid #cdd6c9;  }
 body.theme-neverland .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-neverland .brand span { font-size:1.3rem; }
@@ -697,15 +697,15 @@ body.theme-neverland .brand { border-bottom:0; box-shadow:inset 0 -5px 0 #2c6b45
 body.theme-neverland .sidebar-btn.active { background:#2c6b45; color:#ffffff; box-shadow:0 0 0 2px #cdd6c9; }
 body.theme-neverland .panel-header { border-bottom:2px solid #2c6b45; letter-spacing:.08em; }
 body.theme-neverland .result-item:not(.theme-result-item) { border-bottom:2px solid #cdd6c9; }
-body.theme-neverland .result-item:not(.theme-result-item) > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#2c6b45; width:44px !important; font-variant-numeric:tabular-nums; }
+body.theme-neverland .result-item.draggable > div:nth-child(2) { font-size:1.35rem; font-weight:900; color:#2c6b45; width:44px !important; font-variant-numeric:tabular-nums; }
 body.theme-neverland .eq-band { border:1px solid #cdd6c9; border-top:5px solid #2c6b45; border-radius:6px; background:#eef1ea; } body.theme-neverland .eq-band:nth-child(3n) { border-top-color:#a8322a; } body.theme-neverland .eq-card { border:1px solid #cdd6c9; border-left:4px solid #5a4fa0; border-radius:6px; }
 body.theme-neverland.party-mode .np-cover:not(.video-active) { border-radius:50% 50% 6px 6px !important; border:0 !important; box-shadow:0 0 0 6px #2c6b45, 0 0 0 12px #cdd6c9 !important; }
 body.theme-neverland.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-neverland.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #2c6b45; padding-inline:18px; }
-body.theme-neverland.party-mode { background-image:repeating-linear-gradient(90deg,#cdd6c980 0 2px,transparent 2px 70px),linear-gradient(0deg,transparent 0 92%,#cdd6c980 92% 93%,transparent 93%); }
+body.theme-neverland.party-mode { background-image:repeating-linear-gradient(90deg,#cdd6c980 0 2px,transparent 2px 70px),linear-gradient(0deg,transparent 0 92%,#cdd6c980 92% 93%,transparent 93%); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 
 /* Kakegurui / Mesa de Aposta: nav left, deck bottom, queue tiles3, menu boxed, header outline. */
 body.theme-kakegurui { --bg-base:#1a0b0f; --bg-panel:#260f16; --text-main:#fff0f2; --text-muted:#d6aab3; --neon-cyan:#ff3d5e; --neon-pink:#f5d76e; --neon-purple:#e5e5e5; --theme-line:#4a1c27; --global-font:Georgia,'Times New Roman',serif; --collection-label:'CONSELHO / APOSTA'; --item-radius:6px; }
-body.theme-kakegurui { background-image:repeating-radial-gradient(circle at 92% 88%,#ff3d5e12 0 10px,transparent 10px 22px); }
+body.theme-kakegurui { background-image:repeating-radial-gradient(circle at 92% 88%,#ff3d5e12 0 10px,transparent 10px 22px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-kakegurui .sidebar { width:190px; border-right:3px solid #4a1c27; }
 body.theme-kakegurui .player-deck { background:#260f16; }
 body.theme-kakegurui:not(.party-mode):not(.mini-mode) .player-deck { border-top:6px solid transparent; border-image:repeating-linear-gradient(90deg,#ff3d5e 0 18px,#e5e5e5 18px 22px,#f5d76e 22px 40px,#e5e5e5 40px 44px) 6; }
@@ -726,11 +726,11 @@ body.theme-kakegurui .result-item:nth-child(1 of .result-item:not(.theme-result-
 body.theme-kakegurui .eq-band { border:1px solid #4a1c27; border-top:5px solid #ff3d5e; border-radius:6px; background:#1a0b0f; } body.theme-kakegurui .eq-band:nth-child(3n) { border-top-color:#f5d76e; } body.theme-kakegurui .eq-card { border:1px solid #4a1c27; border-left:4px solid #e5e5e5; border-radius:6px; }
 body.theme-kakegurui.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%) !important; border:0 !important; box-shadow:0 0 0 6px #ff3d5e, 0 0 0 12px #4a1c27 !important; }
 body.theme-kakegurui.party-mode .np-info { border-top:4px solid #ff3d5e; padding-top:14px; }
-body.theme-kakegurui.party-mode { background-image:repeating-radial-gradient(circle at 92% 88%,#ff3d5e12 0 10px,transparent 10px 22px); }
+body.theme-kakegurui.party-mode { background-image:repeating-radial-gradient(circle at 92% 88%,#ff3d5e12 0 10px,transparent 10px 22px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Dungeon Meshi / Receitas: nav right, deck float, queue striped, menu tiles, header ribbon. */
 body.theme-dungeonmeshi { --bg-base:#f2e8d5; --bg-panel:#fbf5e8; --text-main:#2b2014; --text-muted:#61523e; --neon-cyan:#a2431b; --neon-pink:#2f6c3a; --neon-purple:#3b5ea8; --theme-line:#dccbaa; --global-font:Georgia,'Times New Roman',serif; --collection-label:'RECEITAS / ANDAR 5'; --item-radius:8px; }
-body.theme-dungeonmeshi { background-image:repeating-linear-gradient(0deg,#dccbaa70 0 1px,transparent 1px 28px); }
+body.theme-dungeonmeshi { background-image:repeating-linear-gradient(0deg,#dccbaa70 0 1px,transparent 1px 28px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-dungeonmeshi .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #dccbaa; }
 body.theme-dungeonmeshi:not(.party-mode):not(.mini-mode) .player-deck { margin:0 12px 10px; border:2px solid #dccbaa; border-radius:16px; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 body.theme-dungeonmeshi .player-deck { background:#fbf5e8; }
@@ -748,11 +748,11 @@ body.theme-dungeonmeshi .result-item:not(.theme-result-item):hover { border-left
 body.theme-dungeonmeshi .eq-band { border:1px solid #dccbaa; border-top:5px solid #a2431b; border-radius:8px; background:#f2e8d5; } body.theme-dungeonmeshi .eq-band:nth-child(3n) { border-top-color:#2f6c3a; } body.theme-dungeonmeshi .eq-card { border:1px solid #dccbaa; border-left:4px solid #3b5ea8; border-radius:8px; }
 body.theme-dungeonmeshi.party-mode .np-cover:not(.video-active) { border-radius:50% !important; border:0 !important; box-shadow:0 0 0 6px #a2431b, 0 0 0 12px #dccbaa !important; }
 body.theme-dungeonmeshi.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-dungeonmeshi.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #a2431b; padding-inline:18px; }
-body.theme-dungeonmeshi.party-mode { background-image:repeating-linear-gradient(0deg,#dccbaa70 0 1px,transparent 1px 28px); }
+body.theme-dungeonmeshi.party-mode { background-image:repeating-linear-gradient(0deg,#dccbaa70 0 1px,transparent 1px 28px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 
 /* Cardcaptor Sakura / Cartas: nav dock-top, deck bottom, queue tiles3, menu pills, header banner. */
 body.theme-cardcaptor { --bg-base:#fff0f6; --bg-panel:#fffafc; --text-main:#3a1530; --text-muted:#6f4864; --neon-cyan:#c2185b; --neon-pink:#6a3fb5; --neon-purple:#8a6212; --theme-line:#f2c7dc; --global-font:'Outfit',Arial,sans-serif; --collection-label:'CARTAS / SELO'; --item-radius:14px; }
-body.theme-cardcaptor { background-image:radial-gradient(ellipse 6px 10px at 50% 50%,#c2185b22 99%,transparent) 0 0/60px 60px,radial-gradient(ellipse 10px 6px at 50% 50%,#6a3fb51a 99%,transparent) 30px 30px/60px 60px; }
+body.theme-cardcaptor { background-image:radial-gradient(ellipse 6px 10px at 50% 50%,#c2185b22 99%,transparent),radial-gradient(ellipse 10px 6px at 50% 50%,#6a3fb51a 99%,transparent); background-position:0 0,30px 30px; background-size:60px 60px,60px 60px; background-repeat:repeat,repeat; }
 body.theme-cardcaptor:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-cardcaptor .sidebar { width:100%; height:66px; flex-direction:row; align-items:center; border-right:0; border-bottom:3px solid #f2c7dc; }
 body.theme-cardcaptor .brand { width:auto; flex-shrink:0; padding:0 18px; font-size:0; border:0; }
@@ -786,11 +786,11 @@ body.theme-cardcaptor .result-item:nth-child(1 of .result-item:not(.theme-result
 body.theme-cardcaptor .eq-band { border:1px solid #f2c7dc; border-top:5px solid #c2185b; border-radius:14px; background:#fff0f6; } body.theme-cardcaptor .eq-band:nth-child(3n) { border-top-color:#6a3fb5; } body.theme-cardcaptor .eq-card { border:1px solid #f2c7dc; border-left:4px solid #8a6212; border-radius:14px; }
 body.theme-cardcaptor.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,63% 35%,100% 38%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 38%,37% 35%) !important; border:0 !important; box-shadow:0 0 0 6px #c2185b, 0 0 0 12px #f2c7dc !important; }
 body.theme-cardcaptor.party-mode .np-info { border-top:4px solid #c2185b; padding-top:14px; }
-body.theme-cardcaptor.party-mode { background-image:radial-gradient(ellipse 6px 10px at 50% 50%,#c2185b22 99%,transparent) 0 0/60px 60px,radial-gradient(ellipse 10px 6px at 50% 50%,#6a3fb51a 99%,transparent) 30px 30px/60px 60px; }
+body.theme-cardcaptor.party-mode { background-image:radial-gradient(ellipse 6px 10px at 50% 50%,#c2185b22 99%,transparent),radial-gradient(ellipse 10px 6px at 50% 50%,#6a3fb51a 99%,transparent); background-position:0 0,30px 30px; background-size:60px 60px,60px 60px; background-repeat:repeat,repeat; }
 
 /* Yu-Gi-Oh / Duelo: nav top, deck side-left, queue tiles3, menu tiles, header chamfer. */
 body.theme-yugioh { --bg-base:#151020; --bg-panel:#201831; --text-main:#f8f2e4; --text-muted:#bcb0c9; --neon-cyan:#e8b84a; --neon-pink:#b06cff; --neon-purple:#5ec0ff; --theme-line:#3e3058; --global-font:Georgia,'Times New Roman',serif; --collection-label:'CAMPO DE DUELO / 4000 LP'; --item-radius:4px; }
-body.theme-yugioh { background-image:linear-gradient(60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%),linear-gradient(-60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%); }
+body.theme-yugioh { background-image:linear-gradient(60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%),linear-gradient(-60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-yugioh:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-yugioh .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #3e3058; }
 body.theme-yugioh .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -819,5 +819,5 @@ body.theme-yugioh .result-item:nth-child(1 of .result-item:not(.theme-result-ite
 body.theme-yugioh .eq-band { border:1px solid #3e3058; border-top:5px solid #e8b84a; border-radius:4px; background:#151020; } body.theme-yugioh .eq-band:nth-child(3n) { border-top-color:#b06cff; } body.theme-yugioh .eq-card { border:1px solid #3e3058; border-left:4px solid #5ec0ff; border-radius:4px; }
 body.theme-yugioh.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #e8b84a, 0 0 0 12px #3e3058 !important; }
 body.theme-yugioh.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-yugioh.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #e8b84a; padding-inline:18px; }
-body.theme-yugioh.party-mode { background-image:linear-gradient(60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%),linear-gradient(-60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%); }
+body.theme-yugioh.party-mode { background-image:linear-gradient(60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%),linear-gradient(-60deg,transparent 0 48%,#e8b84a10 48% 49%,transparent 49%); background-position:0 0,0 0; background-size:auto,auto; background-repeat:repeat,repeat; }
 body.theme-yugioh .brand, body.theme-yugioh #panelTitle, body.theme-yugioh .np-title, body.theme-yugioh .modal-title { font-family:'Cinzel',Georgia,serif; letter-spacing:.04em; }

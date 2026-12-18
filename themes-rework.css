@@ -14,7 +14,7 @@ body.rework-theme.mini-mode .player-deck { margin:0 !important; border-image:non
 
 /* Minecraft / Mesa de Trabalho: nav bottom, deck top, queue grid, menu tiles, header rivet. */
 body.theme-minecraft { --bg-base:#221e19; --bg-panel:#332d26; --text-main:#f6f1e4; --text-muted:#c9bea6; --neon-cyan:#7fd14f; --neon-pink:#f2c84b; --neon-purple:#5fd6d0; --theme-line:#5a5145; --global-font:'VT323','Space Mono',monospace; --collection-label:'MESA DE TRABALHO / INVENTARIO'; --item-radius:0px; }
-body.theme-minecraft { background-image:linear-gradient(#5a514555 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#5a514555 1px,transparent 1px) 0 0/22px 22px; }
+body.theme-minecraft { background-image:linear-gradient(#5a514555 1px,transparent 1px),linear-gradient(90deg,#5a514555 1px,transparent 1px); background-position:0 0,0 0; background-size:22px 22px,22px 22px; background-repeat:repeat,repeat; }
 body.theme-minecraft:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column-reverse; }
 body.theme-minecraft .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-top:3px solid #5a5145; }
 body.theme-minecraft .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -40,7 +40,7 @@ body.theme-minecraft .result-item:not(.theme-result-item):nth-child(even) { bord
 body.theme-minecraft .eq-band { border:1px solid #5a5145; border-top:5px solid #7fd14f; border-radius:0px; background:#221e19; } body.theme-minecraft .eq-band:nth-child(3n) { border-top-color:#f2c84b; } body.theme-minecraft .eq-card { border:1px solid #5a5145; border-left:4px solid #5fd6d0; border-radius:0px; }
 body.theme-minecraft.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #7fd14f, 0 0 0 12px #5a5145 !important; }
 body.theme-minecraft.party-mode .np-info { border-top:4px solid #7fd14f; padding-top:14px; }
-body.theme-minecraft.party-mode { background-image:linear-gradient(#5a514555 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#5a514555 1px,transparent 1px) 0 0/22px 22px; }
+body.theme-minecraft.party-mode { background-image:linear-gradient(#5a514555 1px,transparent 1px),linear-gradient(90deg,#5a514555 1px,transparent 1px); background-position:0 0,0 0; background-size:22px 22px,22px 22px; background-repeat:repeat,repeat; }
 body.theme-minecraft { font-size:17px; }
 @media (min-width:1100px) { body.theme-minecraft:not(.party-mode):not(.mini-mode) .now-playing { width:270px; } }
 body.theme-minecraft .sidebar-btn, body.theme-minecraft .btn-action, body.theme-minecraft .btn-confirm, body.theme-minecraft .deck-media-center .btn, body.theme-minecraft .result-item:not(.theme-result-item) { box-shadow:inset 3px 3px 0 #ffffff22, inset -3px -3px 0 #00000055 !important; }
@@ -50,7 +50,7 @@ body.theme-minecraft .progress-bar, body.theme-minecraft input[type=range] { ima
 
 /* Soul Eater / Academia Gotica: nav right, deck side-left, queue offset, menu boxed, header stamp. */
 body.theme-souleater { --bg-base:#141016; --bg-panel:#1f1822; --text-main:#f6efe3; --text-muted:#bcaebc; --neon-cyan:#ffd23f; --neon-pink:#ff5a5f; --neon-purple:#a98be6; --theme-line:#3d3040; --global-font:'Outfit',Arial,sans-serif; --collection-label:'ACADEMIA GOTICA / CACA DE ALMAS'; --item-radius:6px; }
-body.theme-souleater { background-image:linear-gradient(115deg,transparent 0 70%,#ffd23f12 70% 72%,transparent 72%); }
+body.theme-souleater { background-image:linear-gradient(115deg,transparent 0 70%,#ffd23f12 70% 72%,transparent 72%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-souleater .sidebar { order:2; width:190px; border-right:0; border-left:3px solid #3d3040; }
 @media (min-width:1150px) { body.theme-souleater:not(.party-mode):not(.mini-mode) { display:grid; grid-template-columns:244px minmax(0,1fr); grid-template-rows:32px minmax(0,1fr); } body.theme-souleater:not(.party-mode):not(.mini-mode) #customTitleBar { grid-column:1/-1; } body.theme-souleater:not(.party-mode):not(.mini-mode) .app-layout { grid-column:2; grid-row:2; min-height:0; } body.theme-souleater:not(.party-mode):not(.mini-mode) .player-deck { grid-column:1; grid-row:2; display:flex; flex-direction:column; width:244px; height:100%; gap:22px; padding:22px 16px; border-top:0; border-right:4px solid #ffd23f; } body.theme-souleater:not(.party-mode):not(.mini-mode) .now-playing { width:100%; max-width:100%; flex-direction:column; gap:18px; align-items:flex-start; } body.theme-souleater:not(.party-mode):not(.mini-mode) .np-cover { width:186px; height:186px; } body.theme-souleater:not(.party-mode):not(.mini-mode) .deck-controls { width:100%; min-width:0; } body.theme-souleater:not(.party-mode):not(.mini-mode) .hardware-buttons { display:flex !important; flex-wrap:wrap; justify-content:center; gap:18px; } body.theme-souleater:not(.party-mode):not(.mini-mode) .deck-media-center { order:-1; width:100%; } body.theme-souleater:not(.party-mode):not(.mini-mode) .volume-container { width:100%; margin-top:auto; } }
 body.theme-souleater .player-deck { background:#1f1822; }
@@ -65,7 +65,7 @@ body.theme-souleater .result-item:not(.theme-result-item):nth-child(even) { marg
 body.theme-souleater .eq-band { border:1px solid #3d3040; border-top:5px solid #ffd23f; border-radius:6px; background:#141016; } body.theme-souleater .eq-band:nth-child(3n) { border-top-color:#ff5a5f; } body.theme-souleater .eq-card { border:1px solid #3d3040; border-left:4px solid #a98be6; border-radius:6px; }
 body.theme-souleater.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(50% 0,61% 22%,85% 15%,78% 39%,100% 50%,78% 61%,85% 85%,61% 78%,50% 100%,39% 78%,15% 85%,22% 61%,0 50%,22% 39%,15% 15%,39% 22%) !important; border:0 !important; box-shadow:0 0 0 6px #ffd23f, 0 0 0 12px #3d3040 !important; }
 body.theme-souleater.party-mode .now-playing { flex-direction:row-reverse !important; gap:40px !important; text-align:right !important; } body.theme-souleater.party-mode .np-info { align-items:flex-end !important; border-right:6px solid #ffd23f; padding-inline:18px; }
-body.theme-souleater.party-mode { background-image:linear-gradient(115deg,transparent 0 70%,#ffd23f12 70% 72%,transparent 72%); }
+body.theme-souleater.party-mode { background-image:linear-gradient(115deg,transparent 0 70%,#ffd23f12 70% 72%,transparent 72%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-souleater { background-image:repeating-linear-gradient(-45deg,#ffffff05 0 2px,transparent 2px 22px); }
 body.theme-souleater .player-deck { background:radial-gradient(circle at 50% 80%,#ffd23f 0 34px,#ffd23f2e 35px 46px,transparent 47px),#1f1822; }
 body.theme-souleater .result-item:not(.theme-result-item):nth-child(odd) { transform:rotate(-.6deg); }
@@ -75,7 +75,7 @@ body.theme-souleater .brand { font-weight:900; transform:rotate(-2deg); }
 
 /* Adolla (Fire Force) / Chama Negra: nav rail-right, deck bottom, queue ticket, menu rail, header glow. */
 body.theme-adolla { --bg-base:#0b0b0e; --bg-panel:#16161b; --text-main:#f3f2f7; --text-muted:#a8a7b4; --neon-cyan:#d9d2ff; --neon-pink:#ff6b3d; --neon-purple:#8f80ff; --theme-line:#2e2d38; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'CHAMA NEGRA / BRIGADA'; --item-radius:3px; }
-body.theme-adolla { background-image:radial-gradient(ellipse at 50% -10%,#d9d2ff22,transparent 55%); }
+body.theme-adolla { background-image:radial-gradient(ellipse at 50% -10%,#d9d2ff22,transparent 55%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-adolla .sidebar { width:76px; order:2; border-left:3px solid #2e2d38; border-right:0; }
 body.theme-adolla .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-adolla .brand span { font-size:1.3rem; }
@@ -97,7 +97,7 @@ body.theme-adolla .result-item:not(.theme-result-item) { margin:6px 10px; border
 body.theme-adolla .eq-band { border:1px solid #2e2d38; border-top:5px solid #d9d2ff; border-radius:3px; background:#0b0b0e; } body.theme-adolla .eq-band:nth-child(3n) { border-top-color:#ff6b3d; } body.theme-adolla .eq-card { border:1px solid #2e2d38; border-left:4px solid #8f80ff; border-radius:3px; }
 body.theme-adolla.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%) !important; border:0 !important; box-shadow:0 0 0 6px #d9d2ff, 0 0 0 12px #2e2d38 !important; }
 body.theme-adolla.party-mode .np-info { border-top:4px solid #d9d2ff; padding-top:14px; }
-body.theme-adolla.party-mode { background-image:radial-gradient(ellipse at 50% -10%,#d9d2ff22,transparent 55%); }
+body.theme-adolla.party-mode { background-image:radial-gradient(ellipse at 50% -10%,#d9d2ff22,transparent 55%); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-adolla { background-image:radial-gradient(ellipse 60% 38% at 50% 108%,#ffffff1f,transparent 70%),radial-gradient(ellipse 34% 26% at 22% 104%,#ff6b3d1c,transparent 70%),radial-gradient(ellipse 30% 22% at 80% 104%,#8f80ff22,transparent 70%); }
 body.theme-adolla .player-deck { box-shadow:0 -18px 40px -24px #d9d2ff66; }
 body.theme-adolla .deck-media-center { box-shadow:0 0 22px #d9d2ff55; }
@@ -105,7 +105,7 @@ body.theme-adolla .np-cover:not(.video-active) { box-shadow:0 0 0 3px #2e2d38, 0
 
 /* Dark Excalibur / Energia Void: nav top, deck side-left, queue grid, menu underline, header chamfer. */
 body.theme-excalibur { --bg-base:#0d1017; --bg-panel:#161b25; --text-main:#eef3fa; --text-muted:#a3afc1; --neon-cyan:#e0bd62; --neon-pink:#4fe3e0; --neon-purple:#a77bff; --theme-line:#2f3747; --global-font:'Chakra Petch',Arial,sans-serif; --collection-label:'ARMADURA / ENERGIA VOID'; --item-radius:2px; }
-body.theme-excalibur { background-image:radial-gradient(circle,#2f3747 1.5px,transparent 2px) 0 0/40px 40px; }
+body.theme-excalibur { background-image:radial-gradient(circle,#2f3747 1.5px,transparent 2px); background-position:0 0; background-size:40px 40px; background-repeat:repeat; }
 body.theme-excalibur:not(.party-mode):not(.mini-mode) .app-layout { flex-direction:column; }
 body.theme-excalibur .sidebar { width:100%; height:142px; flex-direction:row; border-right:0; border-bottom:3px solid #2f3747; }
 body.theme-excalibur .brand { width:170px; flex-shrink:0; align-self:center; }
@@ -131,7 +131,7 @@ body.theme-excalibur .result-item:not(.theme-result-item):nth-child(even) { bord
 body.theme-excalibur .eq-band { border:1px solid #2f3747; border-top:5px solid #e0bd62; border-radius:2px; background:#0d1017; } body.theme-excalibur .eq-band:nth-child(3n) { border-top-color:#4fe3e0; } body.theme-excalibur .eq-card { border:1px solid #2f3747; border-left:4px solid #a77bff; border-radius:2px; }
 body.theme-excalibur.party-mode .np-cover:not(.video-active) { border-radius:0 !important; clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%) !important; border:0 !important; box-shadow:0 0 0 6px #e0bd62, 0 0 0 12px #2f3747 !important; }
 body.theme-excalibur.party-mode .now-playing { flex-direction:row !important; gap:40px !important; text-align:left !important; } body.theme-excalibur.party-mode .np-info { align-items:flex-start !important; border-left:6px solid #e0bd62; padding-inline:18px; }
-body.theme-excalibur.party-mode { background-image:radial-gradient(circle,#2f3747 1.5px,transparent 2px) 0 0/40px 40px; }
+body.theme-excalibur.party-mode { background-image:radial-gradient(circle,#2f3747 1.5px,transparent 2px); background-position:0 0; background-size:40px 40px; background-repeat:repeat; }
 body.theme-excalibur { background-image:linear-gradient(135deg,transparent 0 46%,#4fe3e00d 46% 54%,transparent 54%),radial-gradient(ellipse at 100% 0,#a77bff1c,transparent 55%); }
 body.theme-excalibur .results-area, body.theme-excalibur .player-deck { clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); }
 body.theme-excalibur .result-item:not(.theme-result-item) { border-top-color:#e0bd62 !important; box-shadow:inset 0 0 0 1px #4fe3e022; }
@@ -139,7 +139,7 @@ body.theme-excalibur .brand, body.theme-excalibur #panelTitle { font-family:'Orb
 
 /* Fatal Error / Tela de Falha: nav rail-left, deck float, queue rows, menu rail, header system. */
 body.theme-error { --bg-base:#0a2f8f; --bg-panel:#0c3aa8; --text-main:#ffffff; --text-muted:#c6d6ff; --neon-cyan:#ffe066; --neon-pink:#7fe0ff; --neon-purple:#ffb0c8; --theme-line:#3d66cf; --global-font:'Fira Code','Space Mono',monospace; --collection-label:'STOP CODE / FLUXO_EXCEPTION'; --item-radius:0px; }
-body.theme-error { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); }
+body.theme-error { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-error .sidebar { width:76px; border-right:3px solid #3d66cf;  }
 body.theme-error .brand { padding:16px 0; font-size:0; text-align:center; }
 body.theme-error .brand span { font-size:1.3rem; }
@@ -162,6 +162,6 @@ body.theme-error .result-item:not(.theme-result-item) { border-bottom:1px solid 
 body.theme-error .eq-band { border:1px solid #3d66cf; border-top:5px solid #ffe066; border-radius:0px; background:#0a2f8f; } body.theme-error .eq-band:nth-child(3n) { border-top-color:#7fe0ff; } body.theme-error .eq-card { border:1px solid #3d66cf; border-left:4px solid #ffb0c8; border-radius:0px; }
 body.theme-error.party-mode .np-cover:not(.video-active) { border-radius:10px !important; border:0 !important; box-shadow:0 0 0 6px #ffe066, 0 0 0 12px #3d66cf !important; }
 body.theme-error.party-mode .np-info { border-top:4px solid #ffe066; padding-top:14px; }
-body.theme-error.party-mode { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); }
+body.theme-error.party-mode { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px); background-position:0 0; background-size:auto; background-repeat:repeat; }
 body.theme-error .results-area::after { content:'Se a musica parar, o Fluxo tenta de novo sozinho.'; display:block; padding:8px 14px; font-size:.72rem; color:var(--text-muted); border-top:1px solid #3d66cf; }
 body.theme-error .result-item:not(.theme-result-item):hover { background:#ffffff14; }

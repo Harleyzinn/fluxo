@@ -34,7 +34,14 @@ const root = path.resolve(__dirname, '..');
                 probe.remove();
                 return '#' + rgb.slice(0, 3).map(n => Math.round(Number(n)).toString(16).padStart(2, '0')).join('');
             };
-            const variable = name => toHex(style.getPropertyValue(name).trim() || '#000');
+            // Some themes paint a panel with a gradient. A gradient is not a color, and a
+            // color probe would silently inherit the text color instead: use its first stop.
+            const firstColor = value => {
+                if (CSS.supports('color', value)) return value;
+                const stop = value.match(/#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|oklch|lab|lch)\([^)]*\)/i);
+                return stop ? stop[0] : '';
+            };
+            const variable = (name, fallback = '#000') => toHex(firstColor(style.getPropertyValue(name).trim()) || fallback);
             const width = innerWidth, height = innerHeight;
             const sidebar = document.querySelector('.sidebar');
             const deck = document.querySelector('.player-deck');
@@ -53,7 +60,7 @@ const root = path.resolve(__dirname, '..');
                 else if (player.left >= 8 && width - player.right >= 8) deckPos = 'float';
             }
             return {
-                bg: variable('--bg-base'), panel: variable('--bg-panel'), text: variable('--text-main'),
+                bg: variable('--bg-base'), panel: variable('--bg-panel', variable('--bg-base')), text: variable('--text-main'),
                 muted: variable('--text-muted'), accent: variable('--neon-cyan'), second: variable('--neon-pink'),
                 nav, deck: deckPos
             };
