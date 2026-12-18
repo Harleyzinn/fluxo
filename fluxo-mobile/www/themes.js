@@ -252,3 +252,15 @@ export const themes = [
   }
 ];
 themes.push(...extraThemes);
+// Colecao Fluxo: curada, sempre no inicio do seletor.
+themes.unshift(
+  { id: 'fluxo-noite', name: 'Fluxo Noite', desc: 'Âmbar e turquesa sobre azul-noite. O padrão.' },
+  { id: 'fluxo-vinil', name: 'Fluxo Vinil', desc: 'Latão e rosé sobre um preto quente.' },
+  { id: 'fluxo-floresta', name: 'Fluxo Floresta', desc: 'Sálvia e mel sobre verde profundo.' },
+  { id: 'fluxo-aurora', name: 'Fluxo Aurora', desc: 'Violeta e menta sobre roxo escuro.' },
+  { id: 'fluxo-oceano', name: 'Fluxo Oceano', desc: 'Azul claro e água-marinha sobre azul-marinho.' },
+  { id: 'fluxo-grafite', name: 'Fluxo Grafite', desc: 'Cinza neutro com um azul discreto.' },
+  { id: 'fluxo-preto', name: 'Fluxo Preto', desc: 'Preto puro para telas OLED.' },
+  { id: 'fluxo-nevoa', name: 'Fluxo Névoa', desc: 'Claro, frio e legível. Verde-petróleo e âmbar.' },
+  { id: 'fluxo-porcelana', name: 'Fluxo Porcelana', desc: 'Claro e limpo. Índigo e magenta.' }
+);

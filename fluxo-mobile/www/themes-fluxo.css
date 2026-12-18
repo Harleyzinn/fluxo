@@ -1,0 +1,11 @@
+/* Colecao Fluxo: nove temas curados. Usam as mesmas variaveis de todos os temas
+   (--bg, --panel, --panel-2, --cyan = destaque, --pink = secundaria, --text, --muted). */
+body.theme-fluxo-noite, .theme-swatch.theme-fluxo-noite { --bg: #0c0f14; --panel: #141a22; --panel-2: #1d2530; --cyan: #ffb454; --pink: #4cc3d9; --purple: #ff8a5b; --text: #eef1f5; --muted: #8e9aab; }
+body.theme-fluxo-vinil, .theme-swatch.theme-fluxo-vinil { --bg: #0f0b0c; --panel: #1a1415; --panel-2: #251c1e; --cyan: #f2c879; --pink: #e0707f; --purple: #c98a5a; --text: #f4ece8; --muted: #a8968f; }
+body.theme-fluxo-floresta, .theme-swatch.theme-fluxo-floresta { --bg: #0a100d; --panel: #121a15; --panel-2: #1a251e; --cyan: #9be0a0; --pink: #e5c07b; --purple: #6fb58a; --text: #ecf3ee; --muted: #8ba193; }
+body.theme-fluxo-aurora, .theme-swatch.theme-fluxo-aurora { --bg: #0c0a14; --panel: #151222; --panel-2: #1f1a33; --cyan: #b9a2ff; --pink: #5ee6c8; --purple: #8f7bff; --text: #f0eefb; --muted: #9690b5; }
+body.theme-fluxo-oceano, .theme-swatch.theme-fluxo-oceano { --bg: #08111a; --panel: #0f1b28; --panel-2: #172838; --cyan: #5cc8ff; --pink: #7ee8c4; --purple: #5c8dff; --text: #e9f3fb; --muted: #86a0b6; }
+body.theme-fluxo-grafite, .theme-swatch.theme-fluxo-grafite { --bg: #111214; --panel: #1a1c1f; --panel-2: #24272b; --cyan: #8ab4ff; --pink: #c3c8cf; --purple: #a0a7b3; --text: #eceef1; --muted: #8d939b; }
+body.theme-fluxo-preto, .theme-swatch.theme-fluxo-preto { --bg: #000000; --panel: #0d0d0f; --panel-2: #17181b; --cyan: #ffb454; --pink: #ff7a93; --purple: #ff9a6b; --text: #f5f5f7; --muted: #8a8f98; }
+body.theme-fluxo-nevoa, .theme-swatch.theme-fluxo-nevoa { --bg: #edf1f5; --panel: #ffffff; --panel-2: #e1e7ee; --cyan: #0f766e; --pink: #b45309; --purple: #0e7490; --text: #131a22; --muted: #566475; }
+body.theme-fluxo-porcelana, .theme-swatch.theme-fluxo-porcelana { --bg: #f6f7f9; --panel: #ffffff; --panel-2: #e9ecf1; --cyan: #4338ca; --pink: #be185d; --purple: #6d28d9; --text: #101319; --muted: #586070; }

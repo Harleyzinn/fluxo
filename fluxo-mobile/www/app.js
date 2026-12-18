@@ -6,7 +6,7 @@ import { appearanceDefaults, normalizeSettings, normalizeAppearance, playlistApp
 import { groupArtists, mergeTracks, collectionDuration, filterSearchResults, SearchCache, ActionGate, sameOccurrence } from './discovery.js';
 import { metadataFields, updateTrackCopies, updateModelMetadata, syncTargets, restoreTrackOrder, playlistFile, validatePlaylistFile } from './collection-tools.js';
 import { pollingDelay } from './runtime.js';
-import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, extendSleepTimer } from './player-state.js';
+import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, extendSleepTimer, playbackStatus, freshNotice } from './player-state.js';
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -126,7 +126,7 @@ function toast(message, undo) {
   if (undo) undoTimer = setTimeout(() => undoAction = null, 10000);
 }
 function theme() {
-  const id = themes.some(t => t.id === model.settings.theme) ? model.settings.theme : 'fluxobug';
+  const id = themes.some(t => t.id === model.settings.theme) ? model.settings.theme : 'fluxo-noite';
   document.body.className = `theme-${id}${current.queue.length ? ' has-player' : ''}`;
   document.body.style.setProperty('--cyan', model.settings.customAccent ? model.settings.accent : '');
   document.body.style.setProperty('--pink', model.settings.customSecondary ? model.settings.secondary : '');
@@ -134,9 +134,9 @@ function theme() {
   if (model.settings.customBackground) for (const [key, value] of Object.entries(surfacePalette(model.settings.background))) document.body.style.setProperty(key, value);
   if (model.settings.colorMode !== 'theme') {
     const light = model.settings.colorMode === 'light' || model.settings.colorMode === 'system' && !systemColors.matches;
-    for (const [key, value] of Object.entries(surfacePalette(light ? '#f6f8fa' : '#0e1110'))) document.body.style.setProperty(key, value);
+    for (const [key, value] of Object.entries(surfacePalette(light ? '#f6f8fa' : '#0c0f14'))) document.body.style.setProperty(key, value);
     document.body.style.setProperty('--line', light ? '#d2d8dc' : '#303a34');
-    for (const key of ['--cyan', '--pink']) document.body.style.setProperty(key, readableAccent(getComputedStyle(document.body).getPropertyValue(key).trim(), light ? '#f6f8fa' : '#0e1110'));
+    for (const key of ['--cyan', '--pink']) document.body.style.setProperty(key, readableAccent(getComputedStyle(document.body).getPropertyValue(key).trim(), light ? '#f6f8fa' : '#0c0f14'));
   } else document.body.style.removeProperty('--line');
   document.body.dataset.performanceMode = model.settings.performanceMode;
   document.body.style.setProperty('--accent-ink', contrastText(getComputedStyle(document.body).getPropertyValue('--cyan').trim()));
@@ -150,11 +150,14 @@ function theme() {
 function connection() { $('#connection').innerHTML = offline() ? `${icon('wifi-off')}Offline` : native ? '' : 'Prévia'; icons(); }
 function heading(title, subtitle = '', action = '') { return `<div class="page-heading"><div><h1>${esc(title)}</h1>${subtitle ? `<p>${esc(subtitle)}</p>` : ''}</div>${action}</div>`; }
 function empty(name, title, text = '', action = '', compact = false) { return `<div class="empty ${compact ? 'compact' : ''}">${icon(name)}<h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}${action}</div>`; }
+// Hash estavel do ID: a mesma faixa sempre recebe a mesma capa gerada.
+function artSeed(id) { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return h >>> 0; }
 function art(track, cls = 'track-cover') {
   const thumbnail = downloaded(track)?.thumbnail || track?.thumbnail;
   if (thumbnail) return `<img class="${cls}" src="${esc(artURL(thumbnail))}" alt="" loading="lazy">`;
-  const color = [...String(track?.id || '')].reduce((n, c) => n + c.charCodeAt(0), 0) % 4;
-  return `<span class="${cls} artwork-placeholder art-${color}" aria-hidden="true"><span class="record-ring"></span>${icon('music-2')}<span class="art-mark">FLUXO</span></span>`;
+  const id = String(track?.id || ''), color = [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 4;
+  const seed = artSeed(id);
+  return `<span class="${cls} artwork-placeholder art-${color}" style="--s1:${seed % 360}deg;--s2:${seed >> 3 & 63 | 18}%;--s3:${seed >> 9 & 63 | 18}%;--s4:${seed >> 15 & 63 | 18}%" aria-hidden="true"><span class="record-ring"></span>${icon('music-2')}<span class="art-mark">FLUXO</span></span>`;
 }
 function playlistArt(playlist) {
   const look = playlistAppearance(playlist);
@@ -327,7 +330,7 @@ function selectSetting(key, label, options) {
   return `<select data-preference="${key}" aria-label="${esc(label)}">${options.map(([value, text]) => `<option value="${value}" ${model.settings[key] === value ? 'selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
 }
 function appearancePage() {
-  const t = current.queue[current.index] || model.history[0] || { id: 'preview', title: 'Fluxo Mobile', artist: themes.find(t => t.id === model.settings.theme)?.name || 'Fluxo Bug' };
+  const t = current.queue[current.index] || model.history[0] || { id: 'preview', title: 'Fluxo Mobile', artist: themes.find(t => t.id === model.settings.theme)?.name || 'Fluxo Noite' };
   let html = `<div class="appearance-heading">${ib('arrow-left', 'back-settings', 'Voltar aos ajustes')}<h1>Aparência</h1>${ib('rotate-ccw', 'reset-appearance', 'Restaurar aparência')}</div>`;
   html += `<div class="appearance-preview" aria-label="Prévia da aparência">${art(t)}<div><strong>${esc(t.title)}</strong><small>${esc(t.artist)}</small></div><span class="preview-accent">${icon('audio-lines')}</span></div>`;
   html += `<div class="segmented" role="tablist" aria-label="Personalização">${[['visual', 'Visual'], ['player', 'Player'], ['profiles', 'Estilos salvos']].map(([id, label]) => `<button role="tab" aria-selected="${appearanceTab === id}" data-action="appearance-tab" data-value="${id}" class="${appearanceTab === id ? 'active' : ''}">${label}</button>`).join('')}</div>`;
@@ -511,6 +514,9 @@ function renderPlayer(force = false) {
       player.dataset.contentKey = key; $('#player .player-art').outerHTML = art(t, 'player-art');
       $('#player .player-info h2').textContent = t.title; $('#player .player-info p').textContent = t.artist; changedIcons = true;
     }
+    // A luz ambiente do player vem da capa; sem capa, da arte gerada (cores do tema).
+    const cover = downloaded(t)?.thumbnail || t.thumbnail;
+    player.style.setProperty('--cover', cover ? `url("${artURL(cover).replace(/["\\\n\r]/g, '')}")` : 'none');
     const source = $('#player [data-player-source]'), sourceKey = `${!!record}:${sourceLabel(t)}`;
     if (source.dataset.key !== sourceKey) { source.dataset.key = sourceKey; source.innerHTML = `${icon(record ? 'hard-drive' : 'globe')}${esc(sourceLabel(t))}`; changedIcons = true; }
     $('#player .player-position span').textContent = `${current.index + 1} de ${current.queue.length}`;
@@ -527,7 +533,7 @@ function renderPlayer(force = false) {
     $('#player [data-action=radio-options]').classList.toggle('active', !!current.radio);
     $('#player [data-action=sleep]').classList.toggle('active', !!(current.sleepAt || current.sleepEnd));
     $('#player [data-action=speed] span').textContent = speedLabel(current.speed);
-    const status = current.error || (current.recovering ? 'Reconectando áudio...' : view.busy ? 'Preparando áudio...' : current.sleepEnd ? 'Parar ao fim desta música' : current.radioError || (current.radio ? `Infinite Radio${current.radioOffline ? ' offline' : ''}` : view.active ? record ? 'Reprodução offline' : 'Reproduzindo' : 'Pausada'));
+    const status = playbackStatus(current, view, !!record);
     const statusLabel = $('#player .player-status'), statusKey = `${view.busy}:${!!current.error}:${status}`;
     if (statusLabel.dataset.key !== statusKey) { statusLabel.dataset.key = statusKey; statusLabel.innerHTML = `${icon(current.error ? 'circle-alert' : view.busy ? 'loader-circle' : view.active ? 'audio-lines' : 'pause', view.busy ? 'spin' : '')}<span>${esc(status)}</span>`; changedIcons = true; }
     statusLabel.classList.toggle('player-error', !!current.error);
@@ -993,7 +999,9 @@ await commands.init(data => {
   const playingChanged = data.playing !== current.playing;
   const settingsChanged = ['volume', 'speed', 'sleepAt', 'sleepEnd', 'eqPreset'].some(key => data[key] !== current[key]);
   const changed = data.queue !== current.queue && JSON.stringify(data.queue) !== JSON.stringify(current.queue) || data.index !== current.index || data.error !== current.error || data.radio !== current.radio || data.radioLoading !== current.radioLoading || data.radioError !== current.radioError;
+  const notice = freshNotice(current.notice, data.notice);
   current = data;
+  if (notice) toast(notice);
   const track = current.queue[current.index];
   if (current.playing && track && historyId !== track.id) { historyId = track.id; model.history = unique([track, ...model.history]).slice(0, 100); save(); }
   if (changed && tab === 'queue') render();
