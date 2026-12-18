@@ -45,8 +45,14 @@ async function main() {
         }, fixtureAudio());
         async function test(name, fn) {
             if (process.env.FLUXO_AUDIT_FILTER && !name.includes(process.env.FLUXO_AUDIT_FILTER)) return;
-            try { await fn(); console.log('PASS', name); }
+            // A hung step fails on its own instead of holding the job until the CI time limit.
+            const limit = Number(process.env.FLUXO_AUDIT_TEST_TIMEOUT) || 10 * 60000;
+            let timer;
+            const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`timed out after ${limit / 1000}s`)), limit); });
+            const started = Date.now();
+            try { await Promise.race([fn(), timeout]); console.log('PASS', name, `(${((Date.now() - started) / 1000).toFixed(1)}s)`); }
             catch (error) { failures.push({ name, error: error.message }); console.log('FAIL', name, error.message); }
+            finally { clearTimeout(timer); }
         }
         const start = () => page.evaluate(async () => {
             resolvePlayableStreamForTrack = window.auditResolve;
@@ -694,10 +700,14 @@ async function main() {
             assert.match(page.url(), /^file:/);
         });
         await test('no uncaught renderer exceptions', () => assert.deepEqual(errors, []));
-        await page.screenshot({ path: path.join(profile, 'audit.png') });
         fs.writeFileSync(path.join(profile, 'results.json'), JSON.stringify({ failures, errors }, null, 2));
         console.log(JSON.stringify({ profile, failures, errors }));
+        // On a headless CI display the final screenshot could hang forever after every test passed.
+        await page.screenshot({ path: path.join(profile, 'audit.png'), timeout: 15000 }).catch(error => console.log('screenshot skipped:', error.message));
         assert.equal(failures.length, 0, 'Workflow regressions found');
-    } finally { await app.close(); }
+    } finally {
+        await Promise.race([app.close(), new Promise(resolve => setTimeout(resolve, 15000))]).catch(() => {});
+    }
 }
-main().catch(error => { console.error(error.stack); process.exitCode = 1; });
+// Exit explicitly: a renderer or window left behind must not keep the job alive.
+main().then(() => process.exit(process.exitCode || 0), error => { console.error(error.stack); process.exit(1); });

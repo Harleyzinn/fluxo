@@ -78,6 +78,6 @@ async function main() {
         console.log(JSON.stringify({ profile, failures, errors }));
         assert.deepEqual(errors, []);
         assert.deepEqual(failures, []);
-    } finally { await app.close(); }
+    } finally { await Promise.race([app.close(), new Promise(resolve => setTimeout(resolve, 15000))]).catch(() => {}); }
 }
-main().catch(error => { console.error(error.stack); process.exitCode = 1; });
+main().then(() => process.exit(process.exitCode || 0), error => { console.error(error.stack); process.exit(1); });
