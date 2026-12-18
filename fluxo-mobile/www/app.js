@@ -6,7 +6,7 @@ import { appearanceDefaults, normalizeSettings, normalizeAppearance, playlistApp
 import { groupArtists, mergeTracks, collectionDuration, filterSearchResults, SearchCache, ActionGate, sameOccurrence } from './discovery.js';
 import { metadataFields, updateTrackCopies, updateModelMetadata, syncTargets, restoreTrackOrder, playlistFile, validatePlaylistFile } from './collection-tools.js';
 import { pollingDelay } from './runtime.js';
-import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, extendSleepTimer, playbackStatus } from './player-state.js';
+import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, extendSleepTimer, playbackStatus, freshNotice } from './player-state.js';
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -993,7 +993,9 @@ await commands.init(data => {
   const playingChanged = data.playing !== current.playing;
   const settingsChanged = ['volume', 'speed', 'sleepAt', 'sleepEnd', 'eqPreset'].some(key => data[key] !== current[key]);
   const changed = data.queue !== current.queue && JSON.stringify(data.queue) !== JSON.stringify(current.queue) || data.index !== current.index || data.error !== current.error || data.radio !== current.radio || data.radioLoading !== current.radioLoading || data.radioError !== current.radioError;
+  const notice = freshNotice(current.notice, data.notice);
   current = data;
+  if (notice) toast(notice);
   const track = current.queue[current.index];
   if (current.playing && track && historyId !== track.id) { historyId = track.id; model.history = unique([track, ...model.history]).slice(0, 100); save(); }
   if (changed && tab === 'queue') render();

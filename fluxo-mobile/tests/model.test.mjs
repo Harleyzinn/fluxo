@@ -6,8 +6,16 @@ import { mergeTracks, groupArtists, collectionDuration, SearchCache, ActionGate,
 import { metadataFields, updateModelMetadata, syncTargets, restoreTrackOrder, playlistFile, validatePlaylistFile } from '../www/collection-tools.js';
 import { normalizeRuntime, pollingDelay } from '../www/runtime.js';
 import { readableAccent } from '../www/appearance.js';
-import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, normalizePlaybackPreferences, extendSleepTimer, playbackStatus } from '../www/player-state.js';
+import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, normalizePlaybackPreferences, extendSleepTimer, playbackStatus, freshNotice } from '../www/player-state.js';
 const track = { id: 'one', title: 'Canção', artist: 'Álvaro', duration: 65, url: 'https://example.com/a.mp3' };
+test('service notices are shown once and ignore empty or invalid values', () => {
+  assert.equal(freshNotice('', 'Faixa pulada'), 'Faixa pulada');
+  assert.equal(freshNotice('Faixa pulada', 'Faixa pulada'), '');
+  assert.equal(freshNotice('Faixa pulada', ''), '');
+  assert.equal(freshNotice(undefined, undefined), '');
+  assert.equal(freshNotice('', 42), '');
+  assert.equal(freshNotice('Faixa pulada', 'Outra faixa pulada'), 'Outra faixa pulada');
+});
 test('player status explains every state in a fixed priority order', () => {
   const status = (state, offline = false) => playbackStatus(state, playbackView(state), offline);
   assert.equal(status({ playing: true }), 'Reproduzindo');

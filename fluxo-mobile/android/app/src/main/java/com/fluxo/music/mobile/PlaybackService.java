@@ -62,6 +62,8 @@ public class PlaybackService extends MediaSessionService {
     private boolean ticking;
     private boolean pausedByFocus;
     private long persistedAt;
+    private String notice = "";
+    private long noticeAt;
     private final PlaybackWatchdog watchdog = new PlaybackWatchdog();
     private float userVolume = 1;
     private boolean ducking;
@@ -271,6 +273,9 @@ public class PlaybackService extends MediaSessionService {
     private boolean skipUnplayable(boolean local) {
         if (!player.hasNextMediaItem() || !(local || online()) || !watchdog.takeSkip()) return false;
         AudioDiagnostics.record("recovery", "skipped_track", "count", watchdog.skips(), "index", player.getCurrentMediaItemIndex());
+        String title = track(player.getCurrentMediaItem()).optString("title", "");
+        notice = title.isEmpty() ? "Faixa indisponivel. Pulei para a proxima." : "Nao consegui tocar \"" + (title.length() > 60 ? title.substring(0, 60) : title) + "\". Pulei para a proxima.";
+        noticeAt = android.os.SystemClock.elapsedRealtime();
         watchdog.attempt(0); retries = 0; error = "";
         player.seekToNextMediaItem(); player.prepare();
         publish(); return true;
@@ -487,6 +492,7 @@ public class PlaybackService extends MediaSessionService {
             data.put("speed", player.getPlaybackParameters().speed).put("sleepAt", sleepAt).put("error", error);
             data.put("volume", userVolume).put("ducking", ducking);
             data.put("focusState", audioFocus.allowed() ? "held" : "none").put("focusHold", pausedByFocus);
+            data.put("notice", android.os.SystemClock.elapsedRealtime() - noticeAt < 8000 ? notice : "");
             data.put("sleepEnd", sleepEnd).put("recovering", recovering).put("retries", retries);
             data.put("radio", radio).put("radioOffline", radioOffline).put("radioLoading", radioLoading)
                 .put("radioError", radioError).put("radioSeed", radioSeed);

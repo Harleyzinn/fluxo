@@ -11,6 +11,10 @@ export function playbackStatus(state, view, offline = false) {
     : state.radioError || (state.radio ? `Infinite Radio${state.radioOffline ? ' offline' : ''}`
       : view.active ? offline ? 'Reprodução offline' : 'Reproduzindo' : 'Pausada'));
 }
+// The service keeps a short notice (for example a skipped track) for a few seconds; show each one once.
+export function freshNotice(previous, next) {
+  return typeof next === 'string' && next && next !== previous ? next : '';
+}
 export function normalizePlaybackPreferences(value = {}) {
   return { seekStep: [5, 10, 15, 30].includes(value?.seekStep) ? value.seekStep : 10, remainingTime: value?.remainingTime === true };
 }
