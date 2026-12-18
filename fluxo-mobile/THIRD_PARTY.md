@@ -12,3 +12,10 @@
 Os arquivos de icone e as paletas Fluxo vieram do projeto existente. A licenca do Lucide acompanha `www/vendor/LUCIDE-LICENSE`. As dependencias transitivas e suas versoes sao determinadas por `package-lock.json` e Gradle; seus respectivos avisos de licenca permanecem aplicaveis.
 
 O codigo do aplicativo mobile correspondente ao APK acompanha a entrega. Ao redistribuir o APK, distribua este codigo e a licenca GPL no mesmo local. A copia de desenvolvimento anterior e o aplicativo desktop nao fazem parte do novo pacote mobile.
+
+## Fontes embutidas (SIL Open Font License 1.1)
+
+- Bricolage Grotesque (variavel), via `@fontsource-variable/bricolage-grotesque` 5.3.2. Licenca em `www/fonts/OFL-Bricolage-Grotesque.txt`.
+- Figtree (variavel), via `@fontsource-variable/figtree` 5.3.1. Licenca em `www/fonts/OFL-Figtree.txt`.
+
+Os arquivos `woff2` ficam em `www/fonts/` e sao carregados localmente; o aplicativo nao busca fontes na internet.

@@ -8,6 +8,22 @@ import { normalizeRuntime, pollingDelay } from '../www/runtime.js';
 import { readableAccent } from '../www/appearance.js';
 import { playbackView, playbackItem, samePlaybackItem, seekRequest, speedLabel, normalizePlaybackPreferences, extendSleepTimer, playbackStatus, freshNotice } from '../www/player-state.js';
 const track = { id: 'one', title: 'Canção', artist: 'Álvaro', duration: 65, url: 'https://example.com/a.mp3' };
+test('every Fluxo collection theme keeps WCAG contrast for text, accent and muted text', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../www/themes-fluxo.css', import.meta.url), 'utf8');
+  const lum = hex => hex.slice(1).match(/../g).map(h => { const v = parseInt(h, 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const rules = [...css.matchAll(/^body\.theme-(fluxo-[a-z]+),[^{]*\{([^}]*)\}/gm)];
+  assert.equal(rules.length, 9);
+  for (const [, id, body] of rules) {
+    const v = Object.fromEntries([...body.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})/g)].map(m => [m[1], m[2]]));
+    for (const [name, min] of [['text', 7], ['muted', 4.5], ['cyan', 4.5]]) assert.ok(ratio(v[name], v.bg) >= min, `${id}: ${name} on bg ${ratio(v[name], v.bg).toFixed(2)}`);
+    assert.ok(ratio(v.text, v.panel) >= 7, `${id}: text on panel`);
+    assert.ok(ratio(v.muted, v.panel) >= 4.5, `${id}: muted on panel ${ratio(v.muted, v.panel).toFixed(2)}`);
+    assert.ok(ratio(v.pink, v.bg) >= 3, `${id}: secondary on bg ${ratio(v.pink, v.bg).toFixed(2)}`);
+    assert.ok(ratio(contrastText(v.cyan), v.cyan) >= 4.5, `${id}: text on accent buttons`);
+  }
+});
 test('service notices are shown once and ignore empty or invalid values', () => {
   assert.equal(freshNotice('', 'Faixa pulada'), 'Faixa pulada');
   assert.equal(freshNotice('Faixa pulada', 'Faixa pulada'), '');
@@ -285,7 +301,7 @@ test('preserves old user data on migration', () => { const storage = { getItem: 
 test('backup contains no device private paths', () => { const data = publicBackup({ favorites: [{ ...track, localUri: 'file:///private/file' }], history: [], playlists: [], settings: {} }); assert.equal(data.favorites[0].localUri, undefined); assert.equal(validateBackup(data).favorites.length, 1); });
 test('rejects invalid backup before overwriting data', () => { assert.throws(() => validateBackup({})); assert.throws(() => validateBackup({ format: 'fluxo-mobile', version: 2, playlists: null, favorites: [] })); });
 test('appearance defaults preserve old settings', () => { const settings = normalizeSettings({ theme: 'manga', offline: true, customAccent: true, accent: '#123abc' }); assert.equal(settings.theme, 'manga'); assert.equal(settings.offline, true); assert.equal(settings.density, 'comfortable'); assert.equal(settings.accent, '#123abc'); });
-test('rejects unsafe and unsupported appearance values', () => { const settings = normalizeSettings({ accent: 'red; background:url(x)', radius: 100, font: 'bad', themeFavorites: ['fluxobug', 'fluxobug', 'bad;style'], profiles: [{ id: 'a', name: 'My style', values: { density: 'compact', offline: true } }] }); assert.equal(settings.accent, '#a5f060'); assert.equal(settings.radius, 8); assert.deepEqual(settings.themeFavorites, ['fluxobug']); assert.equal(settings.profiles[0].values.density, 'compact'); assert.equal(settings.profiles[0].values.offline, undefined); });
+test('rejects unsafe and unsupported appearance values', () => { const settings = normalizeSettings({ accent: 'red; background:url(x)', radius: 100, font: 'bad', themeFavorites: ['fluxobug', 'fluxobug', 'bad;style'], profiles: [{ id: 'a', name: 'My style', values: { density: 'compact', offline: true } }] }); assert.equal(settings.accent, '#ffb454'); assert.equal(settings.radius, 8); assert.deepEqual(settings.themeFavorites, ['fluxobug']); assert.equal(settings.profiles[0].values.density, 'compact'); assert.equal(settings.profiles[0].values.offline, undefined); });
 test('saved styles only include appearance preferences', () => { const look = normalizeAppearance({ offline: true, wifiOnly: true, density: 'compact', playerLayout: 'compact' }); assert.equal(look.offline, undefined); assert.equal(look.wifiOnly, undefined); assert.equal(look.playerLayout, 'compact'); });
 test('custom playlists and profiles round trip through backup', () => { const model = { favorites: [], history: [], playlists: [{ id: 'p', title: 'Playlist', tracks: [track], coverStyle: 'symbol', coverIcon: 'heart', coverColor: '#54c7e8' }], settings: { profiles: [{ id: 'look', name: 'Night', values: { visualizer: 'wave' } }], themeFavorites: ['manga'] } }; const copy = validateBackup(publicBackup(model)); assert.equal(copy.playlists[0].coverIcon, 'heart'); assert.equal(copy.settings.profiles[0].values.visualizer, 'wave'); assert.deepEqual(copy.settings.themeFavorites, ['manga']); });
 test('playlist artwork rejects injected style and icon values', () => { assert.equal(playlistAppearance({ coverColor: 'red;position:fixed', coverIcon: '<script>' }).coverColor, 'auto'); assert.equal(playlistAppearance({ coverStyle: 'bad' }).coverStyle, 'mosaic'); });

@@ -51,7 +51,7 @@ try {
   await page.getByRole('checkbox', { name: 'Modo offline' }).uncheck();
   await page.getByRole('tab', { name: 'Visual', exact: true }).click();
   await page.getByRole('button', { name: /Temas do Fluxo/ }).click();
-  assert.equal(await page.locator('.theme-tile').count(), 68);
+  assert.equal(await page.locator('.theme-tile').count(), 77);
   await page.getByRole('searchbox', { name: 'Encontrar tema' }).fill('manga');
   await page.getByRole('button', { name: 'Tema Manga Edition', exact: true }).click();
   await page.getByRole('button', { name: 'Fechar', exact: true }).click();

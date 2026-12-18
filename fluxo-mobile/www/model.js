@@ -78,7 +78,7 @@ export function loadModel(storage) {
   const value = current && typeof current === 'object' && !Array.isArray(current) ? current : {
     favorites: read('fluxo_mobile_favorites', []), history: read('fluxo_mobile_history', []),
     playlists: read('fluxo_mobile_playlists', []),
-    settings: { theme: storage.getItem('fluxo_mobile_theme') || 'fluxobug', wifiOnly: false, offline: false, accent: '#a5f060' }
+    settings: { theme: storage.getItem('fluxo_mobile_theme') || 'fluxo-noite', wifiOnly: false, offline: false, accent: '#ffb454' }
   };
   return { ...value, library: unique(value.library), favorites: unique(value.favorites), history: unique(value.history).slice(0, 100),
     radioExcluded: unique(value.radioExcluded).slice(0, 500),
