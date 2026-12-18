@@ -75,7 +75,13 @@
       "README.md",
       "node_modules/**/*",
       "!node_modules/yt-dlp-exec/bin{,/**}",
-      "!node_modules/.cache{,/**}"
+      "!node_modules/.cache{,/**}",
+      "!node_modules/@phosphor-icons/web/src/{bold,duotone,light,thin}{,/**}",
+      "!node_modules/@phosphor-icons/web/src/Phosphor.json",
+      "!node_modules/@phosphor-icons/web/src/{regular,fill}/{*.svg,*.ttf,*.woff,selection.json}",
+      "!node_modules/hls.js/src{,/**}",
+      "!node_modules/hls.js/dist/{hls.js,hls.mjs,hls-demo.js,hls.worker.js,hls.light*}",
+      "!node_modules/**/*.{map,d.ts,d.mts,md}"
     ],
     "extraResources": [
       {
@@ -104,7 +110,9 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Fluxo Music",
       "runAfterFinish": true,
-      "installerLanguages": ["pt_BR"],
+      "installerLanguages": [
+        "pt_BR"
+      ],
       "language": "1046",
       "installerIcon": "icon.ico",
       "uninstallerIcon": "icon.ico",

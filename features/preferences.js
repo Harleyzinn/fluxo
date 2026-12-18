@@ -35,6 +35,12 @@
         control: toggle('fluxo_continue_similar')
     });
     addRow({
+        id: 'prefLearnSkips',
+        title: 'Aprender com as musicas puladas',
+        hint: 'Pular uma musica nos primeiros 30 segundos faz o Auto-Mix sugerir menos esse artista; ouvir ate o fim faz sugerir mais. Desligar para de aprender e ignora o que ja foi aprendido.',
+        control: toggle('fluxo_learn_skips')
+    });
+    addRow({
         id: 'prefCrossfade',
         title: 'Duracao do crossfade',
         hint: 'Vale quando o crossfade esta ligado. Cada playlist pode ter a sua propria duracao na tela da playlist.',

@@ -2173,6 +2173,7 @@ function renderThemes() {
                     </span>
                 </button>
                 ${theme.custom ? `<button class="btn theme-edit-button" title="Editar ou compartilhar este tema" aria-label="Editar ${escapeHtml(theme.name)}"><i class="ph ph-pencil-simple"></i></button>` : ''}
+                <button class="btn theme-try-button" title="Experimentar por 10 segundos" aria-label="Experimentar ${escapeHtml(theme.name)}"><i class="ph ph-eye"></i></button>
                 <button class="btn theme-favorite-button ${favorites.has(theme.id) ? 'active' : ''}" title="${favorites.has(theme.id) ? 'Remover tema dos favoritos' : 'Favoritar tema'}" aria-label="${favorites.has(theme.id) ? 'Remover' : 'Favoritar'} ${escapeHtml(theme.name)}" aria-pressed="${favorites.has(theme.id)}"><i class="ph ph-star"></i></button>
             `;
             li.querySelector('.theme-select-button').addEventListener('click', () => {
@@ -2184,6 +2185,7 @@ function renderThemes() {
                 renderThemeResults();
                 restoreThemeAnchor(anchor);
             });
+            li.querySelector('.theme-try-button').addEventListener('click', () => startThemeTrial(theme.id, theme.name));
             li.querySelector('.theme-edit-button')?.addEventListener('click', () => customThemes.openEditor(customThemes.find(theme.id), renderThemes));
             li.querySelector('.theme-favorite-button').addEventListener('click', () => {
                 const anchor = captureThemeAnchor(theme.id);
@@ -2225,6 +2227,59 @@ function renderThemes() {
         themeSearchInput.focus();
     };
     renderThemeResults();
+}
+
+// Experimentar: a theme applied for a few seconds without being saved. Keeping it
+// saves it; otherwise the previous theme comes back, unless another theme was
+// picked in the meantime (then the trial just ends).
+const THEME_TRIAL_SECONDS = 10;
+let themeTrial = null;
+
+function refreshThemePickerMarks() {
+    document.getElementById('themeSearchInput')?.dispatchEvent(new Event('input'));
+}
+
+function endThemeTrial(keep) {
+    if (!themeTrial) return;
+    const { previous, id, timer, bar } = themeTrial;
+    themeTrial = null;
+    clearInterval(timer);
+    bar.remove();
+    const saved = localStorage.getItem('fluxo_theme') || 'default';
+    if (saved !== previous) return refreshThemePickerMarks();
+    if (keep) {
+        const config = readThemeAuto();
+        if (config.enabled) writeThemeAuto({ ...config, enabled: false });
+        localStorage.setItem('fluxo_theme', id);
+    } else {
+        applyThemeClass(previous);
+    }
+    updateNowPlayingWidget();
+    refreshThemePickerMarks();
+}
+
+function startThemeTrial(id, name) {
+    const previous = themeTrial ? themeTrial.previous : (localStorage.getItem('fluxo_theme') || 'default');
+    if (themeTrial) { clearInterval(themeTrial.timer); themeTrial.bar.remove(); themeTrial = null; }
+    if (id === previous) return;
+    applyThemeClass(id);
+    const bar = document.createElement('div');
+    bar.className = 'theme-trial-bar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = `<i class="ph ph-eye"></i><span>Experimentando <strong>${escapeHtml(name)}</strong>. Volta em <b>${THEME_TRIAL_SECONDS}</b> s</span>
+        <button class="btn-action theme-trial-keep"><i class="ph ph-check"></i> Manter</button>
+        <button class="btn theme-trial-back"><i class="ph ph-arrow-counter-clockwise"></i> Voltar</button>`;
+    document.body.appendChild(bar);
+    let left = THEME_TRIAL_SECONDS;
+    const timer = setInterval(() => {
+        left -= 1;
+        const counter = bar.querySelector('b');
+        if (counter) counter.textContent = String(left);
+        if (left <= 0) endThemeTrial(false);
+    }, 1000);
+    themeTrial = { previous, id, timer, bar };
+    bar.querySelector('.theme-trial-keep').addEventListener('click', () => endThemeTrial(true));
+    bar.querySelector('.theme-trial-back').addEventListener('click', () => endThemeTrial(false));
 }
 
 // ========================================================
@@ -3139,6 +3194,52 @@ function rememberAutoMixTrack(track) {
     localStorage.setItem('fluxo_automix_memory', JSON.stringify(autoMixMemory));
 }
 
+// Gosto aprendido: skipping a song after a few seconds but before 30 s counts
+// against its artist, hearing it to the end counts for it. Auto-Mix and
+// "Continuar com musicas parecidas" use the totals to rank what comes next.
+const ARTIST_TASTE_KEY = 'fluxo_artist_taste';
+const learnsFromSkips = () => localStorage.getItem('fluxo_learn_skips') !== 'off';
+
+function readArtistTaste() {
+    try {
+        const taste = JSON.parse(localStorage.getItem(ARTIST_TASTE_KEY) || '{}');
+        return taste && typeof taste === 'object' && !Array.isArray(taste) ? taste : {};
+    } catch {
+        return {};
+    }
+}
+
+function noteArtistTaste(track, kind) {
+    if (!learnsFromSkips()) return;
+    const key = getAutoMixArtistKey(track);
+    if (!key) return;
+    const taste = readArtistTaste();
+    const entry = taste[key] && typeof taste[key] === 'object' ? taste[key] : {};
+    const skips = Number(entry.s) || 0, plays = Number(entry.p) || 0;
+    taste[key] = { s: Math.min(99, skips + (kind === 'skip' ? 1 : 0)), p: Math.min(99, plays + (kind === 'play' ? 1 : 0)), t: Date.now() };
+    const kept = Object.entries(taste).sort((a, b) => (Number(b[1]?.t) || 0) - (Number(a[1]?.t) || 0)).slice(0, 300);
+    localStorage.setItem(ARTIST_TASTE_KEY, JSON.stringify(Object.fromEntries(kept)));
+}
+
+function getArtistTasteScore(track, taste = readArtistTaste()) {
+    if (!learnsFromSkips()) return 0;
+    const entry = taste[getAutoMixArtistKey(track)];
+    if (!entry) return 0;
+    const skips = Number(entry.s) || 0, plays = Number(entry.p) || 0;
+    if (skips >= 2 && skips > plays) return -Math.min(40, 10 + (skips - plays) * 8);
+    if (plays >= 3 && skips === 0) return Math.min(14, 4 + plays * 2);
+    return 0;
+}
+
+// Called before a manual skip: a quick skip is a "no", a skip near the end still counts as heard.
+function noteSkipTaste() {
+    const track = queue[currentIndex];
+    const at = Number(audioPlayer.currentTime) || 0, duration = Number(audioPlayer.duration);
+    if (!track || !Number.isFinite(duration) || duration <= 60) return;
+    if (at >= 3 && at < 30) noteArtistTaste(track, 'skip');
+    else if (at / duration >= 0.8) noteArtistTaste(track, 'play');
+}
+
 function isLikelyBadAutoMixCandidate(track) {
     const text = normalizeLookupText(`${track?.title || ''} ${track?.artist || track?.author || ''}`);
     return /\b(playlist|mix|full album|album completo|reaction|review|tutorial|karaoke|instrumental|extended|compilation|coletanea|top 10|ranking|type beat|cover|podcast|episode|episodio|aula|how to|remix compilation|tiktok compilation|shorts)\b/.test(text)
@@ -3363,6 +3464,7 @@ async function appendSimilarWhenQueueEnds() {
 
 async function getSmartAutoMixTrack(currentTrack, seedTrack = autoMixSeedTrack) {
     const seen = getSeenTrackSets();
+    const taste = readArtistTaste();
     const collected = [];
     const collectedKeys = new Set();
     const anchorTrack = normalizeTrack(seedTrack) || normalizeTrack(queue[0]) || normalizeTrack(currentTrack);
@@ -3373,7 +3475,8 @@ async function getSmartAutoMixTrack(currentTrack, seedTrack = autoMixSeedTrack) 
             for (const track of data.tracks || []) {
                 const normalized = normalizeTrack(track);
                 const key = getTrackFingerprint(normalized) || normalized?.id;
-                const score = scoreAutoMixCandidate(normalized, currentTrack, seen, anchorTrack) - getArtistRepeatPenalty(normalized, currentTrack);
+                const base = scoreAutoMixCandidate(normalized, currentTrack, seen, anchorTrack);
+                const score = base <= -9999 ? base : base - getArtistRepeatPenalty(normalized, currentTrack) + getArtistTasteScore(normalized, taste);
                 if (score > -9999 && key && !collectedKeys.has(key)) {
                     collectedKeys.add(key);
                     collected.push({ track: normalized, score });
@@ -5534,6 +5637,7 @@ playPauseBtn.onclick = () => {
 document.getElementById('nextBtn').onclick = () => {
     if(!canControl('skip')) { alert("O Anfitriao bloqueou skip manual. Use a votacao da sala."); return; }
     noteManualPlaybackControl('skip');
+    noteSkipTaste();
     if (currentIndex < queue.length - 1) {
         transitionToTrack(currentIndex + 1, isCrossfade);
     } else if (loopMode === 1 && queue.length > 0) {
@@ -5600,6 +5704,7 @@ audioPlayer.onended = async () => {
     if (currentRoom && !isHost) return;
     const generation = playbackLoadGeneration;
     if (isSmoothTransitioning) return;
+    if (queue[currentIndex]) noteArtistTaste(queue[currentIndex], 'play');
     if (sleepTimerState?.mode === 'afterTrack') {
         await finishSleepTimer();
         return;
@@ -8111,7 +8216,7 @@ const FLUXO_LIBRARY_BACKUP_KEYS = [
     'fluxo_compressor_threshold', 'fluxo_compressor_ratio', 'fluxo_compressor_attack',
     'fluxo_compressor_release', 'fluxo_hotkeys', 'fluxo_focus_mode', 'fluxo_theme_favorites', 'fluxo_theme_filter', 'fluxo_theme_auto',
     'fluxo_ambient_mode', 'fluxo_podcast_mode', 'fluxo_mini_variant',
-    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_theme_surprise', 'fluxo_theme_rotation', 'fluxo_palette_recent', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds'
+    'fluxo_listening_log', 'fluxo_custom_themes', 'fluxo_cover_colors', 'fluxo_close_to_tray', 'fluxo_theme_surprise', 'fluxo_theme_rotation', 'fluxo_palette_recent', 'fluxo_loudness', 'fluxo_continue_similar', 'fluxo_crossfade_seconds', 'fluxo_artist_taste', 'fluxo_learn_skips'
 ];
 
 function getFluxoLibraryBackupSnapshot() {
