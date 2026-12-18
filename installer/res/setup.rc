@@ -3,8 +3,8 @@
 1 24 "app.manifest"
 
 1 VERSIONINFO
-FILEVERSION 4,0,0,0
-PRODUCTVERSION 4,0,0,0
+FILEVERSION 4,0,1,0
+PRODUCTVERSION 4,0,1,0
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
@@ -14,9 +14,9 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Fluxo"
       VALUE "FileDescription", "Instalador do Fluxo Music"
-      VALUE "FileVersion", "4.0.0"
+      VALUE "FileVersion", "4.0.1"
       VALUE "ProductName", "Fluxo Music"
-      VALUE "ProductVersion", "4.0.0"
+      VALUE "ProductVersion", "4.0.1"
       VALUE "LegalCopyright", "Fluxo"
     END
   END

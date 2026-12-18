@@ -692,6 +692,9 @@ fn should_proxy(url: &str) -> bool {
 /// send, so streams go through the local server under a random token.
 pub fn proxy_url(state: &AppState, upstream: &str, target: &str, quality: &str) -> String {
     let base = state.control_url();
+    if !base.is_empty() && is_youtube_hls(upstream) {
+        return hls_proxy_url(state, upstream);
+    }
     if !should_proxy(upstream) || base.is_empty() {
         return upstream.to_string();
     }
@@ -703,6 +706,75 @@ pub fn proxy_url(state: &AppState, upstream: &str, target: &str, quality: &str) 
         ProxyEntry { url: upstream.into(), target: truncate(target, 360), quality: truncate(quality, 32), touched: Instant::now() },
     );
     format!("{base}/stream/{token}")
+}
+
+// ---------------------------------------------------------------- HLS (YouTube video)
+
+/// Hosts the HLS proxy will fetch from: YouTube's manifests and media servers only.
+pub fn is_youtube_media_host(url: &str) -> bool {
+    let Ok(parsed) = Url::parse(url) else { return false };
+    if parsed.scheme() != "https" {
+        return false;
+    }
+    let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
+    ["googlevideo.com", "youtube.com"].iter().any(|d| host == *d || host.ends_with(&format!(".{d}")))
+}
+
+fn is_youtube_hls(url: &str) -> bool {
+    is_youtube_media_host(url) && Url::parse(url).map(|u| u.path().to_ascii_lowercase().ends_with(".m3u8")).unwrap_or(false)
+}
+
+/// YouTube's HLS manifests send no CORS headers, so the player (hls.js) cannot read them
+/// straight from the page. Each manifest, playlist and segment goes through
+/// /hls/<session>/<base64 url>, under a random session made per track.
+pub fn hls_proxy_url(state: &AppState, upstream: &str) -> String {
+    let session = random_hex(18);
+    {
+        let mut sessions = state.hls_sessions.lock().unwrap();
+        sessions.retain(|_, t| t.elapsed() < Duration::from_millis(crate::state::STREAM_PROXY_TTL_MS));
+        sessions.insert(session.clone(), Instant::now());
+    }
+    hls_item_url(&state.control_url(), &session, upstream)
+}
+
+pub fn hls_item_url(base: &str, session: &str, upstream: &str) -> String {
+    use base64::Engine;
+    let enc = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(upstream.as_bytes());
+    // Playlists keep the .m3u8 ending: the player picks hls.js by it.
+    let playlist = Url::parse(upstream).map(|u| u.path().to_ascii_lowercase().ends_with(".m3u8")).unwrap_or(false);
+    format!("{base}/hls/{session}/{enc}{}", if playlist { ".m3u8" } else { "" })
+}
+
+pub fn hls_decode(enc: &str) -> Option<String> {
+    use base64::Engine;
+    let raw = enc.strip_suffix(".m3u8").unwrap_or(enc);
+    let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(raw).ok()?;
+    String::from_utf8(bytes).ok()
+}
+
+/// Points every URI in a playlist (lines and URI="..." attributes) back at the proxy.
+pub fn rewrite_hls(body: &str, upstream: &str, base: &str, session: &str) -> String {
+    let Ok(origin) = Url::parse(upstream) else { return body.to_string() };
+    let wrap = |uri: &str| -> String {
+        match origin.join(uri.trim()) {
+            Ok(abs) if is_youtube_media_host(abs.as_str()) => hls_item_url(base, session, abs.as_str()),
+            _ => uri.to_string(),
+        }
+    };
+    let attr = regex::Regex::new(r#"URI="([^"]+)""#).unwrap();
+    body.lines()
+        .map(|line| {
+            let t = line.trim();
+            if t.is_empty() {
+                line.to_string()
+            } else if t.starts_with('#') {
+                attr.replace_all(line, |c: &regex::Captures| format!("URI=\"{}\"", wrap(&c[1]))).into_owned()
+            } else {
+                wrap(t)
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 async fn build_candidates(state: &AppState, text: &str, limit: usize) -> Vec<(String, &'static str)> {
@@ -1067,3 +1139,24 @@ mod online {
     }
 }
 
+
+#[cfg(test)]
+mod hls_tests {
+    use super::*;
+
+    #[test]
+    fn rewrites_playlists_through_proxy() {
+        let master = "#EXTM3U\n#EXT-X-MEDIA:URI=\"https://manifest.googlevideo.com/a/playlist/index.m3u8\",TYPE=AUDIO\n#EXT-X-STREAM-INF:BANDWIDTH=1\nhttps://manifest.googlevideo.com/v/playlist/index.m3u8\nhttps://evil.example/x.ts\n";
+        let out = rewrite_hls(master, "https://manifest.googlevideo.com/api/manifest/hls_variant/x/index.m3u8", "http://127.0.0.1:38995", "s1");
+        let lines: Vec<&str> = out.lines().collect();
+        assert!(lines[1].starts_with("#EXT-X-MEDIA:URI=\"http://127.0.0.1:38995/hls/s1/") && lines[1].contains(".m3u8\",TYPE=AUDIO"));
+        assert!(lines[3].starts_with("http://127.0.0.1:38995/hls/s1/") && lines[3].ends_with(".m3u8"));
+        assert_eq!(lines[4], "https://evil.example/x.ts");
+        let enc = lines[3].rsplit('/').next().unwrap();
+        assert_eq!(hls_decode(enc).unwrap(), "https://manifest.googlevideo.com/v/playlist/index.m3u8");
+        let seg = hls_item_url("http://b", "s", "https://rr1.googlevideo.com/videoplayback/x/index.m3u8/govp/1/file/seg.ts");
+        assert!(!seg.ends_with(".m3u8"));
+        assert!(!is_youtube_media_host("http://rr1.googlevideo.com/x"));
+        assert!(!is_youtube_media_host("https://googlevideo.com.evil.io/x"));
+    }
+}

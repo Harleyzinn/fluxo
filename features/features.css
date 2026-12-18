@@ -180,3 +180,9 @@ body.mini-mode .theme-trial-bar, body.party-mode .theme-trial-bar { display: non
 .welcome-swatch { display:flex; height:26px; border-radius:4px; overflow:hidden; }
 .welcome-swatch span { flex:1; }
 .welcome-actions { display:flex; flex-wrap:wrap; gap:10px; }
+
+/* Long titles: the now-playing text never grows past the player box, whatever the theme's
+   layout. The title keeps its ellipsis (or wraps, where the theme wraps it). */
+body .now-playing > .np-info { min-width: 0 !important; max-width: 100% !important; }
+body .now-playing .np-title,
+body .now-playing .np-artist { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis; overflow-wrap: anywhere; }

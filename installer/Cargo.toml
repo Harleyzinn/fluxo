@@ -1,6 +1,6 @@
 [package]
 name = "fluxo-installer"
-version = "4.0.0"
+version = "4.0.1"
 edition = "2021"
 description = "Instalador e desinstalador do Fluxo Music"
 build = "build.rs"

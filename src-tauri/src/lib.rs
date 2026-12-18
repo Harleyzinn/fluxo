@@ -8,6 +8,7 @@ mod library;
 mod media;
 mod server;
 mod state;
+mod updater;
 mod util;
 mod ytdlp;
 
@@ -690,6 +691,8 @@ pub fn run() {
 
             let server_state = state.clone();
             tauri::async_runtime::block_on(server::start_control_server(server_state));
+
+            tauri::async_runtime::spawn(updater::run(state.clone()));
 
             let warm = state.clone();
             tauri::async_runtime::spawn(async move {

@@ -46,6 +46,8 @@ pub struct AppState {
     pub stream_locks: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
     pub proxy_entries: Mutex<HashMap<String, ProxyEntry>>,
     pub local_tokens: Mutex<HashMap<String, PathBuf>>,
+    /// HLS proxy sessions (YouTube video): token -> last use.
+    pub hls_sessions: Mutex<HashMap<String, std::time::Instant>>,
     pub control_server: Mutex<Value>,
     pub public_state: Mutex<Value>,
     pub now_playing: Mutex<Value>,
@@ -73,6 +75,7 @@ impl AppState {
             stream_locks: Mutex::new(HashMap::new()),
             proxy_entries: Mutex::new(HashMap::new()),
             local_tokens: Mutex::new(HashMap::new()),
+            hls_sessions: Mutex::new(HashMap::new()),
             control_server: Mutex::new(json!({ "enabled": false, "host": "127.0.0.1", "port": null, "url": "", "lastError": "" })),
             public_state: Mutex::new(json!({ "playing": false, "title": "", "artist": "", "thumbnail": "", "upNext": [], "requests": [] })),
             now_playing: Mutex::new(Value::Null),

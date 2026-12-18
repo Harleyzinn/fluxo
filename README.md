@@ -63,6 +63,12 @@ O Fluxo verifica atualizacoes publicadas no GitHub. Quando uma atualizacao estiv
 
 Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](https://github.com/Harleyzinn/fluxo/releases/latest) e execute-o. Nao desinstale nem apague os dados do aplicativo. Voce tambem pode exportar um backup pela Biblioteca antes de atualizar.
 
+## Novidades da 4.0.1
+
+- **Video e PiP de volta:** o YouTube passou a entregar video so em HLS, que o player nao conseguia ler direto; agora o Fluxo repassa o video pelo servidor local e o modo flutuante (PiP) funciona.
+- **Titulos longos no lugar:** em 53 temas com player lateral, o titulo e o artista vazavam para fora do player. Agora cortam com reticencias.
+- **Atualizacao automatica no app em Rust:** o Fluxo confere a release mais recente, baixa o instalador, confere o SHA-512 e reinstala sozinho. Quem esta na 4.0.0 precisa instalar a 4.0.1 uma vez, a mao; dai em diante e automatico.
+
 ## Novidades da 4.0
 
 - **App em Rust:** o nucleo que era Electron foi reescrito em Rust (Tauri 2) e usa o WebView2 que ja vem no Windows. O executavel tem 9 MB, abre mais rapido e usa bem menos memoria. A interface, os 252 temas, a sessao compartilhada, o controle pelo celular, o overlay do OBS, o Discord e o Stream Deck continuam iguais.
@@ -76,7 +82,7 @@ Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](htt
 - **Tema por playlist:** cada playlist pode entrar com o proprio tema quando comeca a tocar.
 - **Tela de boas-vindas** com as novidades e temas para experimentar.
 
-Ainda nao portado para a versao em Rust: a atualizacao automatica (baixe o novo instalador em Releases), a janela flutuante "tocando agora" e os botoes de midia na miniatura da barra de tarefas.
+Ainda nao portado para a versao em Rust: a janela flutuante "tocando agora" e os botoes de midia na miniatura da barra de tarefas.
 
 Para gerar o instalador a partir do codigo: `npm ci`, `npm run prepare:media` e `npm run build:rust` (precisa de Rust; fora do Windows, de `cargo-xwin`). O arquivo sai em `dist/`.
 

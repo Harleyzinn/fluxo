@@ -80,7 +80,7 @@ async fn guard(req: Request, next: Next) -> Response {
         return (StatusCode::FORBIDDEN, Json(json!({ "ok": false, "error": "host not allowed" }))).into_response();
     }
     let path = req.uri().path();
-    let media = path.starts_with("/stream/") || path.starts_with("/local/");
+    let media = path.starts_with("/stream/") || path.starts_with("/local/") || path.starts_with("/hls/");
     if !media && is_cross_site(req.headers()) {
         return (StatusCode::FORBIDDEN, Json(json!({ "ok": false, "error": "cross-site request blocked" }))).into_response();
     }
@@ -204,6 +204,61 @@ async fn stream_proxy(State(state): State<Shared>, Path(token): Path<String>, me
     (status, out_headers, Body::from_stream(stream)).into_response()
 }
 
+async fn hls_proxy(State(state): State<Shared>, Path((session, item)): Path<(String, String)>, method: Method, headers: HeaderMap) -> Response {
+    let mut out_headers = HeaderMap::new();
+    cors(&mut out_headers);
+    if method == Method::OPTIONS {
+        return (StatusCode::NO_CONTENT, out_headers).into_response();
+    }
+    let known = {
+        let mut sessions = state.hls_sessions.lock().unwrap();
+        match sessions.get_mut(&session) {
+            Some(t) if t.elapsed() < Duration::from_millis(crate::state::STREAM_PROXY_TTL_MS) => {
+                *t = Instant::now();
+                true
+            }
+            _ => false,
+        }
+    };
+    if !known {
+        return (StatusCode::GONE, out_headers, "Fluxo stream expirado. Tente tocar a musica de novo.").into_response();
+    }
+    let Some(url) = crate::media::hls_decode(&item).filter(|u| crate::media::is_youtube_media_host(u)) else {
+        return (StatusCode::BAD_REQUEST, out_headers).into_response();
+    };
+    let mut req = if method == Method::HEAD { state.http.head(&url) } else { state.http.get(&url) };
+    req = req.header("User-Agent", "Mozilla/5.0");
+    if let Some(r) = headers.get(header::RANGE).and_then(|v| v.to_str().ok()) {
+        req = req.header("Range", r);
+    }
+    let upstream = match tokio::time::timeout(Duration::from_secs(20), req.send()).await {
+        Ok(Ok(res)) => res,
+        _ => return (StatusCode::BAD_GATEWAY, out_headers, "Falha ao abrir o video no proxy local.").into_response(),
+    };
+    let status = StatusCode::from_u16(upstream.status().as_u16()).unwrap_or(StatusCode::BAD_GATEWAY);
+    let kind = upstream.headers().get(header::CONTENT_TYPE).and_then(|v| v.to_str().ok()).unwrap_or("").to_ascii_lowercase();
+    let playlist = kind.contains("mpegurl") || item.ends_with(".m3u8");
+    out_headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    if playlist && method == Method::GET && upstream.status().is_success() {
+        let text = upstream.text().await.unwrap_or_default();
+        let body = crate::media::rewrite_hls(&text, &url, &state.control_url(), &session);
+        out_headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("application/vnd.apple.mpegurl"));
+        return (status, out_headers, body).into_response();
+    }
+    for name in ["accept-ranges", "content-length", "content-range", "content-type"] {
+        if let Some(v) = upstream.headers().get(name) {
+            if let Ok(value) = HeaderValue::from_bytes(v.as_bytes()) {
+                out_headers.insert(name, value);
+            }
+        }
+    }
+    if method == Method::HEAD {
+        return (status, out_headers).into_response();
+    }
+    let stream = upstream.bytes_stream().map_err(std::io::Error::other);
+    (status, out_headers, Body::from_stream(stream)).into_response()
+}
+
 async fn local_file(State(state): State<Shared>, Path(token): Path<String>, req: Request) -> Response {
     let mut extra = HeaderMap::new();
     cors(&mut extra);
@@ -232,6 +287,7 @@ pub async fn start_control_server(state: Shared) {
         .route("/status", get(status))
         .route("/stream/:token", any(stream_proxy))
         .route("/local/:token", any(local_file))
+        .route("/hls/:session/:item", any(hls_proxy))
         .route("/action/:action", any(action))
         .route("/plugins", get(plugins))
         .route("/obs", get(|| async { page("text/html; charset=utf-8", OBS_HTML) }))

@@ -1213,7 +1213,15 @@ document.getElementById('btnDonations')?.addEventListener('click', renderDonatio
 
 const FLUXO_CHANGELOG = [
     {
-        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 120 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Atual',
+        version: '4.0.1', date: '18/12/2026', title: 'Video e PiP de volta, titulos longos no lugar e atualizacao automatica', badge: 'Atual',
+        items: [
+            'O video do YouTube e o modo flutuante (PiP) voltaram: o player agora recebe o video pelo proprio Fluxo.',
+            'Titulos e artistas longos nao vazam mais para fora do player em 53 temas, entre eles Dorohedoro, Hellsing, Valorant, Sekiro, Yu-Gi-Oh, Inuyasha, Dr. Stone, Half-Life e Interstellar.',
+            'O Fluxo em Rust se atualiza sozinho: baixa a versao nova, confere o arquivo e reinstala sem perguntar.'
+        ]
+    },
+    {
+        version: '4.0.0', date: '17/12/2026', title: 'Fluxo 4.0: 120 temas novos, paleta de comandos, tema por playlist e instalador novo', badge: 'Anterior',
         items: [
             '120 temas novos com layout proprio: 60 de jogos e 60 de animes, nos volumes oito a onze. Agora sao 252 temas, e o filtro Novos na 4.0 mostra todos eles.',
             'Volume dez: Subnautica, Hotline Miami, Katana Zero, Persona 3, Kingdom Hearts, Metal Gear, BioShock, Skyrim, The Witcher, Spyro, Crash, Pikmin, Hyper Light Drifter, Dead Cells e Red Dead, alem de Gundam, Macross, Devilman Crybaby, Perfect Blue, Paprika, Redline, Blue Period, March Comes in Like a Lion, Ouran, Fruits Basket, Ranma, Clannad, Akame ga Kill, Zom 100 e Spice and Wolf.',
