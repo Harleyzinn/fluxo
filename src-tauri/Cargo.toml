@@ -1,0 +1,52 @@
+[package]
+name = "fluxo-music"
+version = "4.0.0"
+description = "Fluxo Music - player de musica para desktop"
+authors = ["Fluxo"]
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "fluxo_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# Serve the embedded interface (what `tauri build` turns on); there is no dev server.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-ico", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "sync", "net", "fs", "io-util"] }
+axum = { version = "0.7", default-features = false, features = ["http1", "json", "tokio", "query"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+regex = "1"
+url = "2"
+rand = "0.8"
+hex = "0.4"
+dirs = "5"
+unicode-normalization = "0.1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+local-ip-address = "0.6"
+rusty-leveldb = "3"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

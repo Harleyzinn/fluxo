@@ -17,6 +17,8 @@
     "prepare:media": "node tools/prepare-extractor.cjs",
     "prebuild": "npm test && npm run prepare:media",
     "build": "electron-builder --win --x64",
+    "build:rust": "node tools/build-installer.cjs",
+    "stage:rust": "node tools/tauri-stage.cjs",
     "test:rules": "firebase emulators:exec --only database --project fluxo-music \"node tools/firebase-rules.test.mjs\"",
     "test:player": "node tools/player-e2e.cjs"
   },

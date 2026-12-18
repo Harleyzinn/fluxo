@@ -65,15 +65,20 @@ Para atualizar manualmente, feche o Fluxo, baixe o novo `.exe` em [Releases](htt
 
 ## Novidades da 4.0
 
+- **App em Rust:** o nucleo que era Electron foi reescrito em Rust (Tauri 2) e usa o WebView2 que ja vem no Windows. O executavel tem 9 MB, abre mais rapido e usa bem menos memoria. A interface, os 252 temas, a sessao compartilhada, o controle pelo celular, o overlay do OBS, o Discord e o Stream Deck continuam iguais.
+- **Seus dados vem junto:** na primeira vez que a 4.0 abre, ela le playlists, favoritos e configuracoes da versao antiga e recarrega ja com tudo no lugar.
+- **Instalador feito do zero:** um so arquivo de 52 MB, com o toca-discos girando nas cores dos temas, escolha de pasta, atalhos, convites `fluxo://` e abrir junto com o Windows. Instala sem pedir administrador e troca a versao antiga sozinho. O desinstalador apaga so o que instalou; as musicas baixadas e, se voce quiser, seus dados ficam.
 - **120 temas novos** com layout proprio (volumes oito a onze): 60 de jogos e 60 de animes. Agora sao **252 temas**.
 - **Experimentar tema:** o botao com o olho aplica o tema por 10 segundos, com Manter e Voltar.
 - **Auto-Mix que aprende:** pular uma musica logo no comeco faz o Auto-Mix sugerir menos aquele artista; ouvir ate o fim faz sugerir mais.
-- **Instalador menor:** o app empacotado caiu de 87 MB para 14 MB.
 - **Rodizio de temas:** troca o tema a cada musica, a cada 15 minutos ou a cada hora (Central Fluxo > Preferencias).
 - **Paleta de comandos:** `Ctrl+K` (ou `/`) busca musicas, playlists, temas e acoes do app. Setas escolhem, Enter abre. Com a busca vazia, mostra os itens usados por ultimo.
 - **Tema por playlist:** cada playlist pode entrar com o proprio tema quando comeca a tocar.
 - **Tela de boas-vindas** com as novidades e temas para experimentar.
-- **Instalador novo:** em portugues, com escolha de pasta, atalhos na area de trabalho e no menu Iniciar. As atualizacoes automaticas continuam silenciosas.
+
+Ainda nao portado para a versao em Rust: a atualizacao automatica (baixe o novo instalador em Releases), a janela flutuante "tocando agora" e os botoes de midia na miniatura da barra de tarefas.
+
+Para gerar o instalador a partir do codigo: `npm ci`, `npm run prepare:media` e `npm run build:rust` (precisa de Rust; fora do Windows, de `cargo-xwin`). O arquivo sai em `dist/`.
 
 ## Novidades da 3.9.41
 

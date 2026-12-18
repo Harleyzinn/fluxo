@@ -40,3 +40,9 @@ fluxo-mobile/android/**/.gradle/
 fluxo-mobile/android/**/build/
 fluxo-mobile/android/app/build/
 fluxo-mobile/android/build/
+
+# Tauri (Rust) build
+dist-tauri/
+src-tauri/target/
+src-tauri/gen/
+installer/target/

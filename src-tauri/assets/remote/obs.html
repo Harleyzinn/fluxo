@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Fluxo OBS</title>
+<style>
+*{box-sizing:border-box;margin:0}ul{padding:0}html,body{background:transparent;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#fff;overflow:hidden}
+.card{display:flex;gap:14px;align-items:center;padding:14px;margin:10px;border-radius:14px;background:#0b0b10d9;max-width:560px;box-shadow:0 8px 28px #0007}
+#cover{width:84px;height:84px;border-radius:10px;background:#222 center/cover;flex:none}.info{min-width:0;flex:1}
+#title{font-size:1.15rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#artist{color:#bbc;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:5px;border-radius:3px;background:#ffffff26;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#00ffcc;transition:width .9s linear}
+.list{margin:0 10px 10px;max-width:560px;padding:10px 14px;border-radius:12px;background:#0b0b10c4}.list h2{font-size:.72rem;letter-spacing:.1em;color:#00ffcc;margin-bottom:4px}
+.list li{list-style:none;font-size:.9rem;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hidden{display:none}
+</style></head><body>
+<div class="card"><div id="cover"></div><div class="info"><div id="title">Fluxo Music</div><div id="artist"></div><div class="bar"><i id="progress"></i></div></div></div>
+<div class="list" id="nextBox"><h2>A SEGUIR</h2><ul id="nextList"></ul></div>
+<div class="list hidden" id="reqBox"><h2>PEDIDOS DO CHAT</h2><ul id="reqList"></ul></div>
+<script src="obs.js"></script></body></html>

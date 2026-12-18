@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><title>Fluxo Remoto</title>
+<style>
+*{box-sizing:border-box;margin:0}ul{padding:0}body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#09090b;color:#eef;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));gap:18px}
+#cover{width:min(72vw,320px);aspect-ratio:1;border-radius:14px;background:#16161c center/cover no-repeat;box-shadow:0 12px 40px #0008}
+h1{font-size:1.25rem;text-align:center}#artist{color:#9aa;text-align:center;margin-top:4px}
+.bar{width:min(86vw,360px);height:6px;border-radius:3px;background:#222;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#00ffcc}
+.row{display:flex;gap:14px;align-items:center;justify-content:center}
+button{border:0;border-radius:50%;width:64px;height:64px;background:#1b1b22;color:#fff;font-size:1.5rem;touch-action:manipulation}
+button.big{width:84px;height:84px;background:#00ffcc;color:#001;font-size:2rem}button.small{width:52px;height:52px;font-size:1.1rem}
+#next{width:min(86vw,360px)}#next h2{font-size:.8rem;letter-spacing:.08em;color:#00ffcc;margin-bottom:6px}#next li{list-style:none;padding:8px 0;border-bottom:1px solid #222;font-size:.9rem}
+#status{font-size:.8rem;color:#f66;min-height:1em;text-align:center}
+</style></head><body>
+<div id="cover"></div><div><h1 id="title">Conectando...</h1><p id="artist"></p></div>
+<div class="bar"><i id="progress"></i></div>
+<div class="row"><button id="prev" aria-label="Anterior">&#9198;</button><button id="play" class="big" aria-label="Tocar ou pausar">&#9199;</button><button id="nextBtn" aria-label="Proxima">&#9197;</button></div>
+<div class="row"><button class="small" id="voldown" aria-label="Diminuir volume">&#8722;</button><button class="small" id="volup" aria-label="Aumentar volume">+</button></div>
+<p id="status" role="status"></p>
+<section id="next"><h2>A SEGUIR</h2><ul id="nextList"></ul></section>
+<script src="remote.js"></script></body></html>

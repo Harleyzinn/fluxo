@@ -1,0 +1,46 @@
+[package]
+name = "fluxo-installer"
+version = "4.0.0"
+edition = "2021"
+description = "Instalador e desinstalador do Fluxo Music"
+build = "build.rs"
+
+[lib]
+name = "fluxo_installer"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fluxo-setup"
+path = "src/bin/fluxo-setup.rs"
+
+[[bin]]
+name = "fluxo-uninstall"
+path = "src/bin/fluxo-uninstall.rs"
+
+[[bin]]
+name = "fluxo-pack"
+path = "src/bin/fluxo-pack.rs"
+
+[dependencies]
+tao = "0.38"
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+serde_json = "1"
+zstd = { version = "0.13", default-features = false, features = ["zstdmt"] }
+dirs = "5"
+
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.15", default-features = false }
+winreg = "0.55"
+mslnk = "0.1"
+
+[build-dependencies]
+base64 = "0.22"
+serde_json = "1"
+regex = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
